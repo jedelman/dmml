@@ -1,0 +1,22 @@
+machine way/underhedge/culvert
+  states
+    sealed
+    open
+
+  transition dig(who, here)
+    sealed -> open
+    guard self `from` $here
+    guard $who `at` $here
+    guard tool/mattock `heldBy` $who
+    retract sealed
+    assert open
+    assert self `passable` status/yes
+
+  transition digBack(who, here)
+    sealed -> open
+    guard self `to` $here
+    guard $who `at` $here
+    guard tool/mattock `heldBy` $who
+    retract sealed
+    assert open
+    assert self `passable` status/yes

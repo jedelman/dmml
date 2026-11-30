@@ -1,0 +1,13 @@
+commit beat
+  declare relation state
+  declare relation beaten
+  declare relation at
+  captain/ratking `state` beaten
+  captain/ratking `beaten` status/yes
+  piece/ratking `at` place/culvert
+  consumes
+    fact local:006-world-design.dmml#fnv1a64:d4fb83842f8b427e
+      captain/ratking . state
+    fact local:006-world-design.dmml#fnv1a64:d4fb83842f8b427e
+      piece/ratking . heldBy = captain/ratking
+

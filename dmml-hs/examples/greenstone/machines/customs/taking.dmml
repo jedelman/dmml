@@ -1,0 +1,9 @@
+machine custom/taking
+  states
+    kept
+
+  transition take(who, place, thing)
+    guard $who `at` $place
+    guard $thing `at` $place
+    retract $thing `at` $place
+    assert $thing `heldBy` $who

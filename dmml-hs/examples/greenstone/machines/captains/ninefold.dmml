@@ -1,0 +1,16 @@
+machine captain/ninefold
+  states
+    standing
+    beaten
+
+  transition beaten(who, place)
+    standing -> beaten
+    guard self `at` $place
+    guard $who `at` $place
+    retract standing
+    assert beaten
+    assert self `beaten` status/yes
+    retract piece/ninefold `heldBy` self
+    assert piece/ninefold `at` $place
+    retract tool/mattock `heldBy` self
+    assert tool/mattock `at` $place

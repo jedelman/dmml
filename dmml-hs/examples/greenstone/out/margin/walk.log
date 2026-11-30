@@ -1,0 +1,62 @@
+  the Library
+    page sees detail/tamsinlid
+    rue tells page fact/mercybroken
+    tamsin tells page fact/tamsinhearths
+  a lantern, a billhook, a book
+    page goes to place/glow (4 ways)
+    page takes tool/lantern
+    page goes to place/mill (5 ways)
+    page beats captain/gnaw
+    page takes tool/billhook
+    page goes to place/stacks (2 ways)
+    page sees book/mistwood
+    page puts together path/mistwood (learn)
+  Lammas Field and the hedge
+    page goes to place/lammas (3 ways)
+    page sees detail/tamsinpot
+    page sees detail/sapling
+    page goes to place/hedge
+    page sees detail/hedgedoors
+    page puts together fact/hedgefolklive (learn)
+    page puts together fact/hedgelaying (learn)
+    page sees detail/stumps
+    page sees detail/sling
+    page puts together fact/acornsuse (learn)
+    page sees detail/squirrelcache
+    page puts together fact/squirrelcaches (learn)
+    page sees detail/hedgeoaks
+    page puts together fact/hedgeunplanted (learnFromLaying)
+  a pole, and Tithe Hill
+    page cuts open way/fields/mistwood
+    page goes to place/coppice (3 ways)
+    page takes tool/pole
+    page goes to place/hill (7 ways)
+    page sees detail/sackline
+    page puts together fact/grubbing (learnByEye)
+    page sees detail/pothelm
+    page puts together fact/kitchensstripped (learn)
+    page sees detail/staddlestones
+    page puts together fact/granaryfood (learn)
+    page sees detail/notunnel
+    page puts together fact/staddlepurpose (learn)
+    page puts together fact/fearedmice (learn)
+    page goes to place/hillfoot
+    page sees detail/tollgate
+    page puts together fact/tithe (learn)
+  home by the fields
+    page goes to place/lammas (5 ways)
+    page sees detail/kindling
+    page puts together fact/acornsmoney (learn)
+    page puts together fact/crewsfee (learn)
+    page puts together fact/acornseed (learn)
+    page sees detail/returning
+    page goes to place/library (2 ways)
+    page sees book/calendar
+    page puts together fact/waking (learnFromBook)
+    page sees detail/emptyautumn
+    page puts together fact/supperfeast (learn)
+    page puts together fact/sharedtable (learnFromFeast)
+    page sees detail/inscription
+    page puts together fact/rangforsleep (learnFromSleepers)
+  sweep: DMML refused all 130 revelations the runner thought couldn't fire
+  0 commits of spawned machine facts are in the walk but not copied here (see snapshot.txt)

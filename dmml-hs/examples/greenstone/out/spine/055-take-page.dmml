@@ -1,0 +1,7 @@
+commit take
+  declare relation heldBy
+  tool/pole `heldBy` player/page
+  consumes
+    fact local:006-world-design.dmml#fnv1a64:d4fb83842f8b427e
+      tool/pole . at = place/coppice
+

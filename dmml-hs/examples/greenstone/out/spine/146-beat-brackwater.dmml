@@ -1,0 +1,13 @@
+commit beat
+  declare relation state
+  declare relation beaten
+  declare relation at
+  captain/brackwater `state` beaten
+  captain/brackwater `beaten` status/yes
+  piece/brackwater `at` place/pollard
+  consumes
+    fact local:006-world-design.dmml#fnv1a64:d4fb83842f8b427e
+      captain/brackwater . state
+    fact local:006-world-design.dmml#fnv1a64:d4fb83842f8b427e
+      piece/brackwater . heldBy = captain/brackwater
+

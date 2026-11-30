@@ -1,0 +1,12 @@
+machine folk/hedge
+  states
+    plaiting
+    plaited
+
+  transition plait(who)
+    plaiting -> plaited
+    guard mercy/bell `reachedThree` status/yes
+    guard $who `at` place/library
+    retract plaiting
+    assert plaited
+    assert tool/rope `heldBy` $who

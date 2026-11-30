@@ -1,8 +1,0 @@
-commit drop
-  declare relation state
-  declare relation at
-  declare relation fellFrom
-  acorn/mill1 `state` acorn
-  acorn/mill1 `at` region/mill
-  acorn/mill1 `fellFrom` satchel/page
-

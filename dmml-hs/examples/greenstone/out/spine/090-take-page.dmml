@@ -1,0 +1,7 @@
+commit take
+  declare relation heldBy
+  tool/mattock `heldBy` player/page
+  consumes
+    fact local:089-beat-ninefold.dmml#fnv1a64:84ca72c9fdc09537
+      tool/mattock . at = place/barrowhalls
+

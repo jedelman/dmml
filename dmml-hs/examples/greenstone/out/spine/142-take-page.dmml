@@ -1,0 +1,7 @@
+commit take
+  declare relation heldBy
+  piece/stillwater `heldBy` player/page
+  consumes
+    fact local:141-beat-stillwater.dmml#fnv1a64:9d87d2862be5356c
+      piece/stillwater . at = place/heron
+

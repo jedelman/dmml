@@ -1,0 +1,135 @@
+# The spine: the explorer's own order through the design, with the lore seen
+# along the way. "reach N" checks that the places the page can reach now are
+# exactly the places the world map's explorer reaches at its beat N.
+leg the Library
+see page detail/tamsinlid
+tell rue page fact/mercybroken
+tell rue page fact/mercysupper
+tell rue page fact/grubbing
+tell tamsin page fact/tamsinhearths
+tell wend page fact/hedgeolder
+reach 0
+leg glow-worms in the barrow meadow
+go page place/fields
+see page detail/hareforms
+see page detail/chalkfigure
+see page detail/mapfill
+go page place/glow
+take page tool/lantern
+reach 1
+leg Gnaw at the mill
+go page place/mill
+defeat page gnaw
+take page tool/billhook
+take page piece/gnaw
+reach 2
+leg a book in the stacks
+go page place/stacks
+see page book/mistwood
+reach 3
+leg the hedge, and a pole from the coppice
+go page place/lammas
+open page way/lammas/mistwood
+go page place/hedge
+see page detail/hedgedoors
+see page detail/stumps
+see page detail/sling
+see page detail/squirrelcache
+see page detail/hedgeoaks
+open page way/hedge/underhedge
+go page place/fields
+open page way/fields/mistwood
+go page place/coppice
+see page detail/sleepingwood
+take page tool/pole
+reach 4
+leg the Buzzard on the ash bridge, and Tithe Hill
+go page place/ashbridge
+defeat page buzzard
+take page piece/buzzard
+go page place/hillfoot
+see page detail/tollgate
+go page place/hill
+see page detail/pothelm
+see page detail/tallytoken
+see page detail/sackline
+see page detail/staddlestones
+see page detail/notunnel
+see page detail/granarywell
+go page place/library
+give page piece/gnaw
+give page piece/buzzard
+reach 5
+leg Ninefold in the barrow halls, and the Delvings below
+go page place/barrowhalls
+defeat page ninefold
+take page tool/mattock
+take page piece/ninefold
+go page place/delvings
+see page detail/kilns
+see page detail/flintpicks
+see page detail/delvingslines
+see page detail/potheap
+see page detail/goldtool
+go page place/holloway
+open page way/holloway/culvert
+go page place/underhedge
+go page place/library
+give page piece/ninefold
+reach 6
+leg the hedge folk plait a rope
+fire hedgefolk plait who=page
+reach 7
+leg the jackdaws in the tower
+go page place/tower
+take page tool/call
+reach 8
+leg Hollowhorn in the barn loft
+go page place/barnloft
+defeat page hollowhorn
+take page piece/hollowhorn
+reach 9
+leg the Rat King in the culvert
+go page place/culvert
+defeat page ratking
+take page piece/ratking
+go page place/carr
+fire carrfolk weave who=page
+reach 10
+leg Stillwater on Heronsholme
+go page place/heron
+defeat page stillwater
+take page piece/stillwater
+reach 11
+leg Brackwater in the great pollard
+go page place/pollard
+defeat page brackwater
+take page piece/brackwater
+reach 12
+leg the Springhead
+go page place/springhead
+see page sign/springhead
+reach 13
+leg Old Smoke at the fire's edge, and the eighth piece home
+go page place/burning
+defeat page oldsmoke
+take page piece/oldsmoke
+go page place/lammas
+see page detail/tamsinpot
+see page detail/returning
+see page detail/sapling
+see page detail/kindling
+go page place/library
+give page piece/hollowhorn
+give page piece/ratking
+give page piece/stillwater
+give page piece/brackwater
+give page piece/oldsmoke
+see page book/calendar
+see page detail/emptyautumn
+reach 14
+leg Mercy cast, and the Granary
+fire bell cast
+see page detail/inscription
+go page place/granary
+reach 15

@@ -1,0 +1,14 @@
+machine captain/ratking
+  states
+    standing
+    beaten
+
+  transition beaten(who, place)
+    standing -> beaten
+    guard self `at` $place
+    guard $who `at` $place
+    retract standing
+    assert beaten
+    assert self `beaten` status/yes
+    retract piece/ratking `heldBy` self
+    assert piece/ratking `at` $place

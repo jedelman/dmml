@@ -1,0 +1,29 @@
+machine fire/burning
+  states
+    haze
+    ash
+    embers
+    redsky
+
+  transition toAsh()
+    haze -> ash
+    guard mercy/bell `reachedTwo` status/yes
+    retract haze
+    assert ash
+    assert way/carr/burning `passable` status/yes
+    assert way/hillfoot/burning `passable` status/yes
+
+  transition toEmbers()
+    ash -> embers
+    guard know/page/sign/springhead `holder` player/page
+    retract ash
+    assert embers
+    retract way/hedge/carr `passable` status/yes
+
+  transition toRedSky()
+    embers -> redsky
+    guard mercy/bell `reachedEight` status/yes
+    retract embers
+    assert redsky
+    assert way/barn/granary `passable` status/yes
+    assert way/springhead/granary `passable` status/yes

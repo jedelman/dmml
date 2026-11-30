@@ -1,0 +1,43 @@
+commit mints
+  npc/rue . name = "Keeper Rue"
+  npc/wend . name = "Old Wend"
+  npc/tamsin . name = "Tamsin"
+
+  line/rue2 :: a kind/line
+  line/rue2 `tells` fact/mercybroken
+  line/rue2 `speaker` npc/rue
+  line/rue2 `source` source/game
+  line/rue2 . said = "You'll have noticed you died. Everybeast has, this autumn. The fox broke Mercy, and since then nobeast in the fields stays dead."
+
+  line/rue3 :: a kind/line
+  line/rue3 `tells` fact/mercysupper
+  line/rue3 `speaker` npc/rue
+  line/rue3 `source` source/game
+  line/rue3 . said = "Mercy was our bell. She rang for supper and everybeast came: mice, voles, hedgehogs, the odd rat. That was the trouble, as far as the fox was concerned."
+
+  line/rue4 :: a kind/line
+  line/rue4 `tells` fact/grubbing
+  line/rue4 `speaker` npc/rue
+  line/rue4 `source` source/game
+  line/rue4 . said = "His name is Tally. He counts things. He's grubbing out the hedges, where everybeast lives, to sow one crop and count every grain."
+
+  line/wend4 :: a kind/line
+  line/wend4 `tells` fact/hedgeolder
+  line/wend4 `speaker` npc/wend
+  line/wend4 `source` source/game
+  line/wend4 . said = "The hedges are older than the Library, some say. When I had eyes I could walk inside them from here to the sea and never once see the sky."
+
+  line/tamsin2 :: a kind/line
+  line/tamsin2 `tells` fact/tamsinhearths
+  line/tamsin2 `speaker` npc/tamsin
+  line/tamsin2 `source` source/game
+  line/tamsin2 . said = "Every hearth in the fields has one of my pots on it. Sit down at any of them with acorns in your satchel and I'll see you get something hot."
+
+  book/calendar :: a kind/book
+  book/calendar `source` source/proposed
+  book/calendar `at` place/library
+  book/calendar . name = "The Library's calendar of festivals"
+
+  lesson/parry `speaker` npc/wend
+  lesson/parry `source` source/game
+  lesson/parry . said = "Hold your lid up just as the blow lands and they'll stagger. Too early and it's only a lid."

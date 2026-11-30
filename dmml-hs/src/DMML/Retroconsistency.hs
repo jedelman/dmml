@@ -314,7 +314,7 @@ retroconsistencyInHistory machine ident ctx history = do
 -- can't fire now, the same as any transition whose guard doesn't hold.
 -- What stays a break is the other polarity: an ADDITION that newly
 -- satisfies a pattern some negated guard forbids. Found by the Greenstone
--- lore (examples/greenstone-lore), where a literal season guard on a pond
+-- lore (examples/greenstone), where a literal season guard on a pond
 -- made the sky unable to turn to spring; see
 -- dev-journal/2026-11-30-consuming-is-not-breaking.md.
 

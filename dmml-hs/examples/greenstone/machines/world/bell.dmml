@@ -1,0 +1,102 @@
+machine mercy/bell
+  states
+    n0
+    n1
+    n2
+    n3
+    n4
+    n5
+    n6
+    n7
+    n8
+    cast
+
+  transition receive1(who, piece)
+    n0 -> n1
+    guard $piece `isPiece` status/yes
+    guard $piece `heldBy` $who
+    guard $who `at` place/library
+    retract $piece `heldBy` $who
+    assert $piece `heldBy` npc/delve
+    retract n0
+    assert n1
+
+  transition receive2(who, piece)
+    n1 -> n2
+    guard $piece `isPiece` status/yes
+    guard $piece `heldBy` $who
+    guard $who `at` place/library
+    retract $piece `heldBy` $who
+    assert $piece `heldBy` npc/delve
+    retract n1
+    assert n2
+    assert self `reachedTwo` status/yes
+
+  transition receive3(who, piece)
+    n2 -> n3
+    guard $piece `isPiece` status/yes
+    guard $piece `heldBy` $who
+    guard $who `at` place/library
+    retract $piece `heldBy` $who
+    assert $piece `heldBy` npc/delve
+    retract n2
+    assert n3
+    assert self `reachedThree` status/yes
+
+  transition receive4(who, piece)
+    n3 -> n4
+    guard $piece `isPiece` status/yes
+    guard $piece `heldBy` $who
+    guard $who `at` place/library
+    retract $piece `heldBy` $who
+    assert $piece `heldBy` npc/delve
+    retract n3
+    assert n4
+
+  transition receive5(who, piece)
+    n4 -> n5
+    guard $piece `isPiece` status/yes
+    guard $piece `heldBy` $who
+    guard $who `at` place/library
+    retract $piece `heldBy` $who
+    assert $piece `heldBy` npc/delve
+    retract n4
+    assert n5
+
+  transition receive6(who, piece)
+    n5 -> n6
+    guard $piece `isPiece` status/yes
+    guard $piece `heldBy` $who
+    guard $who `at` place/library
+    retract $piece `heldBy` $who
+    assert $piece `heldBy` npc/delve
+    retract n5
+    assert n6
+
+  transition receive7(who, piece)
+    n6 -> n7
+    guard $piece `isPiece` status/yes
+    guard $piece `heldBy` $who
+    guard $who `at` place/library
+    retract $piece `heldBy` $who
+    assert $piece `heldBy` npc/delve
+    retract n6
+    assert n7
+
+  transition receive8(who, piece)
+    n7 -> n8
+    guard $piece `isPiece` status/yes
+    guard $piece `heldBy` $who
+    guard $who `at` place/library
+    retract $piece `heldBy` $who
+    assert $piece `heldBy` npc/delve
+    retract n7
+    assert n8
+    assert self `reachedEight` status/yes
+
+  transition cast()
+    n8 -> cast
+    guard npc/delve `at` place/library
+    retract n8
+    assert cast
+    assert self `whole` status/yes
