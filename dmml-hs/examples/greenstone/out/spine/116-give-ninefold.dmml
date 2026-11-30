@@ -1,0 +1,13 @@
+commit give
+  declare relation heldBy
+  declare relation state
+  declare relation reachedThree
+  piece/ninefold `heldBy` npc/delve
+  mercy/bell `state` n3
+  mercy/bell `reachedThree` status/yes
+  consumes
+    fact local:091-take-page.dmml#fnv1a64:c54a41ffe9003eb2
+      piece/ninefold . heldBy = player/page
+    fact local:083-give-buzzard.dmml#fnv1a64:fe42d60b0a50a0ec
+      mercy/bell . state
+

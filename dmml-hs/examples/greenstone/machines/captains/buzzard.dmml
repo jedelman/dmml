@@ -1,0 +1,14 @@
+machine captain/buzzard
+  states
+    standing
+    beaten
+
+  transition beaten(who, place)
+    standing -> beaten
+    guard self `at` $place
+    guard $who `at` $place
+    retract standing
+    assert beaten
+    assert self `beaten` status/yes
+    retract piece/buzzard `heldBy` self
+    assert piece/buzzard `at` $place

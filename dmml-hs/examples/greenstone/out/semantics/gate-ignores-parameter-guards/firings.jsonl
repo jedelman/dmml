@@ -1,0 +1,3 @@
+{"machine": "watcher/two", "transition": "ifUnseen", "params": {"who": "actor/two"}, "fired": true}
+{"machine": "actor/two", "transition": "mark", "params": {}, "fired": true}
+{"machine": "watcher/two", "transition": "ifUnseen", "params": {"who": "actor/two"}, "fired": false, "reason": "blocked"}

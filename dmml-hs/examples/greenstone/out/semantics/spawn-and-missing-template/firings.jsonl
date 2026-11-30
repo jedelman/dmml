@@ -1,0 +1,4 @@
+{"machine": "satchel/one", "transition": "dropWild", "params": {"acorn": "seed/x"}, "fired": false, "reason": "no-template"}
+{"machine": "satchel/one", "transition": "drop", "params": {"acorn": "seed/one"}, "fired": true}
+{"machine": "seed/one", "transition": "sprout", "params": {}, "fired": true}
+{"machine": "seed/one", "transition": "sprout", "params": {}, "fired": false, "reason": "blocked"}

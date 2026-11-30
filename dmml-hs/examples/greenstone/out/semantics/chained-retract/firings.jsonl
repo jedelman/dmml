@@ -1,0 +1,2 @@
+{"machine": "npc/keeper", "transition": "witness", "params": {"eruption": "volcano/ashkar"}, "fired": true}
+{"machine": "npc/keeper", "transition": "witness", "params": {"eruption": "volcano/ashkar"}, "fired": false, "reason": "blocked"}

@@ -1,0 +1,43 @@
+# The margin: the page walks the downs without stopping to look, never goes
+# to the Delvings, and hears only what Rue says of the bell and what Tamsin
+# says of her pots. It takes only the tools its road needs.
+leg the Library
+see page detail/tamsinlid
+tell rue page fact/mercybroken
+tell tamsin page fact/tamsinhearths
+leg a lantern, a billhook, a book
+go page place/glow
+take page tool/lantern
+go page place/mill
+defeat page gnaw
+take page tool/billhook
+go page place/stacks
+see page book/mistwood
+leg Lammas Field and the hedge
+go page place/lammas
+see page detail/tamsinpot
+see page detail/sapling
+go page place/hedge
+see page detail/hedgedoors
+see page detail/stumps
+see page detail/sling
+see page detail/squirrelcache
+see page detail/hedgeoaks
+leg a pole, and Tithe Hill
+go page place/coppice
+take page tool/pole
+go page place/hill
+see page detail/sackline
+see page detail/pothelm
+see page detail/staddlestones
+see page detail/notunnel
+go page place/hillfoot
+see page detail/tollgate
+leg home by the fields
+go page place/lammas
+see page detail/kindling
+see page detail/returning
+go page place/library
+see page book/calendar
+see page detail/emptyautumn
+see page detail/inscription

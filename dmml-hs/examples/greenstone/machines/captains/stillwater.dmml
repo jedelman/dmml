@@ -1,0 +1,14 @@
+machine captain/stillwater
+  states
+    standing
+    beaten
+
+  transition beaten(who, place)
+    standing -> beaten
+    guard self `at` $place
+    guard $who `at` $place
+    retract standing
+    assert beaten
+    assert self `beaten` status/yes
+    retract piece/stillwater `heldBy` self
+    assert piece/stillwater `at` $place

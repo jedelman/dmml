@@ -1,0 +1,22 @@
+machine way/fields/mistwood
+  states
+    sealed
+    open
+
+  transition cut(who, here)
+    sealed -> open
+    guard self `from` $here
+    guard $who `at` $here
+    guard tool/billhook `heldBy` $who
+    retract sealed
+    assert open
+    assert self `passable` status/yes
+
+  transition cutBack(who, here)
+    sealed -> open
+    guard self `to` $here
+    guard $who `at` $here
+    guard tool/billhook `heldBy` $who
+    retract sealed
+    assert open
+    assert self `passable` status/yes

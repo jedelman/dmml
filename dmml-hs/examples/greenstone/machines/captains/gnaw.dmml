@@ -1,0 +1,16 @@
+machine captain/gnaw
+  states
+    standing
+    beaten
+
+  transition beaten(who, place)
+    standing -> beaten
+    guard self `at` $place
+    guard $who `at` $place
+    retract standing
+    assert beaten
+    assert self `beaten` status/yes
+    retract piece/gnaw `heldBy` self
+    assert piece/gnaw `at` $place
+    retract tool/billhook `heldBy` self
+    assert tool/billhook `at` $place

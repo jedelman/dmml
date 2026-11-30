@@ -1,0 +1,87 @@
+machine custom/walking
+  states
+    kept
+
+  transition walk(who, here, there, way)
+    guard $way `from` $here
+    guard $way `to` $there
+    guard $way `passable` status/yes
+    guard $who `at` $here
+    guard $way `free` status/yes
+    retract $who `at` $here
+    assert $who `at` $there
+
+  transition walkWith(who, here, there, way, tool)
+    guard $way `from` $here
+    guard $way `to` $there
+    guard $way `passable` status/yes
+    guard $who `at` $here
+    guard $way `needs` $tool
+    guard $tool `heldBy` $who
+    retract $who `at` $here
+    assert $who `at` $there
+
+  transition walkWithBoth(who, here, there, way, tool, other)
+    guard $way `from` $here
+    guard $way `to` $there
+    guard $way `passable` status/yes
+    guard $who `at` $here
+    guard $way `needs` $tool
+    guard $way `needsAlso` $other
+    guard $tool `heldBy` $who
+    guard $other `heldBy` $who
+    retract $who `at` $here
+    assert $who `at` $there
+
+  transition walkKnowing(who, here, there, way, path, known)
+    guard $way `from` $here
+    guard $way `to` $there
+    guard $way `passable` status/yes
+    guard $who `at` $here
+    guard $way `needsKnowing` $path
+    guard $known `holder` $who
+    guard $known `of` $path
+    retract $who `at` $here
+    assert $who `at` $there
+
+  transition walkBack(who, here, there, way)
+    guard $way `to` $here
+    guard $way `from` $there
+    guard $way `passable` status/yes
+    guard $who `at` $here
+    guard $way `free` status/yes
+    retract $who `at` $here
+    assert $who `at` $there
+
+  transition walkBackWith(who, here, there, way, tool)
+    guard $way `to` $here
+    guard $way `from` $there
+    guard $way `passable` status/yes
+    guard $who `at` $here
+    guard $way `needs` $tool
+    guard $tool `heldBy` $who
+    retract $who `at` $here
+    assert $who `at` $there
+
+  transition walkBackWithBoth(who, here, there, way, tool, other)
+    guard $way `to` $here
+    guard $way `from` $there
+    guard $way `passable` status/yes
+    guard $who `at` $here
+    guard $way `needs` $tool
+    guard $way `needsAlso` $other
+    guard $tool `heldBy` $who
+    guard $other `heldBy` $who
+    retract $who `at` $here
+    assert $who `at` $there
+
+  transition walkBackKnowing(who, here, there, way, path, known)
+    guard $way `to` $here
+    guard $way `from` $there
+    guard $way `passable` status/yes
+    guard $who `at` $here
+    guard $way `needsKnowing` $path
+    guard $known `holder` $who
+    guard $known `of` $path
+    retract $who `at` $here
+    assert $who `at` $there

@@ -1,0 +1,7 @@
+commit take
+  declare relation heldBy
+  piece/buzzard `heldBy` player/page
+  consumes
+    fact local:061-beat-buzzard.dmml#fnv1a64:49bba632cd3c2efb
+      piece/buzzard . at = place/ashbridge
+

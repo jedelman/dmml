@@ -1,0 +1,4 @@
+{"machine": "hawk/one", "transition": "leaveAny", "params": {}, "fired": false, "reason": "ambiguous"}
+{"machine": "hawk/one", "transition": "leave", "params": {"perch": "perch/oak"}, "fired": true}
+{"machine": "hawk/one", "transition": "leaveAny", "params": {}, "fired": true}
+{"machine": "hawk/one", "transition": "leave", "params": {"perch": "perch/oak"}, "fired": false, "reason": "no-such-fact"}

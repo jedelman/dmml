@@ -1,0 +1,7 @@
+commit sprout
+  declare relation state
+  acorn/hedge1 `state` sprout
+  consumes
+    fact local:073-cache-red1.dmml#fnv1a64:9a73e9c789a48ce4
+      acorn/hedge1 . state
+

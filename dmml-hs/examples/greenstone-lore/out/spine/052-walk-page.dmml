@@ -1,7 +1,0 @@
-commit walk
-  declare relation at
-  player/page `at` region/fields
-  consumes
-    fact local:040-walk-page.dmml#fnv1a64:b1fe1530322a98ac
-      player/page . at = region/delvings
-

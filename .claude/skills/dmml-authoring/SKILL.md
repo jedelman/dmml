@@ -338,7 +338,7 @@ some facts come and go: "This [is] what consuming a fact is for." A
 retraction is a consumption: explicit, cited, the commit saying that
 something stopped being true. So a positive guard elsewhere going false
 because its fact was consumed is not a break anymore; that transition just
-can't fire now. Found by `examples/greenstone-lore/`, where a pond's literal
+can't fire now. Found by `examples/greenstone/`, where a pond's literal
 `guard sky/greenstone \`season\` season/winter` made the sky unable to turn
 to spring. From 2026-09-04 until this change the gate refused that (see
 `dev-journal/2026-11-30-consuming-is-not-breaking.md`). Repos pinning an

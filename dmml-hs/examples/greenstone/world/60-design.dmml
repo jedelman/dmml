@@ -1,0 +1,542 @@
+commit mints
+  lattice/greenstone . name = "Greenstone on its 16 by 8 lattice, columns A to P, rows 1 to 8"
+  lattice/greenstone/row1 . row = "bbbrrrRRRRhHHHHB"
+  lattice/greenstone/row2 . row = "bbgrrRRRRRhHHHHB"
+  lattice/greenstone/row3 . row = "mmmFFFLLLLhHTHHB"
+  lattice/greenstone/row4 . row = "mcmFFFLLLLaffHkB"
+  lattice/greenstone/row5 . row = "mmmFFFLLLLhffkkB"
+  lattice/greenstone/row6 . row = "eeeeeeeeeeheeeeB"
+  lattice/greenstone/row7 . row = "lllllllMpphkknkB"
+  lattice/greenstone/row8 . row = "lllllllpiphkkkkB"
+
+  place/library :: a kind/place
+  place/library . name = "Greenstone Library"
+  place/library `level` level/surface
+  place/library . glyphs = "L"
+  place/library `source` source/design
+
+  place/fields :: a kind/place
+  place/fields . name = "the North Fields"
+  place/fields `level` level/surface
+  place/fields . glyphs = "F"
+  place/fields `source` source/design
+
+  place/hedge :: a kind/place
+  place/hedge . name = "the Long Hedge"
+  place/hedge `level` level/surface
+  place/hedge . glyphs = "e"
+  place/hedge `source` source/design
+
+  place/holloway :: a kind/place
+  place/holloway . name = "the Holloway"
+  place/holloway `level` level/surface
+  place/holloway . glyphs = "h"
+  place/holloway `source` source/design
+
+  place/mill :: a kind/place
+  place/mill . name = "the mill"
+  place/mill `level` level/surface
+  place/mill . glyphs = "Mp"
+  place/mill `source` source/design
+
+  place/lammas :: a kind/place
+  place/lammas . name = "Lammas Field"
+  place/lammas `level` level/surface
+  place/lammas . glyphs = "l"
+  place/lammas `source` source/design
+
+  place/rookery :: a kind/place
+  place/rookery . name = "the Rookery"
+  place/rookery `level` level/surface
+  place/rookery . glyphs = "r"
+  place/rookery `source` source/design
+
+  place/barrows :: a kind/place
+  place/barrows . name = "the Barrows"
+  place/barrows `level` level/surface
+  place/barrows . glyphs = "b"
+  place/barrows `source` source/design
+
+  place/glow :: a kind/place
+  place/glow . name = "the glow-worm meadow"
+  place/glow `level` level/surface
+  place/glow . glyphs = "g"
+  place/glow `source` source/design
+
+  place/mistwood :: a kind/place
+  place/mistwood . name = "the Mistwood"
+  place/mistwood `level` level/surface
+  place/mistwood . glyphs = "m"
+  place/mistwood `source` source/design
+
+  place/coppice :: a kind/place
+  place/coppice . name = "the coppice"
+  place/coppice `level` level/surface
+  place/coppice . glyphs = "c"
+  place/coppice `source` source/design
+
+  place/underhedge :: a kind/place
+  place/underhedge . name = "the Underhedge"
+  place/underhedge . cell = "E6"
+  place/underhedge `level` level/below
+  place/underhedge `source` source/design
+
+  place/stacks :: a kind/place
+  place/stacks . name = "the stacks"
+  place/stacks . cell = "H4"
+  place/stacks `level` level/below
+  place/stacks `source` source/design
+
+  place/barrowhalls :: a kind/place
+  place/barrowhalls . name = "the barrow halls"
+  place/barrowhalls . cell = "B1"
+  place/barrowhalls `level` level/below
+  place/barrowhalls `source` source/design
+
+  place/ashbridge :: a kind/place
+  place/ashbridge . name = "the ash bridge"
+  place/ashbridge `level` level/surface
+  place/ashbridge . glyphs = "a"
+  place/ashbridge `source` source/design
+
+  place/hillfoot :: a kind/place
+  place/hillfoot . name = "the foot of Tithe Hill"
+  place/hillfoot `level` level/surface
+  place/hillfoot . glyphs = "f"
+  place/hillfoot `source` source/design
+
+  place/hill :: a kind/place
+  place/hill . name = "Tithe Hill"
+  place/hill `level` level/surface
+  place/hill . glyphs = "H"
+  place/hill `source` source/design
+
+  place/barn :: a kind/place
+  place/barn . name = "the Tithe Barn"
+  place/barn `level` level/surface
+  place/barn . glyphs = "T"
+  place/barn `source` source/design
+
+  place/barnloft :: a kind/place
+  place/barnloft . name = "the barn loft"
+  place/barnloft . cell = "M3"
+  place/barnloft `level` level/above
+  place/barnloft `source` source/design
+
+  place/culvert :: a kind/place
+  place/culvert . name = "the culvert"
+  place/culvert . cell = "K7"
+  place/culvert `level` level/below
+  place/culvert `source` source/design
+
+  place/carr :: a kind/place
+  place/carr . name = "the Carr"
+  place/carr `level` level/surface
+  place/carr . glyphs = "kn"
+  place/carr `source` source/design
+
+  place/heron :: a kind/place
+  place/heron . name = "Heronsholme"
+  place/heron `level` level/surface
+  place/heron . glyphs = "i"
+  place/heron `source` source/design
+
+  place/pollard :: a kind/place
+  place/pollard . name = "the great pollard"
+  place/pollard . cell = "N7"
+  place/pollard `level` level/below
+  place/pollard `source` source/design
+
+  place/springhead :: a kind/place
+  place/springhead . name = "the Springhead"
+  place/springhead . cell = "M2"
+  place/springhead `level` level/below
+  place/springhead `source` source/design
+
+  place/tower :: a kind/place
+  place/tower . name = "the tower"
+  place/tower . cell = "I4"
+  place/tower `level` level/above
+  place/tower `source` source/design
+
+  place/ridge :: a kind/place
+  place/ridge . name = "the scar"
+  place/ridge `level` level/surface
+  place/ridge . glyphs = "R"
+  place/ridge `source` source/design
+
+  place/burning :: a kind/place
+  place/burning . name = "the Burning"
+  place/burning `level` level/surface
+  place/burning . glyphs = "B"
+  place/burning `source` source/design
+
+  place/granary :: a kind/place
+  place/granary . name = "the Granary"
+  place/granary . cell = "M1"
+  place/granary `level` level/above
+  place/granary `source` source/design
+
+  place/delvings :: a kind/place
+  place/delvings . name = "the Delvings"
+  place/delvings . cell = "B1"
+  place/delvings `level` level/below
+  place/delvings `source` source/proposed
+
+  way/library/fields :: a kind/way
+  way/library/fields `from` place/library
+  way/library/fields `to` place/fields
+  way/library/fields `source` source/design
+  way/library/fields `free` status/yes
+  way/library/fields `passable` status/yes
+
+  way/library/hedge :: a kind/way
+  way/library/hedge `from` place/library
+  way/library/hedge `to` place/hedge
+  way/library/hedge `source` source/design
+  way/library/hedge `free` status/yes
+  way/library/hedge `passable` status/yes
+
+  way/library/holloway :: a kind/way
+  way/library/holloway `from` place/library
+  way/library/holloway `to` place/holloway
+  way/library/holloway `source` source/design
+  way/library/holloway `free` status/yes
+  way/library/holloway `passable` status/yes
+
+  way/library/mill :: a kind/way
+  way/library/mill `from` place/library
+  way/library/mill `to` place/mill
+  way/library/mill `source` source/design
+  way/library/mill `free` status/yes
+  way/library/mill `passable` status/yes
+
+  way/mill/lammas :: a kind/way
+  way/mill/lammas `from` place/mill
+  way/mill/lammas `to` place/lammas
+  way/mill/lammas `source` source/design
+  way/mill/lammas `free` status/yes
+  way/mill/lammas `passable` status/yes
+
+  way/hedge/lammas :: a kind/way
+  way/hedge/lammas `from` place/hedge
+  way/hedge/lammas `to` place/lammas
+  way/hedge/lammas `source` source/design
+  way/hedge/lammas `free` status/yes
+  way/hedge/lammas `passable` status/yes
+
+  way/hedge/fields :: a kind/way
+  way/hedge/fields `from` place/hedge
+  way/hedge/fields `to` place/fields
+  way/hedge/fields `source` source/design
+  way/hedge/fields `free` status/yes
+  way/hedge/fields `passable` status/yes
+
+  way/fields/rookery :: a kind/way
+  way/fields/rookery `from` place/fields
+  way/fields/rookery `to` place/rookery
+  way/fields/rookery `source` source/design
+  way/fields/rookery `free` status/yes
+  way/fields/rookery `passable` status/yes
+
+  way/rookery/barrows :: a kind/way
+  way/rookery/barrows `from` place/rookery
+  way/rookery/barrows `to` place/barrows
+  way/rookery/barrows `source` source/design
+  way/rookery/barrows `free` status/yes
+  way/rookery/barrows `passable` status/yes
+
+  way/barrows/glow :: a kind/way
+  way/barrows/glow `from` place/barrows
+  way/barrows/glow `to` place/glow
+  way/barrows/glow `source` source/design
+  way/barrows/glow `free` status/yes
+  way/barrows/glow `passable` status/yes
+
+  way/fields/mistwood :: a kind/way
+  way/fields/mistwood `from` place/fields
+  way/fields/mistwood `to` place/mistwood
+  way/fields/mistwood `source` source/design
+  way/fields/mistwood `free` status/yes
+  way/fields/mistwood `opensWith` tool/billhook
+  way/fields/mistwood `state` sealed
+
+  way/lammas/mistwood :: a kind/way
+  way/lammas/mistwood `from` place/lammas
+  way/lammas/mistwood `to` place/mistwood
+  way/lammas/mistwood `source` source/design
+  way/lammas/mistwood `free` status/yes
+  way/lammas/mistwood `opensWith` tool/billhook
+  way/lammas/mistwood `state` sealed
+
+  way/mistwood/coppice :: a kind/way
+  way/mistwood/coppice `from` place/mistwood
+  way/mistwood/coppice `to` place/coppice
+  way/mistwood/coppice `source` source/design
+  way/mistwood/coppice `needsKnowing` path/mistwood
+  way/mistwood/coppice `passable` status/yes
+
+  way/hedge/underhedge :: a kind/way
+  way/hedge/underhedge `from` place/hedge
+  way/hedge/underhedge `to` place/underhedge
+  way/hedge/underhedge `source` source/design
+  way/hedge/underhedge `free` status/yes
+  way/hedge/underhedge `opensWith` tool/billhook
+  way/hedge/underhedge `state` sealed
+
+  way/library/stacks :: a kind/way
+  way/library/stacks `from` place/library
+  way/library/stacks `to` place/stacks
+  way/library/stacks `source` source/design
+  way/library/stacks `needs` tool/lantern
+  way/library/stacks `passable` status/yes
+
+  way/barrows/barrowhalls :: a kind/way
+  way/barrows/barrowhalls `from` place/barrows
+  way/barrows/barrowhalls `to` place/barrowhalls
+  way/barrows/barrowhalls `source` source/design
+  way/barrows/barrowhalls `needs` tool/pole
+  way/barrows/barrowhalls `needsAlso` tool/lantern
+  way/barrows/barrowhalls `passable` status/yes
+
+  way/holloway/ashbridge :: a kind/way
+  way/holloway/ashbridge `from` place/holloway
+  way/holloway/ashbridge `to` place/ashbridge
+  way/holloway/ashbridge `source` source/design
+  way/holloway/ashbridge `needs` tool/pole
+  way/holloway/ashbridge `passable` status/yes
+
+  way/ashbridge/hillfoot :: a kind/way
+  way/ashbridge/hillfoot `from` place/ashbridge
+  way/ashbridge/hillfoot `to` place/hillfoot
+  way/ashbridge/hillfoot `source` source/design
+  way/ashbridge/hillfoot `free` status/yes
+  way/ashbridge/hillfoot `passable` status/yes
+
+  way/hillfoot/hill :: a kind/way
+  way/hillfoot/hill `from` place/hillfoot
+  way/hillfoot/hill `to` place/hill
+  way/hillfoot/hill `source` source/design
+  way/hillfoot/hill `free` status/yes
+  way/hillfoot/hill `passable` status/yes
+
+  way/hill/barn :: a kind/way
+  way/hill/barn `from` place/hill
+  way/hill/barn `to` place/barn
+  way/hill/barn `source` source/design
+  way/hill/barn `free` status/yes
+  way/hill/barn `passable` status/yes
+
+  way/barn/barnloft :: a kind/way
+  way/barn/barnloft `from` place/barn
+  way/barn/barnloft `to` place/barnloft
+  way/barn/barnloft `source` source/design
+  way/barn/barnloft `needs` tool/rope
+  way/barn/barnloft `passable` status/yes
+
+  way/holloway/culvert :: a kind/way
+  way/holloway/culvert `from` place/holloway
+  way/holloway/culvert `to` place/culvert
+  way/holloway/culvert `source` source/design
+  way/holloway/culvert `free` status/yes
+  way/holloway/culvert `opensWith` tool/mattock
+  way/holloway/culvert `state` sealed
+
+  way/underhedge/culvert :: a kind/way
+  way/underhedge/culvert `from` place/underhedge
+  way/underhedge/culvert `to` place/culvert
+  way/underhedge/culvert `source` source/design
+  way/underhedge/culvert `free` status/yes
+  way/underhedge/culvert `opensWith` tool/mattock
+  way/underhedge/culvert `state` sealed
+
+  way/culvert/carr :: a kind/way
+  way/culvert/carr `from` place/culvert
+  way/culvert/carr `to` place/carr
+  way/culvert/carr `source` source/design
+  way/culvert/carr `free` status/yes
+  way/culvert/carr `passable` status/yes
+
+  way/hedge/carr :: a kind/way
+  way/hedge/carr `from` place/hedge
+  way/hedge/carr `to` place/carr
+  way/hedge/carr `source` source/design
+  way/hedge/carr `free` status/yes
+  way/hedge/carr `passable` status/yes
+
+  way/mill/heron :: a kind/way
+  way/mill/heron `from` place/mill
+  way/mill/heron `to` place/heron
+  way/mill/heron `source` source/design
+  way/mill/heron `needs` tool/coracle
+  way/mill/heron `passable` status/yes
+
+  way/carr/pollard :: a kind/way
+  way/carr/pollard `from` place/carr
+  way/carr/pollard `to` place/pollard
+  way/carr/pollard `source` source/design
+  way/carr/pollard `needs` tool/coracle
+  way/carr/pollard `passable` status/yes
+
+  way/pollard/springhead :: a kind/way
+  way/pollard/springhead `from` place/pollard
+  way/pollard/springhead `to` place/springhead
+  way/pollard/springhead `source` source/design
+  way/pollard/springhead `needs` tool/lantern
+  way/pollard/springhead `passable` status/yes
+
+  way/library/tower :: a kind/way
+  way/library/tower `from` place/library
+  way/library/tower `to` place/tower
+  way/library/tower `source` source/design
+  way/library/tower `needs` tool/rope
+  way/library/tower `passable` status/yes
+
+  way/rookery/ridge :: a kind/way
+  way/rookery/ridge `from` place/rookery
+  way/rookery/ridge `to` place/ridge
+  way/rookery/ridge `source` source/design
+  way/rookery/ridge `needs` tool/rope
+  way/rookery/ridge `passable` status/yes
+
+  way/ridge/hill :: a kind/way
+  way/ridge/hill `from` place/ridge
+  way/ridge/hill `to` place/hill
+  way/ridge/hill `source` source/design
+  way/ridge/hill `free` status/yes
+  way/ridge/hill `passable` status/yes
+
+  way/carr/burning :: a kind/way
+  way/carr/burning `from` place/carr
+  way/carr/burning `to` place/burning
+  way/carr/burning `source` source/design
+  way/carr/burning `free` status/yes
+
+  way/hillfoot/burning :: a kind/way
+  way/hillfoot/burning `from` place/hillfoot
+  way/hillfoot/burning `to` place/burning
+  way/hillfoot/burning `source` source/design
+  way/hillfoot/burning `free` status/yes
+
+  way/springhead/granary :: a kind/way
+  way/springhead/granary `from` place/springhead
+  way/springhead/granary `to` place/granary
+  way/springhead/granary `source` source/design
+  way/springhead/granary `needs` tool/rope
+
+  way/barn/granary :: a kind/way
+  way/barn/granary `from` place/barn
+  way/barn/granary `to` place/granary
+  way/barn/granary `source` source/design
+  way/barn/granary `free` status/yes
+
+  way/tower/rookery :: a kind/way
+  way/tower/rookery `from` place/tower
+  way/tower/rookery `to` place/rookery
+  way/tower/rookery `source` source/design
+  way/tower/rookery `needs` tool/call
+  way/tower/rookery `passable` status/yes
+
+  way/tower/pollard :: a kind/way
+  way/tower/pollard `from` place/tower
+  way/tower/pollard `to` place/pollard
+  way/tower/pollard `source` source/design
+  way/tower/pollard `needs` tool/call
+  way/tower/pollard `passable` status/yes
+
+  way/tower/barrows :: a kind/way
+  way/tower/barrows `from` place/tower
+  way/tower/barrows `to` place/barrows
+  way/tower/barrows `source` source/design
+  way/tower/barrows `needs` tool/call
+  way/tower/barrows `passable` status/yes
+
+  way/tower/mill :: a kind/way
+  way/tower/mill `from` place/tower
+  way/tower/mill `to` place/mill
+  way/tower/mill `source` source/design
+  way/tower/mill `needs` tool/call
+  way/tower/mill `passable` status/yes
+
+  way/barrowhalls/delvings :: a kind/way
+  way/barrowhalls/delvings `from` place/barrowhalls
+  way/barrowhalls/delvings `to` place/delvings
+  way/barrowhalls/delvings `source` source/proposed
+  way/barrowhalls/delvings `free` status/yes
+  way/barrowhalls/delvings `passable` status/yes
+
+  tool/lantern `at` place/glow
+  tool/pole `at` place/coppice
+  tool/call `at` place/tower
+  book/mistwood `at` place/stacks
+  sign/springhead `at` place/springhead
+  book/mistwood . name = "A book of the Mistwood's paths"
+  sign/springhead . text = "The commons' water rises right under the Granary."
+  path/mistwood . name = "the path through the Mistwood"
+
+  captain/gnaw `state` standing
+  piece/gnaw `heldBy` captain/gnaw
+  piece/gnaw `isPiece` status/yes
+  tool/billhook `heldBy` captain/gnaw
+
+  captain/buzzard :: a kind/beast
+  captain/buzzard `at` place/ashbridge
+  captain/buzzard `source` source/design
+  captain/buzzard `state` standing
+  piece/buzzard `heldBy` captain/buzzard
+  piece/buzzard `isPiece` status/yes
+
+  captain/ninefold :: a kind/beast
+  captain/ninefold `at` place/barrowhalls
+  captain/ninefold `source` source/design
+  captain/ninefold `state` standing
+  piece/ninefold `heldBy` captain/ninefold
+  piece/ninefold `isPiece` status/yes
+  tool/mattock `heldBy` captain/ninefold
+
+  captain/hollowhorn :: a kind/beast
+  captain/hollowhorn `at` place/barnloft
+  captain/hollowhorn `source` source/design
+  captain/hollowhorn `state` standing
+  piece/hollowhorn `heldBy` captain/hollowhorn
+  piece/hollowhorn `isPiece` status/yes
+
+  captain/ratking :: a kind/beast
+  captain/ratking `at` place/culvert
+  captain/ratking `source` source/design
+  captain/ratking `state` standing
+  piece/ratking `heldBy` captain/ratking
+  piece/ratking `isPiece` status/yes
+
+  captain/stillwater :: a kind/beast
+  captain/stillwater `at` place/heron
+  captain/stillwater `source` source/design
+  captain/stillwater `state` standing
+  piece/stillwater `heldBy` captain/stillwater
+  piece/stillwater `isPiece` status/yes
+
+  captain/brackwater :: a kind/beast
+  captain/brackwater `at` place/pollard
+  captain/brackwater `source` source/design
+  captain/brackwater `state` standing
+  piece/brackwater `heldBy` captain/brackwater
+  piece/brackwater `isPiece` status/yes
+
+  captain/oldsmoke :: a kind/beast
+  captain/oldsmoke `at` place/burning
+  captain/oldsmoke `source` source/design
+  captain/oldsmoke `state` standing
+  piece/oldsmoke `heldBy` captain/oldsmoke
+  piece/oldsmoke `isPiece` status/yes
+
+  npc/delve :: a kind/beast
+  npc/delve . name = "Old Delve"
+  npc/delve `at` place/library
+  npc/delve `source` source/game
+
+  mercy/bell `state` n0
+  mercy/bell . name = "Mercy"
+  fire/burning `state` haze
+  folk/hedge `state` plaiting
+  folk/carr `state` weaving
+  captain/tally `at` place/granary

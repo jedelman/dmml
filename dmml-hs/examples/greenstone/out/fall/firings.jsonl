@@ -1,0 +1,265 @@
+{"machine": "custom/walking", "transition": "walk", "params": {"who": "player/page", "here": "place/library", "there": "place/mill", "way": "way/library/mill"}, "fired": true}
+{"machine": "fire/burning", "transition": "toAsh", "params": {}, "fired": false}
+{"machine": "fire/burning", "transition": "toEmbers", "params": {}, "fired": false}
+{"machine": "fire/burning", "transition": "toRedSky", "params": {}, "fired": false}
+{"machine": "custom/walking", "transition": "walk", "params": {"who": "npc/wick", "here": "place/library", "there": "place/mill", "way": "way/library/mill"}, "fired": true}
+{"machine": "fire/burning", "transition": "toAsh", "params": {}, "fired": false}
+{"machine": "fire/burning", "transition": "toEmbers", "params": {}, "fired": false}
+{"machine": "fire/burning", "transition": "toRedSky", "params": {}, "fired": false}
+{"machine": "custom/falling", "transition": "fall", "params": {"who": "player/page", "place": "place/mill", "foe": "captain/gnaw", "lacked": "demand/parry", "event": "event/fall1"}, "fired": true}
+{"machine": "fire/burning", "transition": "toAsh", "params": {}, "fired": false}
+{"machine": "fire/burning", "transition": "toEmbers", "params": {}, "fired": false}
+{"machine": "fire/burning", "transition": "toRedSky", "params": {}, "fired": false}
+{"machine": "custom/seeing", "transition": "see", "params": {"who": "npc/wick", "place": "place/mill", "thing": "event/fall1", "seen": "know/wick/event/fall1"}, "fired": true}
+{"machine": "fire/burning", "transition": "toAsh", "params": {}, "fired": false}
+{"machine": "fire/burning", "transition": "toEmbers", "params": {}, "fired": false}
+{"machine": "fire/burning", "transition": "toRedSky", "params": {}, "fired": false}
+{"machine": "satchel/page", "transition": "drop", "params": {"acorn": "acorn/mill1", "place": "place/mill"}, "fired": true}
+{"machine": "fire/burning", "transition": "toAsh", "params": {}, "fired": false}
+{"machine": "fire/burning", "transition": "toEmbers", "params": {}, "fired": false}
+{"machine": "fire/burning", "transition": "toRedSky", "params": {}, "fired": false}
+{"machine": "custom/walking", "transition": "walkBack", "params": {"who": "player/page", "here": "place/mill", "there": "place/library", "way": "way/library/mill"}, "fired": true}
+{"machine": "fire/burning", "transition": "toAsh", "params": {}, "fired": false}
+{"machine": "fire/burning", "transition": "toEmbers", "params": {}, "fired": false}
+{"machine": "fire/burning", "transition": "toRedSky", "params": {}, "fired": false}
+{"machine": "custom/walking", "transition": "walkBack", "params": {"who": "npc/wick", "here": "place/mill", "there": "place/library", "way": "way/library/mill"}, "fired": true}
+{"machine": "fire/burning", "transition": "toAsh", "params": {}, "fired": false}
+{"machine": "fire/burning", "transition": "toEmbers", "params": {}, "fired": false}
+{"machine": "fire/burning", "transition": "toRedSky", "params": {}, "fired": false}
+{"machine": "custom/telling", "transition": "tell", "params": {"teller": "npc/wick", "listener": "npc/tamsin", "place": "place/library", "thing": "event/fall1", "told": "know/wick/event/fall1", "heard": "know/tamsin/event/fall1"}, "fired": true}
+{"machine": "fire/burning", "transition": "toAsh", "params": {}, "fired": false}
+{"machine": "fire/burning", "transition": "toEmbers", "params": {}, "fired": false}
+{"machine": "fire/burning", "transition": "toRedSky", "params": {}, "fired": false}
+{"machine": "custom/telling", "transition": "tell", "params": {"teller": "npc/tamsin", "listener": "npc/wend", "place": "place/library", "thing": "event/fall1", "told": "know/tamsin/event/fall1", "heard": "know/wend/event/fall1"}, "fired": true}
+{"machine": "fire/burning", "transition": "toAsh", "params": {}, "fired": false}
+{"machine": "fire/burning", "transition": "toEmbers", "params": {}, "fired": false}
+{"machine": "fire/burning", "transition": "toRedSky", "params": {}, "fired": false}
+{"machine": "npc/wend", "transition": "advise", "params": {"heard": "know/wend/event/fall1", "fall": "event/fall1", "place": "place/library", "page": "player/page"}, "fired": true}
+{"machine": "fire/burning", "transition": "toAsh", "params": {}, "fired": false}
+{"machine": "fire/burning", "transition": "toEmbers", "params": {}, "fired": false}
+{"machine": "fire/burning", "transition": "toRedSky", "params": {}, "fired": false}
+{"machine": "npc/rue", "transition": "advise", "params": {"heard": "know/rue/event/fall1", "fall": "event/fall1", "place": "place/library", "page": "player/page"}, "fired": false}
+{"machine": "fire/burning", "transition": "toAsh", "params": {}, "fired": false}
+{"machine": "fire/burning", "transition": "toEmbers", "params": {}, "fired": false}
+{"machine": "fire/burning", "transition": "toRedSky", "params": {}, "fired": false}
+{"machine": "custom/telling", "transition": "tell", "params": {"teller": "npc/tamsin", "listener": "npc/rue", "place": "place/library", "thing": "event/fall1", "told": "know/tamsin/event/fall1", "heard": "know/rue/event/fall1"}, "fired": true}
+{"machine": "fire/burning", "transition": "toAsh", "params": {}, "fired": false}
+{"machine": "fire/burning", "transition": "toEmbers", "params": {}, "fired": false}
+{"machine": "fire/burning", "transition": "toRedSky", "params": {}, "fired": false}
+{"machine": "npc/rue", "transition": "advise", "params": {"heard": "know/rue/event/fall1", "fall": "event/fall1", "place": "place/library", "page": "player/page"}, "fired": true}
+{"machine": "fire/burning", "transition": "toAsh", "params": {}, "fired": false}
+{"machine": "fire/burning", "transition": "toEmbers", "params": {}, "fired": false}
+{"machine": "fire/burning", "transition": "toRedSky", "params": {}, "fired": false}
+{"machine": "squirrel/red1", "transition": "cache", "params": {"acorn": "acorn/hedge1", "place": "place/hedge"}, "fired": true}
+{"machine": "fire/burning", "transition": "toAsh", "params": {}, "fired": false}
+{"machine": "fire/burning", "transition": "toEmbers", "params": {}, "fired": false}
+{"machine": "fire/burning", "transition": "toRedSky", "params": {}, "fired": false}
+{"machine": "satchel/page", "transition": "spendLast", "params": {}, "fired": true}
+{"machine": "fire/burning", "transition": "toAsh", "params": {}, "fired": false}
+{"machine": "fire/burning", "transition": "toEmbers", "params": {}, "fired": false}
+{"machine": "fire/burning", "transition": "toRedSky", "params": {}, "fired": false}
+{"machine": "custom/walking", "transition": "walk", "params": {"who": "player/page", "here": "place/library", "there": "place/mill", "way": "way/library/mill"}, "fired": true}
+{"machine": "fire/burning", "transition": "toAsh", "params": {}, "fired": false}
+{"machine": "fire/burning", "transition": "toEmbers", "params": {}, "fired": false}
+{"machine": "fire/burning", "transition": "toRedSky", "params": {}, "fired": false}
+{"machine": "custom/falling", "transition": "fall", "params": {"who": "player/page", "place": "place/mill", "foe": "captain/gnaw", "lacked": "demand/parry", "event": "event/fall2"}, "fired": true}
+{"machine": "fire/burning", "transition": "toAsh", "params": {}, "fired": false}
+{"machine": "fire/burning", "transition": "toEmbers", "params": {}, "fired": false}
+{"machine": "fire/burning", "transition": "toRedSky", "params": {}, "fired": false}
+{"machine": "satchel/page", "transition": "drop", "params": {"acorn": "acorn/mill2", "place": "place/mill"}, "fired": false}
+{"machine": "fire/burning", "transition": "toAsh", "params": {}, "fired": false}
+{"machine": "fire/burning", "transition": "toEmbers", "params": {}, "fired": false}
+{"machine": "fire/burning", "transition": "toRedSky", "params": {}, "fired": false}
+{"machine": "custom/walking", "transition": "walkBack", "params": {"who": "player/page", "here": "place/mill", "there": "place/library", "way": "way/library/mill"}, "fired": true}
+{"machine": "fire/burning", "transition": "toAsh", "params": {}, "fired": false}
+{"machine": "fire/burning", "transition": "toEmbers", "params": {}, "fired": false}
+{"machine": "fire/burning", "transition": "toRedSky", "params": {}, "fired": false}
+{"machine": "sky/greenstone", "transition": "turnWinter", "params": {}, "fired": true}
+{"machine": "fire/burning", "transition": "toAsh", "params": {}, "fired": false}
+{"machine": "fire/burning", "transition": "toEmbers", "params": {}, "fired": false}
+{"machine": "fire/burning", "transition": "toRedSky", "params": {}, "fired": false}
+{"machine": "acorn/mill1", "transition": "sprout", "params": {}, "fired": false}
+{"machine": "fire/burning", "transition": "toAsh", "params": {}, "fired": false}
+{"machine": "fire/burning", "transition": "toEmbers", "params": {}, "fired": false}
+{"machine": "fire/burning", "transition": "toRedSky", "params": {}, "fired": false}
+{"machine": "sky/greenstone", "transition": "turnSpring", "params": {}, "fired": true}
+{"machine": "fire/burning", "transition": "toAsh", "params": {}, "fired": false}
+{"machine": "fire/burning", "transition": "toEmbers", "params": {}, "fired": false}
+{"machine": "fire/burning", "transition": "toRedSky", "params": {}, "fired": false}
+{"machine": "acorn/mill1", "transition": "sprout", "params": {}, "fired": true}
+{"machine": "fire/burning", "transition": "toAsh", "params": {}, "fired": false}
+{"machine": "fire/burning", "transition": "toEmbers", "params": {}, "fired": false}
+{"machine": "fire/burning", "transition": "toRedSky", "params": {}, "fired": false}
+{"machine": "acorn/hedge1", "transition": "sprout", "params": {}, "fired": true}
+{"machine": "fire/burning", "transition": "toAsh", "params": {}, "fired": false}
+{"machine": "fire/burning", "transition": "toEmbers", "params": {}, "fired": false}
+{"machine": "fire/burning", "transition": "toRedSky", "params": {}, "fired": false}
+{"machine": "sky/greenstone", "transition": "turnSummer", "params": {}, "fired": true}
+{"machine": "fire/burning", "transition": "toAsh", "params": {}, "fired": false}
+{"machine": "fire/burning", "transition": "toEmbers", "params": {}, "fired": false}
+{"machine": "fire/burning", "transition": "toRedSky", "params": {}, "fired": false}
+{"machine": "acorn/mill1", "transition": "leaf", "params": {}, "fired": true}
+{"machine": "fire/burning", "transition": "toAsh", "params": {}, "fired": false}
+{"machine": "fire/burning", "transition": "toEmbers", "params": {}, "fired": false}
+{"machine": "fire/burning", "transition": "toRedSky", "params": {}, "fired": false}
+{"machine": "sky/greenstone", "transition": "turnAutumn", "params": {}, "fired": true}
+{"machine": "fire/burning", "transition": "toAsh", "params": {}, "fired": false}
+{"machine": "fire/burning", "transition": "toEmbers", "params": {}, "fired": false}
+{"machine": "fire/burning", "transition": "toRedSky", "params": {}, "fired": false}
+{"machine": "satchel/page", "transition": "fill", "params": {}, "fired": true}
+{"machine": "fire/burning", "transition": "toAsh", "params": {}, "fired": false}
+{"machine": "fire/burning", "transition": "toEmbers", "params": {}, "fired": false}
+{"machine": "fire/burning", "transition": "toRedSky", "params": {}, "fired": false}
+{"machine": "fact/acornseed", "transition": "learn", "params": {"who": "player/page", "known": "know/page/fact/acornseed", "r1": "know/page/fact/acornsuse", "r2": "know/page/fact/acornsmoney", "r3": "know/page/fact/squirrelcaches"}, "fired": false, "sweep": true}
+{"machine": "fact/acornsmoney", "transition": "learn", "params": {"who": "player/page", "known": "know/page/fact/acornsmoney", "r1": "know/page/detail/tollgate", "r2": "know/page/detail/kindling"}, "fired": false, "sweep": true}
+{"machine": "fact/acornsuse", "transition": "learn", "params": {"who": "player/page", "known": "know/page/fact/acornsuse", "r1": "know/page/fact/tamsinhearths", "r2": "know/page/detail/sling"}, "fired": false, "sweep": true}
+{"machine": "fact/blackiron", "transition": "learn", "params": {"who": "player/page", "known": "know/page/fact/blackiron", "r1": "know/page/detail/potheap", "r2": "know/page/fact/delverslive"}, "fired": false, "sweep": true}
+{"machine": "fact/crewsfee", "transition": "learn", "params": {"who": "player/page", "known": "know/page/fact/crewsfee", "r1": "know/page/detail/kindling", "r2": "know/page/fact/acornsmoney"}, "fired": false, "sweep": true}
+{"machine": "fact/deeplines", "transition": "learn", "params": {"who": "player/page", "known": "know/page/fact/deeplines", "r1": "know/page/fact/signposts", "r2": "know/page/fact/flintworking", "r3": "know/page/detail/delvingslines"}, "fired": false, "sweep": true}
+{"machine": "fact/delverslive", "transition": "learn", "params": {"who": "player/page", "known": "know/page/fact/delverslive", "r1": "know/page/detail/kilns"}, "fired": false, "sweep": true}
+{"machine": "fact/fearedmice", "transition": "learn", "params": {"who": "player/page", "known": "know/page/fact/fearedmice", "r1": "know/page/fact/staddlepurpose", "r2": "know/page/fact/hedgefolklive"}, "fired": false, "sweep": true}
+{"machine": "fact/flintworking", "transition": "learn", "params": {"who": "player/page", "known": "know/page/fact/flintworking", "r1": "know/page/detail/flintpicks", "r2": "know/page/fact/delverslive"}, "fired": false, "sweep": true}
+{"machine": "fact/goldbronze", "transition": "learn", "params": {"who": "player/page", "known": "know/page/fact/goldbronze", "r1": "know/page/detail/goldtool", "r2": "know/page/detail/tallytoken"}, "fired": false, "sweep": true}
+{"machine": "fact/granaryfood", "transition": "learn", "params": {"who": "player/page", "known": "know/page/fact/granaryfood", "r1": "know/page/detail/sackline", "r2": "know/page/detail/staddlestones"}, "fired": false, "sweep": true}
+{"machine": "fact/grubbing", "transition": "learnByEye", "params": {"who": "player/page", "known": "know/page/fact/grubbing", "r1": "know/page/detail/stumps", "r2": "know/page/detail/sackline"}, "fired": false, "sweep": true}
+{"machine": "fact/hareslive", "transition": "learn", "params": {"who": "player/page", "known": "know/page/fact/hareslive", "r1": "know/page/detail/hareforms"}, "fired": false, "sweep": true}
+{"machine": "fact/hedgefolklive", "transition": "learn", "params": {"who": "player/page", "known": "know/page/fact/hedgefolklive", "r1": "know/page/detail/hedgedoors"}, "fired": false, "sweep": true}
+{"machine": "fact/hedgelaying", "transition": "learn", "params": {"who": "player/page", "known": "know/page/fact/hedgelaying", "r1": "know/page/detail/hedgedoors", "r2": "know/page/fact/hedgefolklive"}, "fired": false, "sweep": true}
+{"machine": "fact/hedgeunplanted", "transition": "learn", "params": {"who": "player/page", "known": "know/page/fact/hedgeunplanted", "r1": "know/page/fact/squirrelcaches", "r2": "know/page/fact/hedgeolder"}, "fired": false, "sweep": true}
+{"machine": "fact/hedgeunplanted", "transition": "learnFromLaying", "params": {"who": "player/page", "known": "know/page/fact/hedgeunplanted", "r1": "know/page/fact/squirrelcaches", "r2": "know/page/fact/hedgelaying", "r3": "know/page/detail/hedgeoaks"}, "fired": false, "sweep": true}
+{"machine": "fact/kitchensstripped", "transition": "learn", "params": {"who": "player/page", "known": "know/page/fact/kitchensstripped", "r1": "know/page/detail/pothelm", "r2": "know/page/detail/tamsinlid"}, "fired": false, "sweep": true}
+{"machine": "path/mistwood", "transition": "learn", "params": {"who": "player/page", "known": "know/page/path/mistwood", "r1": "know/page/book/mistwood"}, "fired": false, "sweep": true}
+{"machine": "fact/rangforsleep", "transition": "learn", "params": {"who": "player/page", "known": "know/page/fact/rangforsleep", "r1": "know/page/fact/mercysupper", "r2": "know/page/fact/mercybroken", "r3": "know/page/detail/inscription"}, "fired": false, "sweep": true}
+{"machine": "fact/rangforsleep", "transition": "learnFromSleepers", "params": {"who": "player/page", "known": "know/page/fact/rangforsleep", "r1": "know/page/fact/waking", "r2": "know/page/fact/mercybroken", "r3": "know/page/detail/inscription"}, "fired": false, "sweep": true}
+{"machine": "fact/sharedtable", "transition": "learn", "params": {"who": "player/page", "known": "know/page/fact/sharedtable", "r1": "know/page/fact/mercysupper", "r2": "know/page/fact/tithe", "r3": "know/page/fact/tamsinhearths"}, "fired": false, "sweep": true}
+{"machine": "fact/sharedtable", "transition": "learnFromFeast", "params": {"who": "player/page", "known": "know/page/fact/sharedtable", "r1": "know/page/fact/supperfeast", "r2": "know/page/fact/kitchensstripped", "r3": "know/page/fact/tamsinhearths"}, "fired": false, "sweep": true}
+{"machine": "fact/signposts", "transition": "learn", "params": {"who": "player/page", "known": "know/page/fact/signposts", "r1": "know/page/detail/chalkfigure", "r2": "know/page/detail/mapfill"}, "fired": false, "sweep": true}
+{"machine": "fact/squirrelcaches", "transition": "learn", "params": {"who": "player/page", "known": "know/page/fact/squirrelcaches", "r1": "know/page/detail/squirrelcache", "r2": "know/page/detail/sapling"}, "fired": false, "sweep": true}
+{"machine": "fact/staddlepurpose", "transition": "learn", "params": {"who": "player/page", "known": "know/page/fact/staddlepurpose", "r1": "know/page/detail/staddlestones", "r2": "know/page/detail/notunnel"}, "fired": false, "sweep": true}
+{"machine": "fact/supperfeast", "transition": "learn", "params": {"who": "player/page", "known": "know/page/fact/supperfeast", "r1": "know/page/book/calendar", "r2": "know/page/detail/emptyautumn"}, "fired": false, "sweep": true}
+{"machine": "fact/takenback", "transition": "learn", "params": {"who": "player/page", "known": "know/page/fact/takenback", "r1": "know/page/fact/blackiron", "r2": "know/page/fact/goldbronze"}, "fired": false, "sweep": true}
+{"machine": "fact/tithe", "transition": "learn", "params": {"who": "player/page", "known": "know/page/fact/tithe", "r1": "know/page/detail/tollgate", "r2": "know/page/fact/kitchensstripped"}, "fired": false, "sweep": true}
+{"machine": "fact/waking", "transition": "learn", "params": {"who": "player/page", "known": "know/page/fact/waking", "r1": "know/page/detail/sleepingwood"}, "fired": false, "sweep": true}
+{"machine": "fact/waking", "transition": "learnFromBook", "params": {"who": "player/page", "known": "know/page/fact/waking", "r1": "know/page/book/calendar"}, "fired": false, "sweep": true}
+{"machine": "fact/acornseed", "transition": "learn", "params": {"who": "npc/rue", "known": "know/rue/fact/acornseed", "r1": "know/rue/fact/acornsuse", "r2": "know/rue/fact/acornsmoney", "r3": "know/rue/fact/squirrelcaches"}, "fired": false, "sweep": true}
+{"machine": "fact/acornsmoney", "transition": "learn", "params": {"who": "npc/rue", "known": "know/rue/fact/acornsmoney", "r1": "know/rue/detail/tollgate", "r2": "know/rue/detail/kindling"}, "fired": false, "sweep": true}
+{"machine": "fact/acornsuse", "transition": "learn", "params": {"who": "npc/rue", "known": "know/rue/fact/acornsuse", "r1": "know/rue/fact/tamsinhearths", "r2": "know/rue/detail/sling"}, "fired": false, "sweep": true}
+{"machine": "fact/blackiron", "transition": "learn", "params": {"who": "npc/rue", "known": "know/rue/fact/blackiron", "r1": "know/rue/detail/potheap", "r2": "know/rue/fact/delverslive"}, "fired": false, "sweep": true}
+{"machine": "fact/crewsfee", "transition": "learn", "params": {"who": "npc/rue", "known": "know/rue/fact/crewsfee", "r1": "know/rue/detail/kindling", "r2": "know/rue/fact/acornsmoney"}, "fired": false, "sweep": true}
+{"machine": "fact/deeplines", "transition": "learn", "params": {"who": "npc/rue", "known": "know/rue/fact/deeplines", "r1": "know/rue/fact/signposts", "r2": "know/rue/fact/flintworking", "r3": "know/rue/detail/delvingslines"}, "fired": false, "sweep": true}
+{"machine": "fact/delverslive", "transition": "learn", "params": {"who": "npc/rue", "known": "know/rue/fact/delverslive", "r1": "know/rue/detail/kilns"}, "fired": false, "sweep": true}
+{"machine": "fact/fearedmice", "transition": "learn", "params": {"who": "npc/rue", "known": "know/rue/fact/fearedmice", "r1": "know/rue/fact/staddlepurpose", "r2": "know/rue/fact/hedgefolklive"}, "fired": false, "sweep": true}
+{"machine": "fact/flintworking", "transition": "learn", "params": {"who": "npc/rue", "known": "know/rue/fact/flintworking", "r1": "know/rue/detail/flintpicks", "r2": "know/rue/fact/delverslive"}, "fired": false, "sweep": true}
+{"machine": "fact/goldbronze", "transition": "learn", "params": {"who": "npc/rue", "known": "know/rue/fact/goldbronze", "r1": "know/rue/detail/goldtool", "r2": "know/rue/detail/tallytoken"}, "fired": false, "sweep": true}
+{"machine": "fact/granaryfood", "transition": "learn", "params": {"who": "npc/rue", "known": "know/rue/fact/granaryfood", "r1": "know/rue/detail/sackline", "r2": "know/rue/detail/staddlestones"}, "fired": false, "sweep": true}
+{"machine": "fact/hareslive", "transition": "learn", "params": {"who": "npc/rue", "known": "know/rue/fact/hareslive", "r1": "know/rue/detail/hareforms"}, "fired": false, "sweep": true}
+{"machine": "fact/hedgefolklive", "transition": "learn", "params": {"who": "npc/rue", "known": "know/rue/fact/hedgefolklive", "r1": "know/rue/detail/hedgedoors"}, "fired": false, "sweep": true}
+{"machine": "fact/hedgelaying", "transition": "learn", "params": {"who": "npc/rue", "known": "know/rue/fact/hedgelaying", "r1": "know/rue/detail/hedgedoors", "r2": "know/rue/fact/hedgefolklive"}, "fired": false, "sweep": true}
+{"machine": "fact/hedgeunplanted", "transition": "learn", "params": {"who": "npc/rue", "known": "know/rue/fact/hedgeunplanted", "r1": "know/rue/fact/squirrelcaches", "r2": "know/rue/fact/hedgeolder"}, "fired": false, "sweep": true}
+{"machine": "fact/hedgeunplanted", "transition": "learnFromLaying", "params": {"who": "npc/rue", "known": "know/rue/fact/hedgeunplanted", "r1": "know/rue/fact/squirrelcaches", "r2": "know/rue/fact/hedgelaying", "r3": "know/rue/detail/hedgeoaks"}, "fired": false, "sweep": true}
+{"machine": "fact/kitchensstripped", "transition": "learn", "params": {"who": "npc/rue", "known": "know/rue/fact/kitchensstripped", "r1": "know/rue/detail/pothelm", "r2": "know/rue/detail/tamsinlid"}, "fired": false, "sweep": true}
+{"machine": "path/mistwood", "transition": "learn", "params": {"who": "npc/rue", "known": "know/rue/path/mistwood", "r1": "know/rue/book/mistwood"}, "fired": false, "sweep": true}
+{"machine": "fact/rangforsleep", "transition": "learn", "params": {"who": "npc/rue", "known": "know/rue/fact/rangforsleep", "r1": "know/rue/fact/mercysupper", "r2": "know/rue/fact/mercybroken", "r3": "know/rue/detail/inscription"}, "fired": false, "sweep": true}
+{"machine": "fact/rangforsleep", "transition": "learnFromSleepers", "params": {"who": "npc/rue", "known": "know/rue/fact/rangforsleep", "r1": "know/rue/fact/waking", "r2": "know/rue/fact/mercybroken", "r3": "know/rue/detail/inscription"}, "fired": false, "sweep": true}
+{"machine": "fact/sharedtable", "transition": "learn", "params": {"who": "npc/rue", "known": "know/rue/fact/sharedtable", "r1": "know/rue/fact/mercysupper", "r2": "know/rue/fact/tithe", "r3": "know/rue/fact/tamsinhearths"}, "fired": false, "sweep": true}
+{"machine": "fact/sharedtable", "transition": "learnFromFeast", "params": {"who": "npc/rue", "known": "know/rue/fact/sharedtable", "r1": "know/rue/fact/supperfeast", "r2": "know/rue/fact/kitchensstripped", "r3": "know/rue/fact/tamsinhearths"}, "fired": false, "sweep": true}
+{"machine": "fact/signposts", "transition": "learn", "params": {"who": "npc/rue", "known": "know/rue/fact/signposts", "r1": "know/rue/detail/chalkfigure", "r2": "know/rue/detail/mapfill"}, "fired": false, "sweep": true}
+{"machine": "fact/squirrelcaches", "transition": "learn", "params": {"who": "npc/rue", "known": "know/rue/fact/squirrelcaches", "r1": "know/rue/detail/squirrelcache", "r2": "know/rue/detail/sapling"}, "fired": false, "sweep": true}
+{"machine": "fact/staddlepurpose", "transition": "learn", "params": {"who": "npc/rue", "known": "know/rue/fact/staddlepurpose", "r1": "know/rue/detail/staddlestones", "r2": "know/rue/detail/notunnel"}, "fired": false, "sweep": true}
+{"machine": "fact/supperfeast", "transition": "learn", "params": {"who": "npc/rue", "known": "know/rue/fact/supperfeast", "r1": "know/rue/book/calendar", "r2": "know/rue/detail/emptyautumn"}, "fired": false, "sweep": true}
+{"machine": "fact/takenback", "transition": "learn", "params": {"who": "npc/rue", "known": "know/rue/fact/takenback", "r1": "know/rue/fact/blackiron", "r2": "know/rue/fact/goldbronze"}, "fired": false, "sweep": true}
+{"machine": "fact/tithe", "transition": "learn", "params": {"who": "npc/rue", "known": "know/rue/fact/tithe", "r1": "know/rue/detail/tollgate", "r2": "know/rue/fact/kitchensstripped"}, "fired": false, "sweep": true}
+{"machine": "fact/waking", "transition": "learn", "params": {"who": "npc/rue", "known": "know/rue/fact/waking", "r1": "know/rue/detail/sleepingwood"}, "fired": false, "sweep": true}
+{"machine": "fact/waking", "transition": "learnFromBook", "params": {"who": "npc/rue", "known": "know/rue/fact/waking", "r1": "know/rue/book/calendar"}, "fired": false, "sweep": true}
+{"machine": "fact/acornseed", "transition": "learn", "params": {"who": "npc/tamsin", "known": "know/tamsin/fact/acornseed", "r1": "know/tamsin/fact/acornsuse", "r2": "know/tamsin/fact/acornsmoney", "r3": "know/tamsin/fact/squirrelcaches"}, "fired": false, "sweep": true}
+{"machine": "fact/acornsmoney", "transition": "learn", "params": {"who": "npc/tamsin", "known": "know/tamsin/fact/acornsmoney", "r1": "know/tamsin/detail/tollgate", "r2": "know/tamsin/detail/kindling"}, "fired": false, "sweep": true}
+{"machine": "fact/acornsuse", "transition": "learn", "params": {"who": "npc/tamsin", "known": "know/tamsin/fact/acornsuse", "r1": "know/tamsin/fact/tamsinhearths", "r2": "know/tamsin/detail/sling"}, "fired": false, "sweep": true}
+{"machine": "fact/blackiron", "transition": "learn", "params": {"who": "npc/tamsin", "known": "know/tamsin/fact/blackiron", "r1": "know/tamsin/detail/potheap", "r2": "know/tamsin/fact/delverslive"}, "fired": false, "sweep": true}
+{"machine": "fact/crewsfee", "transition": "learn", "params": {"who": "npc/tamsin", "known": "know/tamsin/fact/crewsfee", "r1": "know/tamsin/detail/kindling", "r2": "know/tamsin/fact/acornsmoney"}, "fired": false, "sweep": true}
+{"machine": "fact/deeplines", "transition": "learn", "params": {"who": "npc/tamsin", "known": "know/tamsin/fact/deeplines", "r1": "know/tamsin/fact/signposts", "r2": "know/tamsin/fact/flintworking", "r3": "know/tamsin/detail/delvingslines"}, "fired": false, "sweep": true}
+{"machine": "fact/delverslive", "transition": "learn", "params": {"who": "npc/tamsin", "known": "know/tamsin/fact/delverslive", "r1": "know/tamsin/detail/kilns"}, "fired": false, "sweep": true}
+{"machine": "fact/fearedmice", "transition": "learn", "params": {"who": "npc/tamsin", "known": "know/tamsin/fact/fearedmice", "r1": "know/tamsin/fact/staddlepurpose", "r2": "know/tamsin/fact/hedgefolklive"}, "fired": false, "sweep": true}
+{"machine": "fact/flintworking", "transition": "learn", "params": {"who": "npc/tamsin", "known": "know/tamsin/fact/flintworking", "r1": "know/tamsin/detail/flintpicks", "r2": "know/tamsin/fact/delverslive"}, "fired": false, "sweep": true}
+{"machine": "fact/goldbronze", "transition": "learn", "params": {"who": "npc/tamsin", "known": "know/tamsin/fact/goldbronze", "r1": "know/tamsin/detail/goldtool", "r2": "know/tamsin/detail/tallytoken"}, "fired": false, "sweep": true}
+{"machine": "fact/granaryfood", "transition": "learn", "params": {"who": "npc/tamsin", "known": "know/tamsin/fact/granaryfood", "r1": "know/tamsin/detail/sackline", "r2": "know/tamsin/detail/staddlestones"}, "fired": false, "sweep": true}
+{"machine": "fact/grubbing", "transition": "learnByEye", "params": {"who": "npc/tamsin", "known": "know/tamsin/fact/grubbing", "r1": "know/tamsin/detail/stumps", "r2": "know/tamsin/detail/sackline"}, "fired": false, "sweep": true}
+{"machine": "fact/hareslive", "transition": "learn", "params": {"who": "npc/tamsin", "known": "know/tamsin/fact/hareslive", "r1": "know/tamsin/detail/hareforms"}, "fired": false, "sweep": true}
+{"machine": "fact/hedgefolklive", "transition": "learn", "params": {"who": "npc/tamsin", "known": "know/tamsin/fact/hedgefolklive", "r1": "know/tamsin/detail/hedgedoors"}, "fired": false, "sweep": true}
+{"machine": "fact/hedgelaying", "transition": "learn", "params": {"who": "npc/tamsin", "known": "know/tamsin/fact/hedgelaying", "r1": "know/tamsin/detail/hedgedoors", "r2": "know/tamsin/fact/hedgefolklive"}, "fired": false, "sweep": true}
+{"machine": "fact/hedgeunplanted", "transition": "learn", "params": {"who": "npc/tamsin", "known": "know/tamsin/fact/hedgeunplanted", "r1": "know/tamsin/fact/squirrelcaches", "r2": "know/tamsin/fact/hedgeolder"}, "fired": false, "sweep": true}
+{"machine": "fact/hedgeunplanted", "transition": "learnFromLaying", "params": {"who": "npc/tamsin", "known": "know/tamsin/fact/hedgeunplanted", "r1": "know/tamsin/fact/squirrelcaches", "r2": "know/tamsin/fact/hedgelaying", "r3": "know/tamsin/detail/hedgeoaks"}, "fired": false, "sweep": true}
+{"machine": "path/mistwood", "transition": "learn", "params": {"who": "npc/tamsin", "known": "know/tamsin/path/mistwood", "r1": "know/tamsin/book/mistwood"}, "fired": false, "sweep": true}
+{"machine": "fact/rangforsleep", "transition": "learn", "params": {"who": "npc/tamsin", "known": "know/tamsin/fact/rangforsleep", "r1": "know/tamsin/fact/mercysupper", "r2": "know/tamsin/fact/mercybroken", "r3": "know/tamsin/detail/inscription"}, "fired": false, "sweep": true}
+{"machine": "fact/rangforsleep", "transition": "learnFromSleepers", "params": {"who": "npc/tamsin", "known": "know/tamsin/fact/rangforsleep", "r1": "know/tamsin/fact/waking", "r2": "know/tamsin/fact/mercybroken", "r3": "know/tamsin/detail/inscription"}, "fired": false, "sweep": true}
+{"machine": "fact/sharedtable", "transition": "learn", "params": {"who": "npc/tamsin", "known": "know/tamsin/fact/sharedtable", "r1": "know/tamsin/fact/mercysupper", "r2": "know/tamsin/fact/tithe", "r3": "know/tamsin/fact/tamsinhearths"}, "fired": false, "sweep": true}
+{"machine": "fact/sharedtable", "transition": "learnFromFeast", "params": {"who": "npc/tamsin", "known": "know/tamsin/fact/sharedtable", "r1": "know/tamsin/fact/supperfeast", "r2": "know/tamsin/fact/kitchensstripped", "r3": "know/tamsin/fact/tamsinhearths"}, "fired": false, "sweep": true}
+{"machine": "fact/signposts", "transition": "learn", "params": {"who": "npc/tamsin", "known": "know/tamsin/fact/signposts", "r1": "know/tamsin/detail/chalkfigure", "r2": "know/tamsin/detail/mapfill"}, "fired": false, "sweep": true}
+{"machine": "fact/squirrelcaches", "transition": "learn", "params": {"who": "npc/tamsin", "known": "know/tamsin/fact/squirrelcaches", "r1": "know/tamsin/detail/squirrelcache", "r2": "know/tamsin/detail/sapling"}, "fired": false, "sweep": true}
+{"machine": "fact/staddlepurpose", "transition": "learn", "params": {"who": "npc/tamsin", "known": "know/tamsin/fact/staddlepurpose", "r1": "know/tamsin/detail/staddlestones", "r2": "know/tamsin/detail/notunnel"}, "fired": false, "sweep": true}
+{"machine": "fact/supperfeast", "transition": "learn", "params": {"who": "npc/tamsin", "known": "know/tamsin/fact/supperfeast", "r1": "know/tamsin/book/calendar", "r2": "know/tamsin/detail/emptyautumn"}, "fired": false, "sweep": true}
+{"machine": "fact/takenback", "transition": "learn", "params": {"who": "npc/tamsin", "known": "know/tamsin/fact/takenback", "r1": "know/tamsin/fact/blackiron", "r2": "know/tamsin/fact/goldbronze"}, "fired": false, "sweep": true}
+{"machine": "fact/tithe", "transition": "learn", "params": {"who": "npc/tamsin", "known": "know/tamsin/fact/tithe", "r1": "know/tamsin/detail/tollgate", "r2": "know/tamsin/fact/kitchensstripped"}, "fired": false, "sweep": true}
+{"machine": "fact/waking", "transition": "learn", "params": {"who": "npc/tamsin", "known": "know/tamsin/fact/waking", "r1": "know/tamsin/detail/sleepingwood"}, "fired": false, "sweep": true}
+{"machine": "fact/waking", "transition": "learnFromBook", "params": {"who": "npc/tamsin", "known": "know/tamsin/fact/waking", "r1": "know/tamsin/book/calendar"}, "fired": false, "sweep": true}
+{"machine": "fact/acornseed", "transition": "learn", "params": {"who": "npc/wend", "known": "know/wend/fact/acornseed", "r1": "know/wend/fact/acornsuse", "r2": "know/wend/fact/acornsmoney", "r3": "know/wend/fact/squirrelcaches"}, "fired": false, "sweep": true}
+{"machine": "fact/acornsmoney", "transition": "learn", "params": {"who": "npc/wend", "known": "know/wend/fact/acornsmoney", "r1": "know/wend/detail/tollgate", "r2": "know/wend/detail/kindling"}, "fired": false, "sweep": true}
+{"machine": "fact/acornsuse", "transition": "learn", "params": {"who": "npc/wend", "known": "know/wend/fact/acornsuse", "r1": "know/wend/fact/tamsinhearths", "r2": "know/wend/detail/sling"}, "fired": false, "sweep": true}
+{"machine": "fact/blackiron", "transition": "learn", "params": {"who": "npc/wend", "known": "know/wend/fact/blackiron", "r1": "know/wend/detail/potheap", "r2": "know/wend/fact/delverslive"}, "fired": false, "sweep": true}
+{"machine": "fact/crewsfee", "transition": "learn", "params": {"who": "npc/wend", "known": "know/wend/fact/crewsfee", "r1": "know/wend/detail/kindling", "r2": "know/wend/fact/acornsmoney"}, "fired": false, "sweep": true}
+{"machine": "fact/deeplines", "transition": "learn", "params": {"who": "npc/wend", "known": "know/wend/fact/deeplines", "r1": "know/wend/fact/signposts", "r2": "know/wend/fact/flintworking", "r3": "know/wend/detail/delvingslines"}, "fired": false, "sweep": true}
+{"machine": "fact/delverslive", "transition": "learn", "params": {"who": "npc/wend", "known": "know/wend/fact/delverslive", "r1": "know/wend/detail/kilns"}, "fired": false, "sweep": true}
+{"machine": "fact/fearedmice", "transition": "learn", "params": {"who": "npc/wend", "known": "know/wend/fact/fearedmice", "r1": "know/wend/fact/staddlepurpose", "r2": "know/wend/fact/hedgefolklive"}, "fired": false, "sweep": true}
+{"machine": "fact/flintworking", "transition": "learn", "params": {"who": "npc/wend", "known": "know/wend/fact/flintworking", "r1": "know/wend/detail/flintpicks", "r2": "know/wend/fact/delverslive"}, "fired": false, "sweep": true}
+{"machine": "fact/goldbronze", "transition": "learn", "params": {"who": "npc/wend", "known": "know/wend/fact/goldbronze", "r1": "know/wend/detail/goldtool", "r2": "know/wend/detail/tallytoken"}, "fired": false, "sweep": true}
+{"machine": "fact/granaryfood", "transition": "learn", "params": {"who": "npc/wend", "known": "know/wend/fact/granaryfood", "r1": "know/wend/detail/sackline", "r2": "know/wend/detail/staddlestones"}, "fired": false, "sweep": true}
+{"machine": "fact/grubbing", "transition": "learnByEye", "params": {"who": "npc/wend", "known": "know/wend/fact/grubbing", "r1": "know/wend/detail/stumps", "r2": "know/wend/detail/sackline"}, "fired": false, "sweep": true}
+{"machine": "fact/hareslive", "transition": "learn", "params": {"who": "npc/wend", "known": "know/wend/fact/hareslive", "r1": "know/wend/detail/hareforms"}, "fired": false, "sweep": true}
+{"machine": "fact/hedgefolklive", "transition": "learn", "params": {"who": "npc/wend", "known": "know/wend/fact/hedgefolklive", "r1": "know/wend/detail/hedgedoors"}, "fired": false, "sweep": true}
+{"machine": "fact/hedgelaying", "transition": "learn", "params": {"who": "npc/wend", "known": "know/wend/fact/hedgelaying", "r1": "know/wend/detail/hedgedoors", "r2": "know/wend/fact/hedgefolklive"}, "fired": false, "sweep": true}
+{"machine": "fact/hedgeunplanted", "transition": "learn", "params": {"who": "npc/wend", "known": "know/wend/fact/hedgeunplanted", "r1": "know/wend/fact/squirrelcaches", "r2": "know/wend/fact/hedgeolder"}, "fired": false, "sweep": true}
+{"machine": "fact/hedgeunplanted", "transition": "learnFromLaying", "params": {"who": "npc/wend", "known": "know/wend/fact/hedgeunplanted", "r1": "know/wend/fact/squirrelcaches", "r2": "know/wend/fact/hedgelaying", "r3": "know/wend/detail/hedgeoaks"}, "fired": false, "sweep": true}
+{"machine": "fact/kitchensstripped", "transition": "learn", "params": {"who": "npc/wend", "known": "know/wend/fact/kitchensstripped", "r1": "know/wend/detail/pothelm", "r2": "know/wend/detail/tamsinlid"}, "fired": false, "sweep": true}
+{"machine": "path/mistwood", "transition": "learn", "params": {"who": "npc/wend", "known": "know/wend/path/mistwood", "r1": "know/wend/book/mistwood"}, "fired": false, "sweep": true}
+{"machine": "fact/rangforsleep", "transition": "learn", "params": {"who": "npc/wend", "known": "know/wend/fact/rangforsleep", "r1": "know/wend/fact/mercysupper", "r2": "know/wend/fact/mercybroken", "r3": "know/wend/detail/inscription"}, "fired": false, "sweep": true}
+{"machine": "fact/rangforsleep", "transition": "learnFromSleepers", "params": {"who": "npc/wend", "known": "know/wend/fact/rangforsleep", "r1": "know/wend/fact/waking", "r2": "know/wend/fact/mercybroken", "r3": "know/wend/detail/inscription"}, "fired": false, "sweep": true}
+{"machine": "fact/sharedtable", "transition": "learn", "params": {"who": "npc/wend", "known": "know/wend/fact/sharedtable", "r1": "know/wend/fact/mercysupper", "r2": "know/wend/fact/tithe", "r3": "know/wend/fact/tamsinhearths"}, "fired": false, "sweep": true}
+{"machine": "fact/sharedtable", "transition": "learnFromFeast", "params": {"who": "npc/wend", "known": "know/wend/fact/sharedtable", "r1": "know/wend/fact/supperfeast", "r2": "know/wend/fact/kitchensstripped", "r3": "know/wend/fact/tamsinhearths"}, "fired": false, "sweep": true}
+{"machine": "fact/signposts", "transition": "learn", "params": {"who": "npc/wend", "known": "know/wend/fact/signposts", "r1": "know/wend/detail/chalkfigure", "r2": "know/wend/detail/mapfill"}, "fired": false, "sweep": true}
+{"machine": "fact/squirrelcaches", "transition": "learn", "params": {"who": "npc/wend", "known": "know/wend/fact/squirrelcaches", "r1": "know/wend/detail/squirrelcache", "r2": "know/wend/detail/sapling"}, "fired": false, "sweep": true}
+{"machine": "fact/staddlepurpose", "transition": "learn", "params": {"who": "npc/wend", "known": "know/wend/fact/staddlepurpose", "r1": "know/wend/detail/staddlestones", "r2": "know/wend/detail/notunnel"}, "fired": false, "sweep": true}
+{"machine": "fact/supperfeast", "transition": "learn", "params": {"who": "npc/wend", "known": "know/wend/fact/supperfeast", "r1": "know/wend/book/calendar", "r2": "know/wend/detail/emptyautumn"}, "fired": false, "sweep": true}
+{"machine": "fact/takenback", "transition": "learn", "params": {"who": "npc/wend", "known": "know/wend/fact/takenback", "r1": "know/wend/fact/blackiron", "r2": "know/wend/fact/goldbronze"}, "fired": false, "sweep": true}
+{"machine": "fact/tithe", "transition": "learn", "params": {"who": "npc/wend", "known": "know/wend/fact/tithe", "r1": "know/wend/detail/tollgate", "r2": "know/wend/fact/kitchensstripped"}, "fired": false, "sweep": true}
+{"machine": "fact/waking", "transition": "learn", "params": {"who": "npc/wend", "known": "know/wend/fact/waking", "r1": "know/wend/detail/sleepingwood"}, "fired": false, "sweep": true}
+{"machine": "fact/waking", "transition": "learnFromBook", "params": {"who": "npc/wend", "known": "know/wend/fact/waking", "r1": "know/wend/book/calendar"}, "fired": false, "sweep": true}
+{"machine": "fact/acornseed", "transition": "learn", "params": {"who": "npc/wick", "known": "know/wick/fact/acornseed", "r1": "know/wick/fact/acornsuse", "r2": "know/wick/fact/acornsmoney", "r3": "know/wick/fact/squirrelcaches"}, "fired": false, "sweep": true}
+{"machine": "fact/acornsmoney", "transition": "learn", "params": {"who": "npc/wick", "known": "know/wick/fact/acornsmoney", "r1": "know/wick/detail/tollgate", "r2": "know/wick/detail/kindling"}, "fired": false, "sweep": true}
+{"machine": "fact/acornsuse", "transition": "learn", "params": {"who": "npc/wick", "known": "know/wick/fact/acornsuse", "r1": "know/wick/fact/tamsinhearths", "r2": "know/wick/detail/sling"}, "fired": false, "sweep": true}
+{"machine": "fact/blackiron", "transition": "learn", "params": {"who": "npc/wick", "known": "know/wick/fact/blackiron", "r1": "know/wick/detail/potheap", "r2": "know/wick/fact/delverslive"}, "fired": false, "sweep": true}
+{"machine": "fact/crewsfee", "transition": "learn", "params": {"who": "npc/wick", "known": "know/wick/fact/crewsfee", "r1": "know/wick/detail/kindling", "r2": "know/wick/fact/acornsmoney"}, "fired": false, "sweep": true}
+{"machine": "fact/deeplines", "transition": "learn", "params": {"who": "npc/wick", "known": "know/wick/fact/deeplines", "r1": "know/wick/fact/signposts", "r2": "know/wick/fact/flintworking", "r3": "know/wick/detail/delvingslines"}, "fired": false, "sweep": true}
+{"machine": "fact/delverslive", "transition": "learn", "params": {"who": "npc/wick", "known": "know/wick/fact/delverslive", "r1": "know/wick/detail/kilns"}, "fired": false, "sweep": true}
+{"machine": "fact/fearedmice", "transition": "learn", "params": {"who": "npc/wick", "known": "know/wick/fact/fearedmice", "r1": "know/wick/fact/staddlepurpose", "r2": "know/wick/fact/hedgefolklive"}, "fired": false, "sweep": true}
+{"machine": "fact/flintworking", "transition": "learn", "params": {"who": "npc/wick", "known": "know/wick/fact/flintworking", "r1": "know/wick/detail/flintpicks", "r2": "know/wick/fact/delverslive"}, "fired": false, "sweep": true}
+{"machine": "fact/goldbronze", "transition": "learn", "params": {"who": "npc/wick", "known": "know/wick/fact/goldbronze", "r1": "know/wick/detail/goldtool", "r2": "know/wick/detail/tallytoken"}, "fired": false, "sweep": true}
+{"machine": "fact/granaryfood", "transition": "learn", "params": {"who": "npc/wick", "known": "know/wick/fact/granaryfood", "r1": "know/wick/detail/sackline", "r2": "know/wick/detail/staddlestones"}, "fired": false, "sweep": true}
+{"machine": "fact/grubbing", "transition": "learnByEye", "params": {"who": "npc/wick", "known": "know/wick/fact/grubbing", "r1": "know/wick/detail/stumps", "r2": "know/wick/detail/sackline"}, "fired": false, "sweep": true}
+{"machine": "fact/hareslive", "transition": "learn", "params": {"who": "npc/wick", "known": "know/wick/fact/hareslive", "r1": "know/wick/detail/hareforms"}, "fired": false, "sweep": true}
+{"machine": "fact/hedgefolklive", "transition": "learn", "params": {"who": "npc/wick", "known": "know/wick/fact/hedgefolklive", "r1": "know/wick/detail/hedgedoors"}, "fired": false, "sweep": true}
+{"machine": "fact/hedgelaying", "transition": "learn", "params": {"who": "npc/wick", "known": "know/wick/fact/hedgelaying", "r1": "know/wick/detail/hedgedoors", "r2": "know/wick/fact/hedgefolklive"}, "fired": false, "sweep": true}
+{"machine": "fact/hedgeunplanted", "transition": "learn", "params": {"who": "npc/wick", "known": "know/wick/fact/hedgeunplanted", "r1": "know/wick/fact/squirrelcaches", "r2": "know/wick/fact/hedgeolder"}, "fired": false, "sweep": true}
+{"machine": "fact/hedgeunplanted", "transition": "learnFromLaying", "params": {"who": "npc/wick", "known": "know/wick/fact/hedgeunplanted", "r1": "know/wick/fact/squirrelcaches", "r2": "know/wick/fact/hedgelaying", "r3": "know/wick/detail/hedgeoaks"}, "fired": false, "sweep": true}
+{"machine": "fact/kitchensstripped", "transition": "learn", "params": {"who": "npc/wick", "known": "know/wick/fact/kitchensstripped", "r1": "know/wick/detail/pothelm", "r2": "know/wick/detail/tamsinlid"}, "fired": false, "sweep": true}
+{"machine": "path/mistwood", "transition": "learn", "params": {"who": "npc/wick", "known": "know/wick/path/mistwood", "r1": "know/wick/book/mistwood"}, "fired": false, "sweep": true}
+{"machine": "fact/rangforsleep", "transition": "learn", "params": {"who": "npc/wick", "known": "know/wick/fact/rangforsleep", "r1": "know/wick/fact/mercysupper", "r2": "know/wick/fact/mercybroken", "r3": "know/wick/detail/inscription"}, "fired": false, "sweep": true}
+{"machine": "fact/rangforsleep", "transition": "learnFromSleepers", "params": {"who": "npc/wick", "known": "know/wick/fact/rangforsleep", "r1": "know/wick/fact/waking", "r2": "know/wick/fact/mercybroken", "r3": "know/wick/detail/inscription"}, "fired": false, "sweep": true}
+{"machine": "fact/sharedtable", "transition": "learn", "params": {"who": "npc/wick", "known": "know/wick/fact/sharedtable", "r1": "know/wick/fact/mercysupper", "r2": "know/wick/fact/tithe", "r3": "know/wick/fact/tamsinhearths"}, "fired": false, "sweep": true}
+{"machine": "fact/sharedtable", "transition": "learnFromFeast", "params": {"who": "npc/wick", "known": "know/wick/fact/sharedtable", "r1": "know/wick/fact/supperfeast", "r2": "know/wick/fact/kitchensstripped", "r3": "know/wick/fact/tamsinhearths"}, "fired": false, "sweep": true}
+{"machine": "fact/signposts", "transition": "learn", "params": {"who": "npc/wick", "known": "know/wick/fact/signposts", "r1": "know/wick/detail/chalkfigure", "r2": "know/wick/detail/mapfill"}, "fired": false, "sweep": true}
+{"machine": "fact/squirrelcaches", "transition": "learn", "params": {"who": "npc/wick", "known": "know/wick/fact/squirrelcaches", "r1": "know/wick/detail/squirrelcache", "r2": "know/wick/detail/sapling"}, "fired": false, "sweep": true}
+{"machine": "fact/staddlepurpose", "transition": "learn", "params": {"who": "npc/wick", "known": "know/wick/fact/staddlepurpose", "r1": "know/wick/detail/staddlestones", "r2": "know/wick/detail/notunnel"}, "fired": false, "sweep": true}
+{"machine": "fact/supperfeast", "transition": "learn", "params": {"who": "npc/wick", "known": "know/wick/fact/supperfeast", "r1": "know/wick/book/calendar", "r2": "know/wick/detail/emptyautumn"}, "fired": false, "sweep": true}
+{"machine": "fact/takenback", "transition": "learn", "params": {"who": "npc/wick", "known": "know/wick/fact/takenback", "r1": "know/wick/fact/blackiron", "r2": "know/wick/fact/goldbronze"}, "fired": false, "sweep": true}
+{"machine": "fact/tithe", "transition": "learn", "params": {"who": "npc/wick", "known": "know/wick/fact/tithe", "r1": "know/wick/detail/tollgate", "r2": "know/wick/fact/kitchensstripped"}, "fired": false, "sweep": true}
+{"machine": "fact/waking", "transition": "learn", "params": {"who": "npc/wick", "known": "know/wick/fact/waking", "r1": "know/wick/detail/sleepingwood"}, "fired": false, "sweep": true}
+{"machine": "fact/waking", "transition": "learnFromBook", "params": {"who": "npc/wick", "known": "know/wick/fact/waking", "r1": "know/wick/book/calendar"}, "fired": false, "sweep": true}

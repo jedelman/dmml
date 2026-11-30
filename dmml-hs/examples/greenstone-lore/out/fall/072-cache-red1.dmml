@@ -1,8 +1,0 @@
-commit cache
-  declare relation state
-  declare relation at
-  declare relation cachedBy
-  acorn/hedge1 `state` acorn
-  acorn/hedge1 `at` region/longhedge
-  acorn/hedge1 `cachedBy` squirrel/red1
-

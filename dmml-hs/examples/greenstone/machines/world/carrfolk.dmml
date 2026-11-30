@@ -1,0 +1,12 @@
+machine folk/carr
+  states
+    weaving
+    woven
+
+  transition weave(who)
+    weaving -> woven
+    guard captain/ratking `beaten` status/yes
+    guard $who `at` place/carr
+    retract weaving
+    assert woven
+    assert tool/coracle `heldBy` $who
