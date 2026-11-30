@@ -17,15 +17,21 @@
 --
 -- Usage: retro-imply <machine.dmml> <transition> [--world <f.dmml>]... [--param k=v]...
 --   Exit 0 and print the implied commit when history is synthesized;
---   exit 0 and say so when the guards already hold (nothing to imply);
+--   exit 0 and say so when the guards already hold (nothing to imply),
+--   now or in history: the --world files, in order, are the log, and a
+--   guard that held when the machine entered its current state counts
+--   even if its fact was consumed since (2026-11-30, Jason: "A fact can
+--   only be consumed once but it can be used multiple times");
 --   exit 1 when a guard is irreconcilable (an unbound anchor, or a
 --   negated guard blocked by a real fact -- retroaction can only add,
 --   never retract).
 module Main (main) where
 
+import qualified Data.ByteString as BS
 import qualified Data.Map.Strict as Map
 import Data.Text (Text)
 import qualified Data.Text as T
+import qualified Data.Text.Encoding as TE
 import qualified Data.Text.IO as TIO
 import System.Environment (getArgs)
 import System.Exit (exitFailure)
@@ -33,8 +39,9 @@ import Text.Megaparsec (errorBundlePretty)
 
 import DMML.Ast (CommitStmt, MachineStmt, machineNode, nodeRefSegments)
 import DMML.Guard (EvalContext (..))
-import DMML.Materialize (applyCommits)
-import DMML.Retroconsistency (RetroResult (..), renderImpliedCommit, retroconsistency)
+import DMML.LocalIdentity (localFileRef)
+import DMML.Materialize (IdentifiedCommit (..))
+import DMML.Retroconsistency (RetroResult (..), renderImpliedCommit, retroconsistencyInHistory)
 import DMML.Surface (parseCommitSurface, parseMachineSurface)
 
 nodeRefText :: MachineStmt -> Text
@@ -75,13 +82,21 @@ main = do
       machine <- case parseMachineSurface machineSrc of
         Right m -> pure m
         Left e -> putStrLn (argMachine args <> ":\n" <> errorBundlePretty e) >> exitFailure >> error "unreachable"
-      worldSrcs <- mapM TIO.readFile (argWorlds args)
-      classified <- mapM (uncurry classify) (zip (argWorlds args) worldSrcs)
-      let commits = [c | Left c <- classified]
-          snap = applyCommits "world" commits
+      worldRaws <- mapM BS.readFile (argWorlds args)
+      classified <- mapM (\(p, bytes) -> fmap (\c -> (p, bytes, c)) (classify p (TE.decodeUtf8 bytes))) (zip (argWorlds args) worldRaws)
+      -- The world files, in the order given, are the history: backward
+      -- inference reads it rather than only the present (2026-11-30;
+      -- see DMML.Retroconsistency.retroconsistencyInHistory).
+      let history = [IdentifiedCommit {icRef = localFileRef p bytes, icCommit = c} | (p, bytes, Left c) <- classified]
           ctx = EvalContext {ctxSelfNode = nodeRefText machine, ctxParams = Map.fromList (argParams args)}
-      case retroconsistency machine (argTransition args) ctx snap of
+      case retroconsistencyInHistory machine (argTransition args) ctx history of
         Nothing -> putStrLn ("retro-imply: no transition named " <> T.unpack (argTransition args) <> " on this machine") >> exitFailure
-        Just AlreadyConsistent -> putStrLn "retro-imply: already consistent -- every guard already holds, nothing to imply"
-        Just (Irreconcilable msg) -> putStrLn ("retro-imply: irreconcilable -- " <> T.unpack msg) >> exitFailure
-        Just (Implied facts) -> TIO.putStr (renderImpliedCommit "retroactively" facts)
+        Just (AlreadyConsistent, Nothing) -> putStrLn "retro-imply: already consistent -- every guard already holds, nothing to imply"
+        Just (AlreadyConsistent, Just i) ->
+          putStrLn
+            ( "retro-imply: already consistent in history -- every guard held when "
+                <> [p | (p, _, Left _) <- classified] !! i
+                <> " set the machine's state; consumed since, nothing to imply"
+            )
+        Just (Irreconcilable msg, _) -> putStrLn ("retro-imply: irreconcilable -- " <> T.unpack msg) >> exitFailure
+        Just (Implied facts, _) -> TIO.putStr (renderImpliedCommit "retroactively" facts)

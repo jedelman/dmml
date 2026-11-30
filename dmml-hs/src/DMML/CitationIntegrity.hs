@@ -51,12 +51,15 @@ module DMML.CitationIntegrity
   , CitationError (..)
   , checkCommit
   , checkCommits
+  , ConsumedTwice (..)
+  , consumedTwice
   ) where
 
 import Control.Monad (foldM)
 import Data.Map.Strict (Map)
 import qualified Data.Map.Strict as Map
 import Data.Text (Text)
+import qualified Data.Text as T
 
 import DMML.Ast
 
@@ -116,3 +119,56 @@ checkCommit ledger stmt = foldM (flip checkRef) ledger (concatMap itemRefs (comm
 -- same as the real crate's own cross-commit behavior.
 checkCommits :: CidLedger -> [CommitStmt] -> Either CitationError CidLedger
 checkCommits = foldM checkCommit
+
+-- | A fact consumed a second time. Jason, 2026-11-30: "A fact can only be
+-- consumed once but it can be used multiple times. Many animals can be
+-- frightened by a hawk appearing on a perch, but the hawk can only leave
+-- its perch once per landing on it." Firing already refuses a second
+-- retract (the fact is no longer live), but a hand-written commit can
+-- cite a consumed fact again, and before this nothing caught it:
+-- 'checkCommits' passed it and materializing applied it silently. Each
+-- landing is its own assertion with its own provenance, so leaving a
+-- second landing is a different citation and not flagged here.
+data ConsumedTwice = ConsumedTwice
+  { consumedTwiceUri :: Text
+  , consumedTwiceWhat :: Text
+  , consumedTwiceCommits :: (Int, Int)
+  }
+  deriving (Eq, Show)
+
+-- | Every consumption, in commit order, that spends something an earlier
+-- consumption already spent: the same cited commit (uri and cid) and,
+-- for a fact citation, the same subject and predicate with the same
+-- object or either one a wildcard. A strong citation spends the whole
+-- commit it names. Returns them with the indices of both commits.
+consumedTwice :: [CommitStmt] -> [ConsumedTwice]
+consumedTwice commits = go [] [(i, e) | (i, c) <- zip [0 ..] commits, ItemConsumes cb <- commitItems c, e <- consumesEntries cb]
+  where
+    go _ [] = []
+    go spent ((i, e) : rest) =
+      [ ConsumedTwice (strongRefUri (consumeEntryRef e)) (describe e) (j, i)
+      | (j, e') <- spent
+      , overlaps e' e
+      ]
+        ++ go (spent ++ [(i, e)]) rest
+    sameRef a b = strongRefUri a == strongRefUri b && strongRefCid a == strongRefCid b
+    overlaps (ConsumeStrong a) b = sameRef a (consumeEntryRef b)
+    overlaps a (ConsumeStrong b) = sameRef (consumeEntryRef a) b
+    overlaps (ConsumeFact a) (ConsumeFact b) =
+      sameRef (factConsumeCommit a) (factConsumeCommit b)
+        && factConsumeSubject a == factConsumeSubject b
+        && factConsumePredicate a == factConsumePredicate b
+        && case (factConsumeObject a, factConsumeObject b) of
+          (Just x, Just y) -> x == y
+          _ -> True
+    describe (ConsumeStrong _) = "the whole commit"
+    describe (ConsumeFact fc) =
+      T.intercalate "/" (nodeRefSegments (factConsumeSubject fc))
+        <> " . "
+        <> factConsumePredicate fc
+        <> maybe "" (\v -> " = " <> renderValueText v) (factConsumeObject fc)
+    renderValueText (ValueNode n) = T.intercalate "/" (nodeRefSegments n)
+    renderValueText (ValueLiteral (LitString t)) = "\"" <> t <> "\""
+    renderValueText (ValueLiteral (LitNumber t)) = t
+    renderValueText (ValueLiteral (LitBoolean b)) = if b then "true" else "false"
+

@@ -57,6 +57,7 @@ module DMML.Retroconsistency
   ( ImpliedFact (..)
   , RetroResult (..)
   , retroconsistency
+  , retroconsistencyInHistory
   , renderImpliedCommit
   , BrokenGuard (..)
   , GateResult (..)
@@ -74,7 +75,7 @@ import qualified Data.Text as T
 
 import DMML.Ast
 import DMML.Guard (EvalContext (..), evalGuard, lookupTransition)
-import DMML.Materialize (WorldSnapshot, applyCommit, currentValue)
+import DMML.Materialize (IdentifiedCommit (..), WorldSnapshot, applyCommit, applyIdentifiedCommits, currentValue)
 import DMML.Surface (parseCommitSurface)
 import Text.Megaparsec (errorBundlePretty)
 
@@ -225,6 +226,67 @@ renderImpliedCommit verb facts =
 -- less) -- which was, at the time this gate was built, the only
 -- direction that needed checking: nothing here retracted facts yet.
 --
+-- | Backward inference reads the log, not just the present (Jason,
+-- 2026-11-30, choosing this over citing guard evidence at fire time): "A
+-- fact can only be consumed once but it can be used multiple times. Many
+-- animals can be frightened by a hawk appearing on a perch, but the hawk
+-- can only leave its perch once per landing on it."
+--
+-- Since 2026-11-30 the consistency gate lets a consumption strand other
+-- machines' positive guards, so the present is no longer a complete
+-- witness of the past: a transition that fired because the hawk was on
+-- its perch still fired, even after the hawk has left. 'retroconsistency'
+-- alone reads only the snapshot it's handed, and would imply the hawk
+-- back onto the perch. This reads the history instead.
+--
+-- When the transition's guards don't hold now, and its @from -> to@ says
+-- it leads to the state the machine is in, find the last commit that set
+-- that state and check the world just before it (a fired commit: its
+-- guards were evaluated before its own effects, which may consume them)
+-- and just after it (an authored commit: the evidence may sit in the same
+-- commit). If the guards held at either moment, the transition is
+-- explained: @Just (AlreadyConsistent, Just i)@, where @i@ is that
+-- commit's index in @history@. Otherwise, or when there's no such moment
+-- to read (no @to@ state, the machine isn't in it, no single current
+-- state), the answer is the present-snapshot 'retroconsistency' with
+-- @Nothing@. A fact consumed before the state was set did not hold when
+-- the transition fired, so it is still implied.
+--
+-- Disclosed edge: the "just after" reading would also accept a fired
+-- transition whose own effects assert what its guards required. Neither
+-- the commit text nor the snapshot says whether a commit was fired or
+-- authored.
+retroconsistencyInHistory :: MachineStmt -> Text -> EvalContext -> [IdentifiedCommit] -> Maybe (RetroResult, Maybe Int)
+retroconsistencyInHistory machine ident ctx history = do
+  decl <- lookupTransition machine ident
+  present <- retroconsistency machine ident ctx (applyIdentifiedCommits "world" history)
+  let node = nodeRefText (machineNode machine)
+      currentState = case currentValue (node, "state") (applyIdentifiedCommits "world" history) of
+        [(_, ValueNode n)] -> Just (nodeRefText n)
+        _ -> Nothing
+      setsState st c =
+        or
+          [ True
+          | ItemFact f <- commitItems (icCommit c)
+          , nodeRefText (factSubject f) == node
+          , factPredicate f == PredIdent "state"
+          , factValue f == ValueNode (NodeRef [st])
+          ]
+      moment = case (present, transitionTo decl, currentState) of
+        (AlreadyConsistent, _, _) -> Nothing
+        (_, Just to, Just st) | to == st ->
+          case reverse [i | (i, c) <- zip [0 ..] history, setsState st c] of
+            [] -> Nothing
+            i : _ -> Just i
+        _ -> Nothing
+      heldAt i =
+        any
+          (\n -> retroconsistency machine ident ctx (applyIdentifiedCommits "world" (take n history)) == Just AlreadyConsistent)
+          [i, i + 1]
+  pure $ case moment of
+    Just i | heldAt i -> (AlreadyConsistent, Just i)
+    _ -> (present, Nothing)
+
 -- GENERALIZED 2026-09-04 (jedelman/dmml#5, chained retract): once a
 -- candidate commit can ALSO retract facts (DMML.Fire's chained-retract
 -- resolution, same day), the mirror-image risk becomes real too --

@@ -61,3 +61,63 @@ this change, that stranding is allowed.
 - The Greenstone lore with literal season guards.
 
 Results are in this change's PR (jedelman/dmml#12).
+
+## Later the same day: what now catches the invalid state
+
+Jason asked what still catches the invalid state, recalling that the gate
+had to do with walking forward and backward in time: inferring history
+from the present (retroconsistency, `retro-imply`).
+
+**Answer at the time: nothing.** Tested on the keeper and relay:
+1. The relay fires because `npc/keeper at volcano/ashkar` holds.
+2. The keeper's witnessing consumes that fact.
+3. `retro-imply` on the relay proposed re-asserting the consumed fact.
+
+The old positive gate had kept the present a complete witness of the
+past, by refusing step 2. Narrowing the gate removed that.
+
+Three options were offered:
+- (a) backward inference reads the log
+- (b) firing cites its evidence with a fact-level `requires` (the
+  2026-08-25 gap)
+- (c) refuse to re-mint consumed facts
+
+Jason: "a) is correct. A fact can only be consumed once but it can be used
+multiple times. Many animals can be frightened by a hawk appearing on a
+perch, but the hawk can only leave its perch once per landing on it."
+
+**Built:**
+- **`DMML.Retroconsistency.retroconsistencyInHistory`.** When a
+  transition's guards fail now, and its `to` is the machine's current
+  state, it checks the world just before and just after the last commit
+  that set that state. Guards that held then explain the transition,
+  even if their facts were consumed since. A fact consumed before the
+  state was set, or one that never held, is still implied.
+- **`retro-imply`** now reads its `--world` files as that ordered history.
+- **`DMML.CitationIntegrity.consumedTwice`, the other half of the rule.**
+  A hand-written commit citing an already-consumed fact used to pass
+  `check-citations` and apply silently. Firing already refused a second
+  retract. Now `check-citations` reports both commits and fails. Landing
+  again and leaving again cites a new assertion, so it isn't flagged.
+- **`app/HistoryDemo.hs` (`history-demo`)** is a self-asserting demo of
+  both rules, in the CI demo suite. Tested by disabling each feature in
+  turn: the demo failed on the matching assertion each time, then passed
+  restored.
+
+**Not covered:**
+- `fixpointRetroconsistency` (cross-machine chaining) still reads a single
+  snapshot.
+- A transition with no `from -> to` gives no moment to read, so it falls
+  back to the present.
+- The "just after" reading would also accept a fired transition whose own
+  effects assert what its guards required.
+
+## CI
+
+dmml-hs CI had failed on main since at least 2026-09-08, never reaching
+the build. Three things were missing, fixed in turn on this branch:
+- cabal 3.8.1.0's stale Hackage trust root failed `cabal update` → cabal
+  3.16.1.0.
+- GHC 9.4.7 linked with gold, which the runner lacks → GHC 9.10.3.
+- `libjvm` was missing at configure → `actions/setup-java` plus JDK dirs
+  in `cabal.project.local` plus `LD_LIBRARY_PATH`.

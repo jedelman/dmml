@@ -35,6 +35,23 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-cabal-
 
+      # DMML.Jgit links libjvm (see the cabal file's own comment), so the
+      # library needs a JDK's headers and libjvm.so to configure, and every
+      # binary needs libjvm.so on the loader path to run. Same three steps
+      # as a fresh local container (claude-memory, 2026-11-30): JDK dirs in
+      # a cabal.project.local, then LD_LIBRARY_PATH.
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Point cabal and the loader at the JDK
+        run: |
+          printf 'package dmml-hs\n  extra-include-dirs: %s/include %s/include/linux\n  extra-lib-dirs: %s/lib/server\n' \
+            "$JAVA_HOME" "$JAVA_HOME" "$JAVA_HOME" > cabal.project.local
+          cat cabal.project.local
+          echo "LD_LIBRARY_PATH=$JAVA_HOME/lib/server" >> "$GITHUB_ENV"
+
       - name: cabal update
         run: cabal update
 
@@ -53,7 +70,7 @@ jobs:
       - name: Run self-asserting demo suite
         run: |
           set -euo pipefail
-          for demo in governance-demo guard-demo retro-chain-demo retro-gate-demo retroconsistency-demo; do
+          for demo in governance-demo guard-demo history-demo retro-chain-demo retro-gate-demo retroconsistency-demo; do
             echo "=== $demo ==="
             cabal run "$demo"
           done

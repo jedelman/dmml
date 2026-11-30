@@ -349,6 +349,18 @@ older dmml-hs (written-world) keep the old behaviour until they bump.
 transition's own, and refuses if firing would make one go from true to
 false: an addition that newly satisfies a forbidden pattern.
 
+Two rules came with it (Jason: "A fact can only be consumed once but it
+can be used multiple times"):
+
+- **Backward inference reads the log.** `retro-imply` (via
+  `retroconsistencyInHistory`) treats its `--world` files as ordered
+  history. A guard that held when the machine entered its current state
+  counts even if its fact was consumed since. Pass the files in the order
+  they happened.
+- **A fact is consumed once.** `check-citations` fails when two commits
+  consume the same cited fact. Firing already refuses the second retract;
+  this catches a hand-written one.
+
 What follows:
 
 1. **Retracting a fact that literal guards depend on is fine.** Seasons,
