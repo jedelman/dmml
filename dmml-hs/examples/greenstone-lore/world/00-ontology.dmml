@@ -1,0 +1,41 @@
+commit mints
+  declare relation askedBy
+  declare relation answeredBy
+  declare relation at
+  declare relation source
+  declare relation speaker
+  declare relation left
+  declare relation state
+  declare relation holder
+  declare relation of
+  declare relation from
+  declare relation tells
+  declare relation kind
+  declare relation by
+  declare relation to
+  declare relation lacked
+  declare relation season
+  declare relation fellFrom
+  declare relation cachedBy
+  declare relation heldBy
+  declare relation offersTo
+  declare relation offers
+  declare attribute layer
+  declare attribute text
+  declare attribute name
+  declare attribute said
+
+  lore/greenstone . name = "Greenstone lore"
+  lore/greenstone . text = "What the world knows, in layers, and who knows it. A detail asks questions; facts answer them; the deepest facts are never said, only put together. Every beast holds its own knowing; nothing holds it for everyone."
+  layer/zero . name = "what you see"
+  layer/zero . layer = 0
+  layer/one . name = "the region and who lives there"
+  layer/one . layer = 1
+  layer/two . name = "a people's practices"
+  layer/two . layer = 2
+  layer/three . name = "the deep: the ruins, the bell, the hedge"
+  layer/three . layer = 3
+  source/game . text = "Said or shown in the playable v1 at /greenstone/"
+  source/design . text = "In the Greenstone design record, from conversation with Jason"
+  source/proposed . text = "New in this graph, for Jason to keep or cut"
+  status/open . text = "Left open on purpose"

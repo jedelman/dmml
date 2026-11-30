@@ -1,0 +1,18 @@
+machine acorn/hedge1
+  states
+    acorn
+    sprout
+    sapling
+
+  transition sprout()
+    acorn -> sprout
+    guard sky/greenstone `season` season/spring
+    retract self `state`
+    assert self `state` sprout
+
+  transition leaf()
+    sprout -> sapling
+    guard sky/greenstone `season` season/summer
+    retract self `state`
+    assert self `state` sapling
+

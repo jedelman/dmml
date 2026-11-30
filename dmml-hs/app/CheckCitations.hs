@@ -24,7 +24,9 @@ import Text.Megaparsec (errorBundlePretty)
 import DMML.Ast (CommitStmt)
 import DMML.CitationIntegrity
   ( CitationError (..)
+  , ConsumedTwice (..)
   , checkCommits
+  , consumedTwice
   , emptyCidLedger
   , seedObserved
   )
@@ -40,8 +42,19 @@ main = do
       contents <- mapM BS.readFile paths
       let seeded = foldr seedObserved emptyCidLedger [localFileRef p c | (p, c) <- zip paths contents]
       commits <- mapM (classify . decodeUtf8Pair) (zip paths contents)
-      case checkCommits seeded [c | Just c <- commits] of
-        Right _ -> putStrLn "check-citations: OK -- every consumes citation is consistent"
+      let stmts = [c | Just c <- commits]
+          stmtPaths = [p | (p, Just _) <- zip paths commits]
+      case checkCommits seeded stmts of
+        Right _ -> case consumedTwice stmts of
+          [] -> putStrLn "check-citations: OK -- every consumes citation is consistent, and nothing is consumed twice"
+          twice -> do
+            putStrLn "check-citations: CONSUMED TWICE -- a fact can be used many times but consumed only once"
+            mapM_
+              ( \(ConsumedTwice uri what (j, i)) ->
+                  putStrLn ("  " <> T.unpack what <> " from " <> T.unpack uri <> ": consumed by " <> stmtPaths !! j <> ", again by " <> stmtPaths !! i)
+              )
+              twice
+            exitFailure
         Left (CitationCidMismatch uri expected actual) -> do
           putStrLn "check-citations: CITATION MISMATCH"
           putStrLn ("  uri: " <> T.unpack uri)

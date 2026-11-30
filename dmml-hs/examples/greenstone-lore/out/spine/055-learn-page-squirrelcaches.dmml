@@ -1,0 +1,8 @@
+commit learn
+  declare relation holder
+  declare relation of
+  declare relation from
+  know/page/fact/squirrelcaches `holder` player/page
+  know/page/fact/squirrelcaches `of` fact/squirrelcaches
+  know/page/fact/squirrelcaches `from` fact/squirrelcaches
+

@@ -1,0 +1,34 @@
+machine sky/greenstone
+  states
+    winter
+    spring
+    summer
+    autumn
+
+  transition turnWinter()
+    autumn -> winter
+    retract autumn
+    assert winter
+    retract self `season` season/autumn
+    assert self `season` season/winter
+
+  transition turnSpring()
+    winter -> spring
+    retract winter
+    assert spring
+    retract self `season` season/winter
+    assert self `season` season/spring
+
+  transition turnSummer()
+    spring -> summer
+    retract spring
+    assert summer
+    retract self `season` season/spring
+    assert self `season` season/summer
+
+  transition turnAutumn()
+    summer -> autumn
+    retract summer
+    assert autumn
+    retract self `season` season/summer
+    assert self `season` season/autumn

@@ -1,0 +1,8 @@
+commit learn
+  declare relation holder
+  declare relation of
+  declare relation from
+  know/page/fact/signposts `holder` player/page
+  know/page/fact/signposts `of` fact/signposts
+  know/page/fact/signposts `from` fact/signposts
+

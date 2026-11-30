@@ -1,0 +1,12 @@
+machine fact/grubbing
+  states
+    open
+
+  transition learnByEye(who, known, r1, r2)
+    guard $r1 `holder` $who
+    guard $r1 `of` detail/stumps
+    guard $r2 `holder` $who
+    guard $r2 `of` detail/sackline
+    assert $known `holder` $who
+    assert $known `of` self
+    assert $known `from` self

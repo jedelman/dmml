@@ -1,0 +1,12 @@
+machine npc/rue
+  states
+    afield
+
+  transition advise(heard, fall, place, page)
+    guard $heard `holder` self
+    guard $heard `of` $fall
+    guard $fall `lacked` demand/parry
+    guard self `at` $place
+    guard $page `at` $place
+    assert self `offersTo` $page
+    assert self `offers` lesson/parry

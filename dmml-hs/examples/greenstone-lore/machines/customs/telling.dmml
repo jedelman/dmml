@@ -1,0 +1,12 @@
+machine custom/telling
+  states
+    kept
+
+  transition tell(teller, listener, place, thing, told, heard)
+    guard $told `holder` $teller
+    guard $told `of` $thing
+    guard $teller `at` $place
+    guard $listener `at` $place
+    assert $heard `holder` $listener
+    assert $heard `of` $thing
+    assert $heard `from` $teller

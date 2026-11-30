@@ -1,0 +1,33 @@
+# The margin: the page never goes to the Delvings or the downs, and hears
+# only what Rue says of the bell and what Tamsin says of her pots.
+leg the Library
+see page detail/tamsinlid
+tell rue page fact/mercybroken
+tell tamsin page fact/tamsinhearths
+leg the fields
+walk page region/fields
+see page detail/tamsinpot
+see page detail/sapling
+leg the Long Hedge
+walk page region/longhedge
+see page detail/hedgedoors
+see page detail/stumps
+see page detail/sling
+see page detail/squirrelcache
+see page detail/hedgeoaks
+leg Tithe Hill
+walk page region/tithehill
+see page detail/sackline
+see page detail/tollgate
+see page detail/pothelm
+see page detail/staddlestones
+see page detail/notunnel
+leg the fields
+walk page region/fields
+see page detail/kindling
+see page detail/returning
+leg the Library, late
+walk page region/library
+see page book/calendar
+see page detail/emptyautumn
+see page detail/inscription

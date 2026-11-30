@@ -1,0 +1,8 @@
+commit tell
+  declare relation holder
+  declare relation of
+  declare relation from
+  know/page/fact/hedgeolder `holder` player/page
+  know/page/fact/hedgeolder `of` fact/hedgeolder
+  know/page/fact/hedgeolder `from` npc/wend
+

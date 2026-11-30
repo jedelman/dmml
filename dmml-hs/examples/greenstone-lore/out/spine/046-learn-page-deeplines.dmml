@@ -1,0 +1,8 @@
+commit learn
+  declare relation holder
+  declare relation of
+  declare relation from
+  know/page/fact/deeplines `holder` player/page
+  know/page/fact/deeplines `of` fact/deeplines
+  know/page/fact/deeplines `from` fact/deeplines
+

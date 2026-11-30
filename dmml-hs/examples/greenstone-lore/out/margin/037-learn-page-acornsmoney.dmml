@@ -1,0 +1,8 @@
+commit learn
+  declare relation holder
+  declare relation of
+  declare relation from
+  know/page/fact/acornsmoney `holder` player/page
+  know/page/fact/acornsmoney `of` fact/acornsmoney
+  know/page/fact/acornsmoney `from` fact/acornsmoney
+

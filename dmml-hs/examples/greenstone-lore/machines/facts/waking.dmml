@@ -1,0 +1,17 @@
+machine fact/waking
+  states
+    open
+
+  transition learn(who, known, r1)
+    guard $r1 `holder` $who
+    guard $r1 `of` detail/sleepingwood
+    assert $known `holder` $who
+    assert $known `of` self
+    assert $known `from` self
+
+  transition learnFromBook(who, known, r1)
+    guard $r1 `holder` $who
+    guard $r1 `of` book/calendar
+    assert $known `holder` $who
+    assert $known `of` self
+    assert $known `from` self

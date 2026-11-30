@@ -1,0 +1,8 @@
+commit learn
+  declare relation holder
+  declare relation of
+  declare relation from
+  know/page/fact/hedgeunplanted `holder` player/page
+  know/page/fact/hedgeunplanted `of` fact/hedgeunplanted
+  know/page/fact/hedgeunplanted `from` fact/hedgeunplanted
+

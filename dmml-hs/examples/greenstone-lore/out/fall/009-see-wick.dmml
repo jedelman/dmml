@@ -1,0 +1,6 @@
+commit see
+  declare relation holder
+  declare relation of
+  know/wick/event/fall1 `holder` npc/wick
+  know/wick/event/fall1 `of` event/fall1
+

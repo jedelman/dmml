@@ -1,0 +1,21 @@
+machine satchel/page
+  states
+    empty
+    holding
+
+  transition fill()
+    empty -> holding
+    retract empty
+    assert holding
+
+  transition spendLast()
+    holding -> empty
+    retract holding
+    assert empty
+
+  transition drop(acorn, place)
+    holding -> holding
+    spawn $acorn from template/oak
+    assert $acorn `state` acorn
+    assert $acorn `at` $place
+    assert $acorn `fellFrom` self

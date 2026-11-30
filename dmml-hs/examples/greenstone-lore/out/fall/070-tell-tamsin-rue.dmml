@@ -1,0 +1,8 @@
+commit tell
+  declare relation holder
+  declare relation of
+  declare relation from
+  know/rue/event/fall1 `holder` npc/rue
+  know/rue/event/fall1 `of` event/fall1
+  know/rue/event/fall1 `from` npc/tamsin
+

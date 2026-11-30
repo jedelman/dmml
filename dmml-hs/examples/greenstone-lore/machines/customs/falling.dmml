@@ -1,0 +1,12 @@
+machine custom/falling
+  states
+    kept
+
+  transition fall(who, place, foe, lacked, event)
+    guard $who `at` $place
+    guard $foe `at` $place
+    assert $event `kind` event/fall
+    assert $event `by` $who
+    assert $event `to` $foe
+    assert $event `at` $place
+    assert $event `lacked` $lacked

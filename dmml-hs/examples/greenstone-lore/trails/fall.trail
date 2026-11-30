@@ -1,0 +1,41 @@
+# A fall, told. Wick sees the page fall at the mill. The story goes home
+# with Wick and passes from beast to beast. Only those who hold it answer
+# it. The acorn that falls with the page sprouts in spring; a fall with an
+# empty satchel plants nothing.
+leg setting out, in autumn
+walk page region/mill
+walk wick region/mill
+leg the mill
+fall page gnaw demand/parry event/fall1
+see wick event/fall1
+fire satchel drop acorn=acorn/mill1 place=region/mill
+leg home to the hearth
+walk page region/library
+walk wick region/library
+tell wick tamsin event/fall1
+tell tamsin wend event/fall1
+fire wend advise heard=know/wend/event/fall1 fall=event/fall1 place=region/library page=page
+refuse rue advise heard=know/rue/event/fall1 fall=event/fall1 place=region/library page=page
+tell tamsin rue event/fall1
+fire rue advise heard=know/rue/event/fall1 fall=event/fall1 place=region/library page=page
+leg the Long Hedge
+fire squirrel cache acorn=acorn/hedge1 place=region/longhedge
+leg the last acorns, and a second fall
+fire satchel spendLast
+walk page region/mill
+fall page gnaw demand/parry event/fall2
+refuse satchel drop acorn=acorn/mill2 place=region/mill
+walk page region/library
+leg winter
+fire sky turnWinter
+refuse acorn/mill1 sprout
+leg spring
+fire sky turnSpring
+fire acorn/mill1 sprout
+fire acorn/hedge1 sprout
+leg summer
+fire sky turnSummer
+fire acorn/mill1 leaf
+leg autumn again
+fire sky turnAutumn
+fire satchel fill

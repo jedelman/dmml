@@ -1,0 +1,12 @@
+machine fact/supperfeast
+  states
+    open
+
+  transition learn(who, known, r1, r2)
+    guard $r1 `holder` $who
+    guard $r1 `of` book/calendar
+    guard $r2 `holder` $who
+    guard $r2 `of` detail/emptyautumn
+    assert $known `holder` $who
+    assert $known `of` self
+    assert $known `from` self

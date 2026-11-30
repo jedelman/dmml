@@ -1,0 +1,12 @@
+machine fact/goldbronze
+  states
+    open
+
+  transition learn(who, known, r1, r2)
+    guard $r1 `holder` $who
+    guard $r1 `of` detail/goldtool
+    guard $r2 `holder` $who
+    guard $r2 `of` detail/tallytoken
+    assert $known `holder` $who
+    assert $known `of` self
+    assert $known `from` self

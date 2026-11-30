@@ -1,0 +1,8 @@
+commit learn
+  declare relation holder
+  declare relation of
+  declare relation from
+  know/page/fact/rangforsleep `holder` player/page
+  know/page/fact/rangforsleep `of` fact/rangforsleep
+  know/page/fact/rangforsleep `from` fact/rangforsleep
+

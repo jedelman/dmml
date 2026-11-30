@@ -1,0 +1,8 @@
+commit learn
+  declare relation holder
+  declare relation of
+  declare relation from
+  know/page/fact/acornsuse `holder` player/page
+  know/page/fact/acornsuse `of` fact/acornsuse
+  know/page/fact/acornsuse `from` fact/acornsuse
+

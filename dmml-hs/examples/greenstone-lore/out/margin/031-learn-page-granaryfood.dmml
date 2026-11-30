@@ -1,0 +1,8 @@
+commit learn
+  declare relation holder
+  declare relation of
+  declare relation from
+  know/page/fact/granaryfood `holder` player/page
+  know/page/fact/granaryfood `of` fact/granaryfood
+  know/page/fact/granaryfood `from` fact/granaryfood
+

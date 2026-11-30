@@ -45,6 +45,11 @@
 -- own framing, walked through directly: "what if a chained retract
 -- leaves it in an invalid state? I guess the transition is invalid."
 -- That's exactly the refusal 'FireWouldBreakConsistency' is for.
+--
+-- NARROWED 2026-11-30: a consumption that leaves some other positive
+-- guard unsatisfied is no longer refused (Jason: "This [is] what
+-- consuming a fact is for"). The gate now refuses only an addition that
+-- breaks a negated guard -- see 'DMML.Retroconsistency'.
 module DMML.Fire
   ( ResolvedFact (..)
   , ResolvedEffect (..)

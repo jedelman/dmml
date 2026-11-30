@@ -1,0 +1,8 @@
+machine custom/walking
+  states
+    kept
+
+  transition walk(who, here, there)
+    guard $who `at` $here
+    retract $who `at` $here
+    assert $who `at` $there

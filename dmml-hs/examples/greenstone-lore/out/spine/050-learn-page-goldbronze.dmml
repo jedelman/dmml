@@ -1,0 +1,8 @@
+commit learn
+  declare relation holder
+  declare relation of
+  declare relation from
+  know/page/fact/goldbronze `holder` player/page
+  know/page/fact/goldbronze `of` fact/goldbronze
+  know/page/fact/goldbronze `from` fact/goldbronze
+

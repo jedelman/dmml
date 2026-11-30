@@ -1,0 +1,7 @@
+commit walk
+  declare relation at
+  npc/wick `at` region/mill
+  consumes
+    fact local:005-world-beasts.dmml#fnv1a64:4e698d928e923846
+      npc/wick . at = region/library
+

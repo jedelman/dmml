@@ -1,0 +1,25 @@
+machine fact/sharedtable
+  states
+    open
+
+  transition learn(who, known, r1, r2, r3)
+    guard $r1 `holder` $who
+    guard $r1 `of` fact/mercysupper
+    guard $r2 `holder` $who
+    guard $r2 `of` fact/tithe
+    guard $r3 `holder` $who
+    guard $r3 `of` fact/tamsinhearths
+    assert $known `holder` $who
+    assert $known `of` self
+    assert $known `from` self
+
+  transition learnFromFeast(who, known, r1, r2, r3)
+    guard $r1 `holder` $who
+    guard $r1 `of` fact/supperfeast
+    guard $r2 `holder` $who
+    guard $r2 `of` fact/kitchensstripped
+    guard $r3 `holder` $who
+    guard $r3 `of` fact/tamsinhearths
+    assert $known `holder` $who
+    assert $known `of` self
+    assert $known `from` self
