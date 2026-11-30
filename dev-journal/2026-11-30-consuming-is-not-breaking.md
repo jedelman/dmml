@@ -121,3 +121,19 @@ the build. Three things were missing, fixed in turn on this branch:
 - GHC 9.4.7 linked with gold, which the runner lacks → GHC 9.10.3.
 - `libjvm` was missing at configure → `actions/setup-java` plus JDK dirs
   in `cabal.project.local` plus `LD_LIBRARY_PATH`.
+
+## The code-nose baseline, re-minted
+
+`baseline-gate` failed every PR because `nose-baseline.json` was 71 days
+old. Jason, away from his laptop: "Let's finish the job. Are you able to
+mint?"
+
+1. Stage 1 ran on a real `main` worktree and found 63 candidates.
+2. Stage 2 made one live Jev batch: the first 40 candidates (23 not
+   asked, per `--max-questions`), noul decisiveness 0.32. Batch mean
+   0.649, sd 0.10, against September's 58 at mean 0.625, sd 0.095.
+3. `baseline.py --mint` on `main` merged the two: n=98, mean 0.635, sd
+   0.098. The script's own ref gate accepted `main`.
+
+Committed alone on main as 0bdb47a. The raw scored rows, candidates
+included, are in `artifacts/2026-11-30-code-nose-remint.ndjson`.
