@@ -35,6 +35,8 @@ REASONS = [
     ("more than one live alternative", "ambiguous"),
     ("template is not among the known machines", "no-template"),
     ("would break the following currently-held guard", "consistency"),
+    ("could not be decoded from the snapshot", "machine-decode"),
+    ("openFile: does not exist", "no-machine"),
 ]
 
 CASES = {
@@ -92,6 +94,32 @@ CASES = {
         ["machine owl/one\n  states\n    perched\n    hunting\n\n  transition stoopB()\n    perched -> hunting\n    guard mouse/one `at` field/b\n    retract perched\n    assert hunting\n"],
         [("owl/one", "stoopB", {})],
     ),
+    "graft": (
+        ["commit setup\n  declare relation state\n  breeder/one `state` working\n"],
+        ["machine template/a\n  states\n    idle\n    done\n\n  transition finishA()\n    idle -> done\n    retract idle\n    assert done\n", "machine template/b\n  states\n    idle\n    done\n\n  transition finishB()\n    idle -> done\n    retract idle\n    assert done\n", "machine template/a2\n  states\n    idle\n    other\n\n  transition finishA()\n    idle -> other\n    retract idle\n    assert other\n", "machine breeder/one\n  states\n    working\n\n  transition spawnFrom(x, template)\n    guard $template `isTemplate` status/yes\n    spawn $x from template/a\n    assert $x `state` idle\n\n  transition spawnA(x)\n    spawn $x from template/a\n    assert $x `state` idle\n\n  transition spawnB(x)\n    spawn $x from template/b\n    assert $x `state` idle\n\n  transition spawnA2(x)\n    spawn $x from template/a2\n    assert $x `state` idle\n\n  transition graftFrom(child, parent)\n    graft $child from $parent\n    assert $child `state` idle\n"],
+        [("breeder/one", "graftFrom", {"child": "inst/locked", "parent": "template/a"}),
+         ("breeder/one", "spawnA", {"x": "inst/a"}),
+         ("breeder/one", "graftFrom", {"child": "inst/c", "parent": "inst/a"}),
+         ("inst/c", "finishA", {}),
+         ("breeder/one", "spawnB", {"x": "inst/b"}),
+         ("breeder/one", "graftFrom", {"child": "inst/d", "parent": "inst/a"}),
+         ("breeder/one", "graftFrom", {"child": "inst/d", "parent": "inst/b"}),
+         ("inst/d", "finishA", {}),
+         ("inst/d", "finishB", {}),
+         ("breeder/one", "graftFrom", {"child": "inst/e", "parent": "inst/d"}),
+         ("inst/e", "finishA", {}),
+         ("breeder/one", "spawnA2", {"x": "inst/a2"}),
+         ("breeder/one", "graftFrom", {"child": "inst/f", "parent": "inst/a"}),
+         ("breeder/one", "graftFrom", {"child": "inst/f", "parent": "inst/a2"}),
+         ("breeder/one", "graftFrom", {"child": "inst/g", "parent": "inst/f"})],
+    ),
+    "gate-covers-spawned-machines": (
+        ["commit setup\n  declare relation state\n  nest/one `state` building\n  fox/one `state` prowling\n"],
+        ["machine template/egg\n  states\n    whole\n    hatched\n\n  transition hatch()\n    whole -> hatched\n    guard not self `cracked` status/yes\n    retract whole\n    assert hatched\n",
+         "machine nest/one\n  states\n    building\n\n  transition lay(egg)\n    spawn $egg from template/egg\n    assert $egg `state` whole\n",
+         "machine fox/one\n  states\n    prowling\n\n  transition crack(egg)\n    assert $egg `cracked` status/yes\n"],
+        [("nest/one", "lay", {"egg": "egg/one"}), ("fox/one", "crack", {"egg": "egg/two"}), ("fox/one", "crack", {"egg": "egg/one"}), ("egg/one", "hatch", {})],
+    ),
     "spawn-and-missing-template": (
         ["commit setup\n  declare relation state\n  satchel/one `state` holding\n"],
         ["machine template/seed\n  states\n    seed\n    sprout\n\n  transition sprout()\n    seed -> sprout\n    retract seed\n    assert sprout\n",
@@ -129,32 +157,23 @@ def main():
             sys.exit(f"{name}: export failed\n{r.stdout}{r.stderr}")
         log = []
         for mnode, t, params in firings:
-            mfile = next((p for p in mfiles if open(p).readline().split()[1] == mnode), None)
-            if mfile is None:
-                spawned = os.path.join(mdir, f"spawned-{mnode.replace('/', '_')}.dmml")
-                mfile = spawned if os.path.exists(spawned) else None
-            if mfile is None:
-                sys.exit(f"{name}: no machine {mnode}")
+            # A locked machine fires from its file; a spawned or grafted one
+            # fires from the world's facts, by node (fire-transition decodes
+            # it, as DMML.Fire.fireTransitionFromFacts does).
+            mfile = next((p for p in mfiles if open(p).readline().split()[1] == mnode), mnode)
             cmd = [FIRE, mfile, t, "fires"] + sum([["--world", c] for c in commits], []) + \
-                sum([["--machine", p] for p in mfiles + [os.path.join(mdir, f) for f in os.listdir(mdir) if f.startswith("spawned-")]], []) + \
+                sum([["--machine", p] for p in mfiles], []) + \
                 sum([["--param", f"{k}={v}"] for k, v in params.items()], [])
             r = run(cmd, cwd=work)
             entry = {"machine": mnode, "transition": t, "params": params, "fired": r.returncode == 0}
             if r.returncode:
                 entry["reason"] = next((cls for msg, cls in REASONS if msg in r.stdout), "other: " + r.stdout.strip()[:120])
             else:
-                text = r.stdout
-                machine_text = None
-                if "\nmachine " in text:
-                    text, machine_text = text.split("\nmachine ", 1)
-                    machine_text = "machine " + machine_text
+                text = r.stdout.split("\nmachine ", 1)[0]
                 for b in ["commit " + b for b in re.split(r"(?m)^commit ", text) if b.strip()]:
                     fn = f"{len(commits):03d}-fired.dmml"
                     open(os.path.join(work, fn), "w").write(b)
                     commits.append(fn)
-                if machine_text:
-                    node = machine_text.split()[1]
-                    open(os.path.join(mdir, f"spawned-{node.replace('/', '_')}.dmml"), "w").write(machine_text)
             log.append(entry)
             total[entry.get("reason", "fired")] = total.get(entry.get("reason", "fired"), 0) + 1
         with open(os.path.join(out, "firings.jsonl"), "w") as fh:

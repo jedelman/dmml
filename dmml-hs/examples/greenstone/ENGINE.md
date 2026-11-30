@@ -53,12 +53,13 @@ forwards to the world itself." The story is "a trail through it."
 | Authoring | DMML Surface: the world as commits, the rules as machines | `world/`, `machines/` | built |
 | Checks | parse, declared predicates, guard literals, the depth rule, every transition fires | dmml-hs binaries, `CheckDepth.hs`, `run.py` | built |
 | Deploy | `export-world`: `machines.json` in DMML's own JSON machine shape, `world.json` as materialized facts | `dmml-hs/app/ExportWorld.hs` | built |
-| Runtime | interpreter for the locked set: guards, effects, retracts, the gate, spawn | `engine/dmml.mjs` | built |
+| Runtime | interpreter for the locked set: guards, effects, retracts, the gate, spawn, graft; machines made at runtime kept as facts | `engine/dmml.mjs` | built |
 | Planner | intents to firings: routes along legal ways, opening seals, every beast putting together what it can, the Burning turning | `run.py` (Python, prototype) | prototype |
+| Inspector | any run replayed in the browser by the runtime, checked against dmml-hs; the world, the firing, who knows what and the machines at each tick | `engine/inspector.html`, `engine/inspector.py` | built |
 | Renderer | three.js built from the export, the Library first | the game, jason-edelman.org | next |
 | Voice | a small model voicing a beast's knowings | | later |
 
-**The runtime is small on purpose.** About 200 lines, no parser, no machine
+**The runtime is small on purpose.** About 320 lines, no parser, no machine
 authoring, no dependencies. Facts sit in an in-memory map of
 (subject, predicate) to its live values.
 
@@ -78,16 +79,21 @@ dropped every transition's `to`): the export refused and wrote nothing.
   JavaScript runtime replays them from the deployed world. It must reach the
   same outcome each time and the same world at the end. It does: zero
   mismatches.
-- **Against dmml-hs, rule by rule.** `engine/semantics.py` has 11 cases built
+- **Against dmml-hs, rule by rule.** `engine/semantics.py` has 13 cases built
   to exercise one core rule each: value merging, unbound parameters, var
   anchors, ambiguous and valued retracts, negated guards and the gate, the gate
   ignoring parameter guards, chained retracts, literal values, unresolved
-  effects, fan-out over live values, spawning and missing templates. dmml-hs is
-  the oracle, including the reason for each refusal.
-- **Against itself, by mutation.** I broke the runtime 11 ways, one at a time.
+  effects, fan-out over live values, spawning and missing templates, grafting
+  (copy, union by grafting twice, refusal from a locked machine, overlapping
+  transitions), and the gate covering spawned machines. dmml-hs is the oracle,
+  including the reason for each refusal.
+- **Against itself, by mutation.** I broke the runtime 17 ways, one at a time.
   The checks caught every break: rule order, `from -> to`, value merging,
   unbound parameters, var anchors, walking literals, ambiguity, the gate,
-  parameter guards in the gate, chained retracts, missing templates.
+  parameter guards in the gate, chained retracts, missing templates; then
+  decoding the oldest value instead of the newest, decoding a machine with no
+  states, grafting from a locked machine, grafting by replacing instead of
+  joining, leaving spawned machines out of the gate, and effects out of order.
 
 **The lesson that made the semantics suite.** At first the runtime agreed with
 dmml-hs on all 1,206 Greenstone firings. Yet breaking its value merging, or its
@@ -104,7 +110,8 @@ fact held twice.
   free. The log is the save file.
 - **The rules are data, shared across runtimes.** The same locked machines run
   in the Haskell reference and the JavaScript runtime, and they're checked
-  against each other.
+  against each other. A machine made at runtime, by spawning or grafting, is
+  facts in the world in both, so the log holds it too.
 - **A world can be verified before it ships.** Reachability beat by beat, the
   depth rule, every transition fires: these are checks on the world, not
   playtests.
@@ -124,8 +131,9 @@ fact held twice.
 - **One value per (subject, predicate) per commit.** Many-to-many relations get
   reified: the question is the edge, the knowing is the edge. So far that has
   been the right shape.
-- **A spawned machine costs dmml-hs 58 commits of machine facts.** It stores
-  machines as facts too; the runtime keeps them as machines.
+- **A spawned machine costs 54 commits of machine facts in dmml-hs** (about 100
+  facts). The runtime holds the same facts in one place and decodes the machine
+  from them when it fires.
 - **The prototype planner is slow, the runtime isn't.** `run.py` re-parses the
   whole world for every call, about a minute for a trail set. The JavaScript
   runtime is in memory.
@@ -151,8 +159,36 @@ fact held twice.
    beats), and surfaced the culvert question.
 7. **The JavaScript runtime matched on the first run.** The mutation testing
    showed that the match proved less than it seemed, until the semantics suite.
+8. **Graft was broken in both runtimes** (Jason asked: "Does evolution - read,
+   graft, craft, and consume - work comprehensively?"). Read, craft (minting a
+   node, spawning a machine) and consume were covered. Graft wasn't, and nothing
+   had ever fired one.
+   - dmml-hs decodes a graft's source from the world's facts. A machine that
+     exists only as a locked file has none, so it decoded as an empty machine,
+     wrote that onto the target, and the next call couldn't parse it. Now
+     `decodeMachine` refuses a machine with no states, and the graft is refused.
+   - The JavaScript runtime had no graft. It has one now, and keeps spawned and
+     grafted machines as facts, like dmml-hs (`encodeMachine` mirrors
+     `DMML.MachineFacts` fact for fact; conformance compares those facts too).
+   - Grafting twice onto one node gives the union of both sources.
+   - `fire-transition` can now fire a machine by its node, decoded from the
+     world, so a spawned acorn fires the way it lives: as facts.
+9. **The gate has to see machines made at runtime.** A spawned egg whose guard
+   forbids cracking must stop the fox cracking it. The runtime's gate first
+   scanned only the locked machines; a case now holds it to dmml-hs.
 
 ## Open
+
+- **Graft's edges (for Jason).**
+  - Two grafted sources that share a transition name merge silently, the newest
+    winning field by field. Keep that, or refuse the overlap?
+  - Graft from a locked machine is refused: its source must be facts, as
+    `EffectGraft`'s doc has said since 2026-09-18. Spawn copies from the locked
+    set. Keep graft facts-only, or let it read the locked set too?
+  - A graft makes a machine that wasn't in the deployed set. That sits against
+    "no one writes new ones in game" and against verifying the world before it
+    ships. Greenstone doesn't graft. If a game does, the deploy checks would
+    need to cover what grafts can produce.
 
 - **The planner in JavaScript:** routes, the knowing cascade, ambient machines.
   Conformance should run from intents, not just firings, so the browser can

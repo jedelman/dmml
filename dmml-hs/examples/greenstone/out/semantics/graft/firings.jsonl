@@ -1,0 +1,15 @@
+{"machine": "breeder/one", "transition": "graftFrom", "params": {"child": "inst/locked", "parent": "template/a"}, "fired": false, "reason": "machine-decode"}
+{"machine": "breeder/one", "transition": "spawnA", "params": {"x": "inst/a"}, "fired": true}
+{"machine": "breeder/one", "transition": "graftFrom", "params": {"child": "inst/c", "parent": "inst/a"}, "fired": true}
+{"machine": "inst/c", "transition": "finishA", "params": {}, "fired": true}
+{"machine": "breeder/one", "transition": "spawnB", "params": {"x": "inst/b"}, "fired": true}
+{"machine": "breeder/one", "transition": "graftFrom", "params": {"child": "inst/d", "parent": "inst/a"}, "fired": true}
+{"machine": "breeder/one", "transition": "graftFrom", "params": {"child": "inst/d", "parent": "inst/b"}, "fired": true}
+{"machine": "inst/d", "transition": "finishA", "params": {}, "fired": true}
+{"machine": "inst/d", "transition": "finishB", "params": {}, "fired": false, "reason": "blocked"}
+{"machine": "breeder/one", "transition": "graftFrom", "params": {"child": "inst/e", "parent": "inst/d"}, "fired": true}
+{"machine": "inst/e", "transition": "finishA", "params": {}, "fired": true}
+{"machine": "breeder/one", "transition": "spawnA2", "params": {"x": "inst/a2"}, "fired": true}
+{"machine": "breeder/one", "transition": "graftFrom", "params": {"child": "inst/f", "parent": "inst/a"}, "fired": true}
+{"machine": "breeder/one", "transition": "graftFrom", "params": {"child": "inst/f", "parent": "inst/a2"}, "fired": true}
+{"machine": "breeder/one", "transition": "graftFrom", "params": {"child": "inst/g", "parent": "inst/f"}, "fired": true}

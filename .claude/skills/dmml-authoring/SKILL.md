@@ -400,6 +400,19 @@ duplicates yourself before trusting the line number:
 `grep -oP '^\s*\S+ \x60\w+\x60' file.dmml | sort | uniq -d` (adjust the
 pattern for dot-syntax facts too if the file mixes styles).
 
+## `graft` needs a source that exists as facts
+
+Verified 2026-11-30 (`dmml-hs/examples/greenstone/engine/semantics.py`, case
+`graft`). `graft $target from $source` decodes the source machine from the
+world's machine facts (`DMML.MachineFacts`), not from the machine files passed
+to the CLI. A source that exists only as a locked `.dmml` file has no facts,
+so the graft is refused: "could not be decoded from the snapshot". Before
+that fix it silently wrote an empty machine onto the target, which broke the
+next call. A spawned or grafted machine is facts, so it can be a source.
+Grafting twice onto one node gives the union of the two; two sources with a
+transition of the same name merge field by field, the newest winning.
+`fire-transition` can fire such a machine by its node instead of a file.
+
 ## Practical checklist before trusting generated DMML content
 
 1. Every guard-pattern term you want to literal-match: does it have a

@@ -214,13 +214,24 @@ the architecture, how it's held honest, findings and what's open. In short:
 - **`export-world`** (a dmml-hs binary) deploys the world to
   `out/deploy/machines.json` and `world.json`. Every machine is read back
   through DMML's own JSON reader and must be identical.
-- **`engine/dmml.mjs`** is a runtime for the locked machines in about 200 lines
-  of JavaScript, with no parser and no machine authoring.
-- **`engine/semantics.py`** runs 11 cases, one core DMML rule each, with dmml-hs
+- **`engine/dmml.mjs`** is a runtime for the locked machines in about 320 lines
+  of JavaScript, with no parser and no machine authoring. Spawned and grafted
+  machines live in its world as facts, as they do in dmml-hs.
+- **`engine/semantics.py`** runs 13 cases, one core DMML rule each, with dmml-hs
   as the oracle.
 - **`engine/conformance.mjs`** replays every firing of every trail (1,206) and
   every semantics case in the JavaScript runtime. It requires the same outcome,
-  the same refusal reason, and the same world at the end.
+  the same refusal reason, and the same world at the end, machine facts
+  included.
+- **The world inspector** (`engine/inspector.html`, assembled into
+  `out/inspector/` by `engine/inspector.py`) replays any run in the browser with
+  that same runtime and checks itself against dmml-hs's end world. Scrub the
+  tape of firings and see, at each tick, the Greenstone map with who stands
+  where, the firing and what it changed, every live fact, who knows what and
+  from whom, and which machines exist. `run.py` builds it; it isn't committed,
+  because it only repackages `out/`. To open it from a checkout without the
+  dmml-hs binaries: `python3 engine/inspector.py`, then
+  `python3 -m http.server -d out/inspector`.
 
 ## Running it
 
@@ -253,11 +264,11 @@ Then it walks each trail:
    once, from either end, so one of its two transitions is enough.
 6. It fails if any `reach` beat differs from the explorer.
 7. It runs `engine/semantics.py`, then `engine/conformance.mjs`, which needs
-   node.
+   node, then builds `out/inspector/`.
 
 `out/<trail>/` keeps the walked and fired commits, the spawned machines, the
 walk log, DMML's end-state snapshot and the depth report. Each spawned acorn
-also writes 58 commits of machine facts. Those are left out of `out/` to keep
+also writes 54 commits of machine facts. Those are left out of `out/` to keep
 it readable, but they're in the snapshot.
 
 The run makes 1,206 `fire-transition` calls and takes about a minute.
@@ -308,8 +319,16 @@ The run makes 1,206 `fire-transition` calls and takes about a minute.
   - The season guards here are literal, and the sky turns through all four
     seasons while acorns guard on them.
 - **Spawning works with locked templates.** The acorn is a new machine instance
-  of a template that never changes. Firing it later needs no authoring: its
-  Surface form, printed by `fire-transition`, is fired like any machine.
+  of a template that never changes. Firing it later needs no authoring:
+  `fire-transition` takes the acorn's node and decodes the machine from the
+  world's own facts.
+- **Grafting was broken, and the tests had never looked.** Grafting copies a
+  machine's transitions onto another node. In dmml-hs, grafting from a machine
+  that exists only as a locked file silently wrote an empty machine, which
+  broke the next call. It's refused now. The JavaScript runtime had no graft
+  at all; it has one now, decoded from facts like dmml-hs's. A semantics case
+  covers copying, union by grafting twice, the refusal, and overlapping
+  transitions. See `ENGINE.md`, finding 8.
 - **OR as several transitions works well.** It also gives the trails their
   differences.
 

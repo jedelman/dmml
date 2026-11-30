@@ -305,6 +305,15 @@ lookupOneNode idx subj pred_ = case lookupNodes idx subj pred_ of
 decodeMachine :: NodeRef -> [FactStmt] -> Either DecodeError MachineStmt
 decodeMachine mNode facts = do
   let idx = buildIndex facts
+  -- A machine has at least one state (the Surface grammar requires it).
+  -- Before 2026-11-30 a node with no machine facts at all decoded to an
+  -- empty machine, so grafting from a machine that lives only in a file
+  -- (not as facts) "succeeded" and copied nothing -- and the copy rendered
+  -- as unparseable Surface. Found by the Greenstone engine's semantics
+  -- suite (examples/greenstone/engine/semantics.py, case "graft").
+  _ <- case lookupNodes idx mNode "hasState" of
+    [] -> Left (MissingFact mNode "hasState")
+    _ -> Right ()
   states <- traverse (decodeState idx) (lookupNodes idx mNode "hasState")
   transitions <- traverse (decodeTransition idx) (lookupNodes idx mNode "hasTransition")
   pure MachineStmt {machineNode = mNode, machineStates = states, machineTransitions = transitions, machineSpan = sp}

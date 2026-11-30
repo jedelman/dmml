@@ -9,9 +9,8 @@
 // engine/semantics.py): tiny worlds built to exercise one core rule each,
 // with their own deployed start. There the reason for every refusal must
 // match too.
-// The one difference allowed: dmml-hs also writes each spawned machine into
-// the world as facts (hasState, hasTransition and their sub-nodes, so it can
-// fire them from facts). This runtime keeps spawned machines as machines.
+// Nothing is excluded: spawned and grafted machines live in the world as
+// facts in both runtimes (DMML.MachineFacts), so they're compared too.
 import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -42,8 +41,7 @@ for (const { name: trail, dir } of trails) {
     }
     r.fired ? fired++ : refused++;
   }
-  const spawnedFact = ([s, p]) => [...w.spawned].some((n) => s.startsWith(n + "/") || (s === n && (p === "hasState" || p === "hasTransition")));
-  const theirs = load(join(dir, "end-world.json")).facts.filter((f) => !spawnedFact(f)).map(show).sort();
+  const theirs = load(join(dir, "end-world.json")).facts.map(show).sort();
   const mine = w.dump().map(show).sort();
   // As multisets: a value held twice is a difference, not a match.
   const count = (xs) => xs.reduce((m, x) => m.set(x, (m.get(x) || 0) + 1), new Map());

@@ -1,0 +1,251 @@
+<meta charset="utf-8">
+<title>DMML World Inspector</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* VOICE work: a debugger for a world, read by its designer
+   IDEA a flight recorder: one tape of every firing, scrubbed; the world as it stood at that tick
+   PICTURE the run strip (every firing a tick) over the Greenstone lattice with beasts and seals where the facts put them
+   COLOUR white, ink #14110f, ultramarine #1d2bd8 for what fired, cool grey for refusals, brick #c8371e for refusals with a reason
+   TYPE Spectral 500 titles + Inter
+   LAYOUT laptop: title and run picker across the top, strip full width, map left and firing right, panels in three columns; phone: stacked in that order */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d0e18);--ink:light-dark(#14110f,#ecebf3);--soft:light-dark(#5f6470,#9aa0ae);--rule:light-dark(#e3e5ea,#252836);--panel:light-dark(#f6f7f9,#141624);--fire:light-dark(#1d2bd8,#7f8bff);--refuse:light-dark(#b9bec8,#4a4f60);--why:light-dark(#c8371e,#ff7a5c);--add:light-dark(#0f7a3e,#5fd394);--sub:light-dark(#b42318,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:20px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font:600 clamp(28px,4vw,40px)/1.05 Spectral,Georgia,serif;letter-spacing:-.02em;margin:0}
+h2{font:600 19px/1.2 Spectral,Georgia,serif;margin:0 0 8px}
+.top{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 24px}
+.top p{margin:6px 0 0;color:var(--soft);max-width:62ch}
+.pick{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+select,input,button{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--rule);border-radius:6px;padding:8px 10px;min-height:40px}
+button{cursor:pointer}button:hover{border-color:var(--fire)}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--fire);outline-offset:1px}
+.badge{font-size:14px;padding:6px 10px;border-radius:6px;background:var(--panel);white-space:nowrap}
+.badge.ok{color:var(--add)}.badge.bad{color:var(--why)}
+.strip{position:relative;height:78px;margin-top:14px;cursor:pointer;touch-action:none}
+.strip svg{position:absolute;inset:0;width:100%;height:100%}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.ctl .n{font-variant-numeric:tabular-nums;color:var(--soft);font-size:14px}
+.key{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--soft);margin-left:auto}
+.key i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.main{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px;margin-top:16px}
+.fig{position:relative;min-height:380px;background:var(--panel);border-radius:8px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:12px Inter,system-ui,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--panel);stroke-width:3px}
+.card{background:var(--panel);border-radius:8px;padding:16px}
+.card .head{font:600 18px/1.3 Spectral,Georgia,serif;overflow-wrap:anywhere}
+.out{font-weight:600}.out.fired{color:var(--fire)}.out.blocked{color:var(--soft)}.out.why{color:var(--why)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chips span{font-size:13px;background:var(--bg);border:1px solid var(--rule);border-radius:4px;padding:2px 6px;overflow-wrap:anywhere}
+.eff{font:13px/1.55 ui-monospace,Menlo,monospace;margin:8px 0 0;padding:0;list-style:none;overflow-wrap:anywhere}
+.eff .a{color:var(--add)}.eff .r{color:var(--sub)}.eff .s{color:var(--fire)}
+.status{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:10px;margin-top:14px}
+.status div{border-top:1px solid var(--rule);padding-top:6px}.status b{display:block;font:600 20px/1.2 Spectral,Georgia,serif}.status span{font-size:13px;color:var(--soft)}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:22px}
+.list{max-height:460px;overflow:auto;border-top:1px solid var(--rule);font-size:13px}
+.list div{padding:5px 0;border-bottom:1px solid var(--rule);overflow-wrap:anywhere}
+.list .chg{background:color-mix(in srgb,var(--fire) 10%,transparent)}
+.list .who{font-weight:600;padding-top:10px;border-bottom:0}
+.muted{color:var(--soft)}
+.row{display:flex;gap:8px;align-items:center;margin-bottom:8px;flex-wrap:wrap}
+.row input[type=search]{flex:1 1 140px}
+label.tog{font-size:13px;color:var(--soft);display:flex;gap:6px;align-items:center}
+details{margin-top:18px}summary{cursor:pointer;color:var(--soft)}
+pre{overflow-x:auto;font-size:12px;background:var(--panel);padding:10px;border-radius:6px;max-height:320px}
+@media(max-width:900px){.main{grid-template-columns:1fr}.cols{grid-template-columns:1fr}}
+</style>
+
+<section class="band"><div class="wrap">
+  <div class="top">
+    <div><h1>World inspector</h1>
+      <p>Every firing of a DMML run, replayed in your browser by the Greenstone engine's JavaScript runtime. Scrub the tape; the world below is the world at that tick.</p></div>
+    <div class="pick"><select id="run" aria-label="Run"></select><span class="badge" id="conf">checking…</span></div>
+  </div>
+  <div class="strip" id="strip" role="slider" aria-label="Firing" tabindex="0"><svg id="tape"></svg></div>
+  <div class="ctl">
+    <button id="first" aria-label="First firing">⏮</button><button id="prev" aria-label="Previous firing">◀</button>
+    <button id="play">Play</button><button id="next" aria-label="Next firing">▶</button><button id="last" aria-label="Last firing">⏭</button>
+    <button id="nextFired">Next that fired</button>
+    <span class="n" id="pos"></span>
+    <div class="key"><span><i style="background:var(--fire)"></i>fired</span><span><i style="background:var(--refuse)"></i>refused: guards didn't hold</span><span><i style="background:var(--why)"></i>refused for a reason</span></div>
+  </div>
+  <div class="main">
+    <div class="fig" id="mapBox"><svg id="map"></svg></div>
+    <div>
+      <div class="card" id="card"></div>
+      <div class="status" id="status"></div>
+    </div>
+  </div>
+  <div class="cols">
+    <div><h2>Facts</h2>
+      <div class="row"><input type="search" id="q" placeholder="Filter, e.g. page or way/" aria-label="Filter facts"><label class="tog"><input type="checkbox" id="mf"> machine facts</label></div>
+      <div class="list" id="facts"></div></div>
+    <div><h2>Who knows what</h2><div class="list" id="knows"></div></div>
+    <div><h2>Machines</h2><div class="list" id="machines"></div></div>
+  </div>
+  <details id="logBox"><summary>The run's own log</summary><pre id="log"></pre></details>
+</div></section>
+
+<script type="module">
+import { World } from "./dmml.js";
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const val = (v) => v.node ?? (v.str !== undefined ? JSON.stringify(v.str) : v.num ?? String(v.bool));
+const key = (s, p) => s + "\u0000" + p;
+const get = (u) => fetch(u).then((r) => { if (!r.ok) throw new Error(u + " " + r.status); return r.json(); });
+const runs = await get("data/index.json"), deploy = await get("data/deploy.json"), cache = {};
+$("run").innerHTML = runs.map((r) => `<option value="${esc(r.id)}">${esc(r.title)}</option>`).join("");
+let run, start, cps, step = 0, timer = null, last = null, prev = null;
+
+function startWorld() { return new World(start.world, start.machines); }
+let startKnow = null;
+function startKnowings() { return startKnow ||= new Set(start.world.facts.filter((f) => f[1] === "holder").map((f) => f[0])); }
+function replay(k) { // the world after firing k-1 (step k shows firing k)
+  const c = Math.floor(k / 25);
+  const w = startWorld(); w.facts = new Map(cps[Math.min(c, cps.length - 1)]);
+  for (let i = Math.min(c, cps.length - 1) * 25; i < k; i++) w.fire(run.firings[i].machine, run.firings[i].transition, run.firings[i].params);
+  return w;
+}
+function prepare() { // checkpoints every 25 firings, and conformance against dmml-hs
+  const w = startWorld(); cps = [new Map(w.facts)]; let mism = 0;
+  run.firings.forEach((f, i) => {
+    const r = w.fire(f.machine, f.transition, f.params);
+    if (r.fired !== f.fired || (!r.fired && r.reason !== (f.reason || "blocked"))) mism++;
+    if ((i + 1) % 25 === 0) cps.push(new Map(w.facts));
+  });
+  const show = (f) => f[0] + " . " + f[1] + " = " + JSON.stringify(f[2]);
+  const count = (xs) => xs.reduce((m, x) => m.set(x, (m.get(x) || 0) + 1), new Map());
+  const a = count(w.dump().map(show)), b = count(run.end.map(show));
+  let diff = 0; for (const [x, n] of a) diff += Math.abs(n - (b.get(x) || 0)); for (const [x, n] of b) if (!a.has(x)) diff += n;
+  const ok = mism === 0 && diff === 0;
+  $("conf").className = "badge " + (ok ? "ok" : "bad");
+  $("conf").textContent = ok ? `Replay matches dmml-hs: ${run.firings.length} firings, ${w.dump().length} facts` : `${mism} outcome and ${diff} fact differences from dmml-hs`;
+}
+
+const reasonClass = (f) => f.fired ? "fired" : (f.reason || "blocked") === "blocked" ? "blocked" : "why";
+function drawTape() {
+  const s = $("tape"), W = s.clientWidth, H = s.clientHeight, n = run.firings.length, bw = W / n;
+  let out = `<rect width="${W}" height="${H}" fill="var(--panel)" rx="6"/>`;
+  run.firings.forEach((f, i) => {
+    const c = reasonClass(f), h = c === "fired" ? H - 18 : c === "why" ? (H - 18) * .75 : (H - 18) * .35;
+    out += `<rect x="${(i * bw).toFixed(2)}" y="${H - 6 - h}" width="${Math.max(bw - (bw > 3 ? 1 : 0), .6).toFixed(2)}" height="${h}" fill="var(--${c === "fired" ? "fire" : c === "why" ? "why" : "refuse"})"/>`;
+  });
+  const x = (step + .5) * bw;
+  out += `<line x1="${x}" y1="2" x2="${x}" y2="${H - 2}" stroke="var(--ink)" stroke-width="2"/>`;
+  s.innerHTML = out;
+}
+
+const placeColour = (id) => {
+  const fam = { library: 230, stacks: 230, tower: 230, hedge: 130, underhedge: 130, lammas: 95, fields: 55, rookery: 40, barrows: 160, glow: 160, barrowhalls: 160, delvings: 20, mistwood: 150, coppice: 140, holloway: 30, culvert: 200, ashbridge: 30, hillfoot: 45, hill: 45, barn: 35, barnloft: 35, granary: 40, springhead: 195, ridge: 35, carr: 200, pollard: 200, heron: 205, mill: 215, burning: 8 }[id] ?? 0;
+  return `hsl(${fam} 35% var(--l, 88%))`;
+};
+function drawMap(w) {
+  const s = $("map"), W = s.clientWidth, H = s.clientHeight;
+  const rows = []; for (let r = 1; r <= 8; r++) rows.push(w.one(`lattice/greenstone/row${r}`, "row"));
+  if (rows.some((r) => !r)) { drawMachinesPicture(w, s, W, H); return; }
+  const places = new Map();
+  for (const [k] of w.facts) { const [sub, p] = k.split("\u0000"); if (p === "a" && w.one(sub, "a") === "kind/place") places.set(sub, { glyphs: w.one(sub, "glyphs") || "", cell: w.one(sub, "cell"), name: w.one(sub, "name") || sub }); }
+  const glyphPlace = {}; for (const [p, d] of places) for (const g of d.glyphs) glyphPlace[g] = p;
+  const pad = 26, cs = Math.min((W - pad * 2) / 16, (H - pad * 2) / 8), ox = (W - cs * 16) / 2, oy = (H - cs * 8) / 2 + 6;
+  const cells = {}; let out = "";
+  rows.forEach((row, r) => [...row].forEach((g, c) => {
+    const p = glyphPlace[g]; (cells[p] ||= []).push([c, r]);
+    out += `<rect x="${ox + c * cs}" y="${oy + r * cs}" width="${cs - 1}" height="${cs - 1}" fill="${placeColour(p?.split("/")[1])}" rx="2"/>`;
+  }));
+  const cellsOf = (p) => { const d = places.get(p); return d?.cell ? [[d.cell.charCodeAt(0) - 65, +d.cell.slice(1) - 1]] : cells[p] || []; };
+  const at2 = ([c, r], dy = 0) => [ox + (c + .5) * cs, oy + (r + .5) * cs + dy];
+  const centre = (p) => { const cl = cellsOf(p); if (!cl.length) return null;
+    const mx = cl.reduce((a, x) => a + x[0], 0) / cl.length, my = cl.reduce((a, x) => a + x[1], 0) / cl.length;
+    const near = cl.reduce((b, x) => (Math.hypot(x[0] - mx, x[1] - my) < Math.hypot(b[0] - mx, b[1] - my) ? x : b));
+    return at2(near, places.get(p)?.cell ? cs * .22 : 0); };
+  // each way as a short connector between the closest cells of its two places
+  for (const [k] of w.facts) { const [sub, p] = k.split("\u0000"); if (p !== "a" || w.one(sub, "a") !== "kind/way") continue;
+    const A = cellsOf(w.one(sub, "from")), B = cellsOf(w.one(sub, "to")); if (!A.length || !B.length) continue;
+    let best = null; for (const a of A) for (const b of B) { const d = Math.hypot(a[0] - b[0], a[1] - b[1]); if (!best || d < best[0]) best = [d, a, b]; }
+    const [x1, y1] = at2(best[1]), [x2, y2] = at2(best[2], best[0] === 0 ? cs * .22 : 0);
+    const pass = w.one(sub, "passable") === "status/yes", sealed = w.one(sub, "state") === "sealed";
+    out += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--ink)" stroke-opacity="${pass ? .6 : .3}" stroke-width="${pass ? 2.4 : 2}" stroke-linecap="round" ${sealed ? 'stroke-dasharray="4 3"' : pass ? "" : 'stroke-dasharray="1 4"'}/>`; }
+  for (const [p, d] of places) if (d.cell) { const [x, y] = centre(p); out += `<circle cx="${x}" cy="${y}" r="${Math.max(4, cs * .16)}" fill="var(--bg)" stroke="var(--ink)" stroke-opacity=".55"/>`; }
+  const at = {}; for (const [k, vs] of w.facts) { const [sub, p] = k.split("\u0000"); if (p === "at" && vs.length === 1 && places.has(vs[0].node) && !sub.startsWith("detail/") && !sub.startsWith("sign/") && !sub.startsWith("book/")) (at[vs[0].node] ||= []).push(sub); }
+  for (const [p, subs] of Object.entries(at)) { const c = centre(p); if (!c) continue;
+    subs.sort((a, b) => (b === "player/page") - (a === "player/page"));
+    const step = 13, x0 = c[0] - (Math.min(subs.length, 6) - 1) * step / 2;
+    subs.forEach((sub, i) => { const x = x0 + (i % 6) * step, y = c[1] + Math.floor(i / 6) * step, beast = w.one(sub, "a") === "kind/beast", isPage = sub === "player/page";
+      out += beast ? `<circle cx="${x}" cy="${y}" r="${isPage ? 6.5 : 4.5}" fill="var(--${isPage ? "fire" : "ink"})" stroke="var(--panel)" stroke-width="1.5"/>` : `<rect x="${x - 4}" y="${y - 4}" width="8" height="8" transform="rotate(45 ${x} ${y})" fill="var(--why)"/>`; });
+    const names = subs.map((x) => x.split("/")[1]);
+    if (W > 560 || subs.includes("player/page")) out += `<text x="${c[0]}" y="${c[1] - 10}" text-anchor="middle">${esc(W > 560 ? (names.length > 3 ? names.slice(0, 3).join(", ") + " +" + (names.length - 3) : names.join(", ")) : "page")}</text>`; }
+  out += `<text x="${ox}" y="${oy - 10}" class="m">Columns A to P, rows 1 to 8 · dashed: sealed · dotted: closed by the Burning · ◆ things on the ground</text>`;
+  s.innerHTML = out;
+}
+function drawMachinesPicture(w, s, W, H) { // worlds without a lattice: every machine and its state
+  const ms = [...w.known().values()], n = ms.length, cols = Math.max(1, Math.floor(W / 190)), bh = Math.min(64, (H - 20) / Math.ceil(n / cols));
+  s.innerHTML = ms.map((m, i) => { const x = 12 + (i % cols) * ((W - 24) / cols), y = 12 + Math.floor(i / cols) * bh, st = w.one(m.node, "state");
+    return `<rect x="${x}" y="${y}" width="${(W - 24) / cols - 10}" height="${bh - 10}" rx="6" fill="var(--bg)" stroke="var(--rule)"/><text x="${x + 10}" y="${y + 20}">${esc(m.node)}</text><text x="${x + 10}" y="${y + 38}" fill="var(--fire)">${esc(st ?? "no state")}${w.machines.has(m.node) ? "" : " · as facts"}</text>`; }).join("");
+}
+
+function render() {
+  const f = run.firings[step], w = replay(step), r = w.fire(f.machine, f.transition, f.params), before = replay(step);
+  last = w; prev = before;
+  const c = reasonClass(f);
+  $("pos").textContent = `Firing ${step + 1} of ${run.firings.length}`;
+  $("card").innerHTML = `<div class="muted">Firing ${step + 1}${f.sweep ? " · end-of-trail check" : ""}</div><div class="head">${esc(f.machine)} · ${esc(f.transition)}</div>
+    <div class="chips">${Object.entries(f.params).map(([k, v]) => `<span>${esc(k)} = ${esc(v)}</span>`).join("") || '<span class="muted">no parameters</span>'}</div>
+    <div class="out ${c}">${f.fired ? "Fired" : `Refused: ${esc(f.reason || "blocked")}${(f.reason || "blocked") === "blocked" ? " (its guards didn't hold)" : ""}`}</div>
+    ${r.fired ? `<ul class="eff">${r.retracts.map((x) => `<li class="r">− ${esc(x.subj)} . ${esc(x.pred)}${x.val ? " = " + esc(val(x.val)) : ""}</li>`).join("")}${r.asserts.map((x) => `<li class="a">+ ${esc(x.subj)} . ${esc(x.pred)} = ${esc(val(x.val))}</li>`).join("")}${r.spawned.map((n) => `<li class="s">✦ machine ${esc(n)} written into the world as facts</li>`).join("")}</ul>` : ""}`;
+  const fired = run.firings.slice(0, step + 1).filter((x) => x.fired).length, st = (n) => w.one(n, "state");
+  const tiles = [[`${fired}`, "fired so far"], [`${step + 1 - fired}`, "refused so far"], [`${w.dump().length}`, "live facts"]];
+  if (st("mercy/bell")) tiles.push([st("mercy/bell") === "cast" ? "cast" : `${st("mercy/bell").slice(1)} of 8`, "Mercy's pieces home"]);
+  if (st("fire/burning")) tiles.push([st("fire/burning"), "the Burning"]);
+  if (st("sky/greenstone")) tiles.push([st("sky/greenstone"), "season"]);
+  $("status").innerHTML = tiles.map(([b, s]) => `<div><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join("");
+  drawTape(); drawMap(w); renderFacts(); renderKnows(w); renderMachines(w);
+}
+function renderFacts() {
+  const q = $("q").value.trim().toLowerCase(), mf = $("mf").checked, w = last;
+  const machineFact = (s, p) => /^(has[A-Z]|stateName|transitionName|fromState|toState|paramName|guard|hop|effect)/.test(p) || /\/(st|tr)\//.test(s);
+  const changed = new Set(); for (const [k, vs] of w.facts) if (JSON.stringify(prev.facts.get(k)) !== JSON.stringify(vs)) changed.add(k);
+  const rows = w.dump().filter(([s, p, v]) => (mf || !machineFact(s, p)) && (!q || (s + " " + p + " " + val(v)).toLowerCase().includes(q)));
+  rows.sort((a, b) => (changed.has(key(b[0], b[1])) - changed.has(key(a[0], a[1]))));
+  $("facts").innerHTML = rows.slice(0, 400).map(([s, p, v]) => `<div class="${changed.has(key(s, p)) ? "chg" : ""}">${esc(s)} . ${esc(p)} = ${esc(val(v))}</div>`).join("") + (rows.length > 400 ? `<div class="muted">and ${rows.length - 400} more; filter to narrow</div>` : rows.length ? "" : '<div class="muted">No facts match.</div>');
+}
+function renderKnows(w) {
+  const by = {}; for (const [k, vs] of w.facts) { const [s, p] = k.split("\u0000"); if (p === "holder") (by[vs[0].node] ||= []).push(s); }
+  const holders = Object.keys(by).sort();
+  const atStart = startKnowings();
+  $("knows").innerHTML = holders.length ? holders.map((h) => `<div class="who">${esc(h)} · ${by[h].length}</div>` + by[h].sort().map((k) => { const of = w.one(k, "of"), from = w.one(k, "from");
+    const how = atStart.has(k) ? "from the start" : from === of ? "put together" : from && w.one(from, "a") === "kind/beast" ? "told by " + from.split("/")[1] : "seen";
+    return `<div class="${JSON.stringify(prev.facts.get(key(k, "of"))) !== JSON.stringify(w.facts.get(key(k, "of"))) ? "chg" : ""}">${esc(of)} <span class="muted">${esc(how)}</span></div>`; }).join("")).join("") : '<div class="muted">No one holds any knowing in this world.</div>';
+}
+function renderMachines(w) {
+  const ms = [...w.known().values()].sort((a, b) => a.node < b.node ? -1 : 1);
+  $("machines").innerHTML = ms.map((m) => `<div>${esc(m.node)} <span class="muted">${esc(w.one(m.node, "state") ?? "")}${w.machines.has(m.node) ? "" : " · as facts"} · ${m.transitions.length} transition${m.transitions.length === 1 ? "" : "s"}</span></div>`).join("");
+}
+
+async function load(id) {
+  const meta = runs.find((r) => r.id === id);
+  run = cache[id] ||= await get(meta.file);
+  start = run.start === "deploy" ? deploy : run.start; startKnow = null;
+  step = Math.min(step, run.firings.length - 1); step = 0;
+  $("logBox").hidden = !run.log; $("log").textContent = (run.log || []).join("\n");
+  prepare(); render();
+  try { history.replaceState(null, "", "#" + id); } catch (e) {}
+}
+const go = (k) => { step = Math.max(0, Math.min(run.firings.length - 1, k)); render(); };
+$("run").onchange = (e) => load(e.target.value);
+$("first").onclick = () => go(0); $("last").onclick = () => go(run.firings.length - 1);
+$("prev").onclick = () => go(step - 1); $("next").onclick = () => go(step + 1);
+$("nextFired").onclick = () => { const i = run.firings.findIndex((f, j) => j > step && f.fired); if (i >= 0) go(i); };
+$("play").onclick = () => { if (timer) { clearInterval(timer); timer = null; $("play").textContent = "Play"; return; }
+  $("play").textContent = "Pause"; timer = setInterval(() => { const i = run.firings.findIndex((f, j) => j > step && f.fired); if (i < 0) { $("play").click(); return; } go(i); }, 700); };
+const strip = $("strip"), seek = (e) => { const r = strip.getBoundingClientRect(); go(Math.floor((e.clientX - r.left) / r.width * run.firings.length)); };
+strip.onpointerdown = (e) => { strip.setPointerCapture(e.pointerId); seek(e); }; strip.onpointermove = (e) => { if (e.buttons) seek(e); };
+strip.onkeydown = (e) => { if (e.key === "ArrowRight") go(step + 1); if (e.key === "ArrowLeft") go(step - 1); };
+$("q").oninput = renderFacts; $("mf").onchange = renderFacts;
+new ResizeObserver(() => { if (run) { drawTape(); drawMap(last); } }).observe($("mapBox"));
+const want = location.hash.slice(1);
+const first = runs.find((r) => r.id === want) ? want : runs[0].id;
+$("run").value = first; await load(first);
+</script>

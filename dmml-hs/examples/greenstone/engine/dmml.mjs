@@ -19,17 +19,135 @@
 //             makes some machine's negated, parameter-free guard go from
 //             true to false. A consumption that strands a positive guard is
 //             the world changing, not a break.
+//   machines  DMML.MachineFacts: a spawned or grafted machine lives in the
+//   as facts  world as facts (hasState, hasTransition and sub-nodes), and is
+//             fired by decoding them. A graft copies whatever machine its
+//             source names, decoded from facts; grafting twice onto one node
+//             holds the union. Decoding takes the newest value of a single
+//             field and refuses a machine with no state.
 // conformance.mjs holds it to dmml-hs on every firing of every trail.
 
 const key = (s, p) => s + "\u0000" + p;
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+
+const termText = (t) => t.kind === "self" ? "self" : t.kind === "param" ? "$" + t.value : t.kind === "node" ? "node:" + t.value : "var:" + t.value;
+const termFrom = (x) => x === "self" ? { kind: "self" } : x.startsWith("$") ? { kind: "param", value: x.slice(1) }
+  : x.startsWith("node:") ? { kind: "node", value: x.slice(5) } : { kind: "var", value: x.startsWith("var:") ? x.slice(4) : x };
+
+// DMML.MachineFacts.encodeMachine, fact for fact and in the same order.
+export function encodeMachine(m) {
+  const out = [], N = (x) => ({ node: x }), S = (x) => ({ str: x }), I = (x) => ({ num: String(x) }), B = (x) => ({ bool: x });
+  const hops = (owner, hs) => hs.forEach((h, hi) => {
+    const hn = `${owner}/h/${hi}`;
+    out.push([owner, "hasHop", N(hn)], [hn, "hopIndex", I(hi)], [hn, "hopPredicate", S(h.predicate)], [hn, "hopTerm", S(termText(h.term))]);
+  });
+  const value = (en, v) => {
+    if (["self", "param", "node", "var"].includes(v.kind)) out.push([en, "effectValueKind", S("term")], [en, "effectValueText", S(termText(v))]);
+    else if (v.kind === "str") out.push([en, "effectValueKind", S("string")], [en, "effectValueText", S(v.value)]);
+    else if (v.kind === "number") out.push([en, "effectValueKind", S("number")], [en, "effectValueText", S(v.value)]);
+    else out.push([en, "effectValueKind", S("bool")], [en, "effectValueText", S(v.value ? "true" : "false")]);
+  };
+  for (const st of m.states) out.push([m.node, "hasState", N(`${m.node}/st/${st.ident}`)], [`${m.node}/st/${st.ident}`, "stateName", S(st.ident)]);
+  for (const t of m.transitions) {
+    const tn = `${m.node}/tr/${t.ident}`;
+    out.push([m.node, "hasTransition", N(tn)], [tn, "transitionName", S(t.ident)]);
+    if (t.from !== undefined) out.push([tn, "fromState", N(`${m.node}/st/${t.from}`)]);
+    if (t.to !== undefined) out.push([tn, "toState", N(`${m.node}/st/${t.to}`)]);
+    for (const p of t.params) out.push([tn, "hasParam", N(`${tn}/p/${p}`)], [`${tn}/p/${p}`, "paramName", S(p)]);
+    t.guards.forEach((g, gi) => {
+      const gn = `${tn}/g/${gi}`;
+      out.push([tn, "hasGuard", N(gn)], [gn, "guardNegated", B(g.negated)], [gn, "guardAnchor", S(termText(g.exists.anchor))]);
+      hops(gn, g.exists.hops);
+    });
+    t.effects.forEach((e, ei) => {
+      const en = `${tn}/e/${ei}`;
+      out.push([tn, "hasEffect", N(en)], [en, "effectIndex", I(ei)]);
+      if (e.kind === "assert") { out.push([en, "effectKind", S("assert")], [en, "effectSubject", S(termText(e.subject))], [en, "effectPredicate", S(e.predicate)]); value(en, e.value); }
+      else if (e.kind === "retract") {
+        out.push([en, "effectKind", S("retract")], [en, "effectSubject", S(termText(e.subject))], [en, "effectPredicate", S(e.predicate)], [en, "effectHasValue", B(!!e.value)]);
+        hops(en, e.hops || []);
+        if (e.value) value(en, e.value);
+      } else if (e.kind === "spawn") out.push([en, "effectKind", S("spawn")], [en, "effectSubject", S(termText(e.newNode))], [en, "effectTemplate", S(e.template)]);
+      else out.push([en, "effectKind", S("graft")], [en, "effectSubject", S(termText(e.newNode))], [en, "effectSource", S(termText(e.source))]);
+    });
+  }
+  return out;
+}
+
+class DecodeError extends Error {}
 
 export class World {
   constructor({ facts }, { machines }) {
     this.facts = new Map();
     for (const [s, p, v] of facts) this.#add(this.facts, s, p, v);
     this.machines = new Map(machines.map((m) => [m.node, m]));
-    this.spawned = new Set();
+  }
+
+  // Every node that is a machine as facts (DMML.MachineFacts.machineNodesInSnapshot).
+  factNative(facts = this.facts) {
+    const out = new Set();
+    for (const k of facts.keys()) {
+      const [s, p] = k.split("\u0000");
+      if (p === "hasState" || p === "hasTransition") out.add(s);
+    }
+    return [...out].sort();
+  }
+
+  // DMML.MachineFacts.decodeMachine over the live facts. Values come newest
+  // first, as dmml-hs's index holds them; a single field takes the first.
+  decode(node, facts = this.facts) {
+    const many = (s, p) => [...(facts.get(key(s, p)) || [])].reverse();
+    const nodes = (s, p) => many(s, p).filter((v) => v.node !== undefined).map((v) => v.node);
+    const one = (s, p, field) => {
+      const v = many(s, p).find((x) => x[field] !== undefined);
+      if (!v) throw new DecodeError(`missing ${s} . ${p}`);
+      return v[field];
+    };
+    const ordered = (owner, rel, idx) => nodes(owner, rel).map((n) => [n, Number(one(n, idx, "num"))]).sort((a, b) => a[1] - b[1]).map((x) => x[0]);
+    const hops = (owner) => ordered(owner, "hasHop", "hopIndex").map((h) => ({ predicate: one(h, "hopPredicate", "str"), term: termFrom(one(h, "hopTerm", "str")) }));
+    const value = (en) => {
+      const kind = one(en, "effectValueKind", "str"), text = one(en, "effectValueText", "str");
+      return kind === "term" ? termFrom(text) : kind === "string" ? { kind: "str", value: text } : kind === "number" ? { kind: "number", value: text } : { kind: "boolean", value: text === "true" };
+    };
+    const stateNodes = nodes(node, "hasState");
+    if (stateNodes.length === 0) throw new DecodeError(`missing ${node} . hasState`);
+    const lastSeg = (n) => n.split("/").pop();
+    return {
+      node,
+      states: stateNodes.map((sn) => ({ ident: one(sn, "stateName", "str") })),
+      transitions: nodes(node, "hasTransition").map((tn) => {
+        const from = nodes(tn, "fromState")[0], to = nodes(tn, "toState")[0];
+        return {
+          ident: one(tn, "transitionName", "str"),
+          params: nodes(tn, "hasParam").map((pn) => one(pn, "paramName", "str")),
+          ...(from !== undefined ? { from: lastSeg(from) } : {}),
+          ...(to !== undefined ? { to: lastSeg(to) } : {}),
+          guards: nodes(tn, "hasGuard").map((gn) => ({ negated: one(gn, "guardNegated", "bool"), exists: { anchor: termFrom(one(gn, "guardAnchor", "str")), hops: hops(gn) } })),
+          effects: ordered(tn, "hasEffect", "effectIndex").map((en) => {
+            const kind = one(en, "effectKind", "str"), subject = termFrom(one(en, "effectSubject", "str"));
+            if (kind === "assert") return { kind, subject, predicate: one(en, "effectPredicate", "str"), value: value(en) };
+            if (kind === "retract") {
+              const has = one(en, "effectHasValue", "bool");
+              return { kind, subject, hops: hops(en), predicate: one(en, "effectPredicate", "str"), ...(has ? { value: value(en) } : {}) };
+            }
+            if (kind === "spawn") return { kind, newNode: subject, template: one(en, "effectTemplate", "str") };
+            if (kind === "graft") return { kind, newNode: subject, source: termFrom(one(en, "effectSource", "str")) };
+            throw new DecodeError(`malformed effectKind ${kind}`);
+          }),
+        };
+      }),
+    };
+  }
+
+  // The known machine set: locked machines, plus every machine that lives
+  // as facts (decodable ones), as fire-transition assembles it.
+  known(facts = this.facts) {
+    const out = new Map();
+    for (const n of this.factNative(facts)) {
+      try { out.set(n, this.decode(n, facts)); } catch (e) { if (!(e instanceof DecodeError)) throw e; }
+    }
+    for (const [n, m] of this.machines) out.set(n, m);
+    return out;
   }
 
   values(s, p) {
@@ -103,8 +221,15 @@ export class World {
   // Try a transition. Returns { fired: true, retracts, asserts, spawned } or
   // { fired: false, reason, detail }. A refusal changes nothing.
   fire(machineNode, ident, params = {}) {
-    const m = this.machines.get(machineNode);
-    if (!m) return { fired: false, reason: "no-machine", detail: machineNode };
+    let m = this.machines.get(machineNode);
+    if (!m) {
+      if (!this.factNative().includes(machineNode)) return { fired: false, reason: "no-machine", detail: machineNode };
+      try { m = this.decode(machineNode); } catch (e) {
+        if (e instanceof DecodeError) return { fired: false, reason: "machine-decode", detail: e.message };
+        throw e;
+      }
+    }
+    const known = this.known();
     const t = m.transitions.find((x) => x.ident === ident);
     if (!t) return { fired: false, reason: "not-declared", detail: ident };
     const ctx = { self: machineNode, params };
@@ -132,15 +257,22 @@ export class World {
         } else if (e.kind === "spawn") {
           const n = this.#resolve(e.newNode, ctx);
           if (n === null) throw new Refusal("unresolved", "a spawn's new node did not resolve");
-          const template = this.machines.get(e.template);
+          const template = known.get(e.template);
           if (!template) throw new Refusal("no-template", e.template);
           spawned.push({ ...structuredClone(template), node: n });
+        } else if (e.kind === "graft") {
+          const n = this.#resolve(e.newNode, ctx), src = this.#resolve(e.source, ctx);
+          if (n === null || src === null) throw new Refusal("unresolved", "a graft's target or source did not resolve");
+          try { spawned.push({ ...this.decode(src), node: n }); } catch (err) {
+            if (err instanceof DecodeError) throw new Refusal("machine-decode", err.message);
+            throw err;
+          }
         } else {
           throw new Refusal("unsupported", `effect kind ${e.kind}`);
         }
       }
       const after = this.#apply(new Map(this.facts), retracts, asserts);
-      for (const other of this.machines.values())
+      for (const other of known.values())
         for (const tr of other.transitions)
           for (const g of tr.guards) {
             if (!g.negated || this.#usesParam(g)) continue;
@@ -148,8 +280,10 @@ export class World {
             if (this.#guard(this.facts, g, c) && !this.#guard(after, g, c))
               throw new Refusal("consistency", `would break ${other.node}'s ${tr.ident}`);
           }
+      // As fire-transition renders it: the facts commit, then each spawned
+      // or grafted machine's encoded facts, one by one.
+      for (const s of spawned) for (const [fs, fp, fv] of encodeMachine(s)) this.#add(after, fs, fp, fv);
       this.facts = after;
-      for (const s of spawned) { this.machines.set(s.node, s); this.spawned.add(s.node); }
       return { fired: true, retracts, asserts, spawned: spawned.map((s) => s.node) };
     } catch (err) {
       if (err instanceof Refusal) return { fired: false, reason: err.reason, detail: err.message };
