@@ -1,0 +1,12 @@
+machine fact/goldbronze
+  states
+    hidden
+    known
+
+  transition learn()
+    hidden -> known
+    guard detail/goldtool `noticed` status/seen
+    guard detail/tallytoken `noticed` status/seen
+    retract hidden
+    assert known
+    assert self `revealed` status/known

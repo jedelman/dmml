@@ -1,0 +1,30 @@
+Greenstone lore: 28 details, 30 facts, 74 questions (3 left open), 30 revelation machines
+
+layer  facts  answers/fact  reach/fact  regions/fact  known
+  1       10          1.20        1.20          1.20  6/10
+  2       13          1.92        2.00          1.38  9/13
+  3        7          4.86        5.29          2.43  5/7
+
+The deep, and what leads to it:
+  fact/sharedtable       answers 6, reached from 7 details in region/fields, region/library, region/tithehill
+  fact/deeplines         answers 6, reached from 6 details in region/delvings, region/northfields
+  fact/hedgeunplanted    answers 7, reached from 6 details in region/fields, region/longhedge
+  fact/acornseed         answers 4, reached from 5 details in region/fields, region/longhedge, region/tithehill
+  fact/fearedmice        answers 4, reached from 5 details in region/longhedge, region/tithehill
+  fact/takenback         answers 2, reached from 5 details in region/delvings, region/tithehill
+  fact/rangforsleep      answers 5, reached from 3 details in region/coppice, region/fields, region/library
+
+Left open on purpose:
+  q/linesunderlibrary (asked by fact/deeplines): Do the deep lines run under the Library?
+  q/whobuilt (asked by fact/fearedmice): Who raised the Library, the walls, the Granary and the culvert?
+  q/whomadehedge (asked by fact/hedgeunplanted): Who made the hedge?
+
+Sources: 12 from the game, 82 from the design record, 38 proposed here
+
+PASS  Well formed: one value per key, one asker and one answer (or left open) per question
+PASS  Two deep: every detail asks a question answered at layer 2 or deeper
+PASS  Keeps going: every layer-1 and layer-2 fact asks a question the deep answers
+PASS  Asked for: every fact answers at least one question
+PASS  Denser: questions answered per fact rise with depth; each deep fact answers two or more, from two or more askers
+PASS  Wider: the details that lead to a fact grow with depth
+PASS  Never said: deep facts are put together from two or more facts, never heard or read; shallower facts come from the world

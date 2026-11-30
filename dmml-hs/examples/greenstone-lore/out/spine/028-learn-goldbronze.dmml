@@ -1,0 +1,8 @@
+commit learns
+  declare relation state
+  declare relation revealed
+  fact/goldbronze `state` known
+  fact/goldbronze `revealed` status/known
+  consumes
+    fact local:005-world-hidden.dmml#fnv1a64:d521acdceb395d76
+      fact/goldbronze . state

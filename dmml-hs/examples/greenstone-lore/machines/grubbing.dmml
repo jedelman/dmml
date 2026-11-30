@@ -1,0 +1,19 @@
+machine fact/grubbing
+  states
+    hidden
+    known
+
+  transition learn()
+    hidden -> known
+    guard line/rue4 `heard` status/heard
+    retract hidden
+    assert known
+    assert self `revealed` status/known
+
+  transition learnByEye()
+    hidden -> known
+    guard detail/stumps `noticed` status/seen
+    guard detail/sackline `noticed` status/seen
+    retract hidden
+    assert known
+    assert self `revealed` status/known

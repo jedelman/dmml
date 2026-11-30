@@ -1,0 +1,11 @@
+machine fact/delverslive
+  states
+    hidden
+    known
+
+  transition learn()
+    hidden -> known
+    guard detail/kilns `noticed` status/seen
+    retract hidden
+    assert known
+    assert self `revealed` status/known

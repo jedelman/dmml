@@ -1,0 +1,12 @@
+machine fact/supperfeast
+  states
+    hidden
+    known
+
+  transition learn()
+    hidden -> known
+    guard book/calendar `read` status/read
+    guard detail/emptyautumn `noticed` status/seen
+    retract hidden
+    assert known
+    assert self `revealed` status/known

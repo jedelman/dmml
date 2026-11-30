@@ -1,0 +1,11 @@
+machine fact/hareslive
+  states
+    hidden
+    known
+
+  transition learn()
+    hidden -> known
+    guard detail/hareforms `noticed` status/seen
+    retract hidden
+    assert known
+    assert self `revealed` status/known

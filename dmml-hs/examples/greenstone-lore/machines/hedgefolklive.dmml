@@ -1,0 +1,11 @@
+machine fact/hedgefolklive
+  states
+    hidden
+    known
+
+  transition learn()
+    hidden -> known
+    guard detail/hedgedoors `noticed` status/seen
+    retract hidden
+    assert known
+    assert self `revealed` status/known

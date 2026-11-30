@@ -1,0 +1,12 @@
+machine fact/acornsmoney
+  states
+    hidden
+    known
+
+  transition learn()
+    hidden -> known
+    guard detail/tollgate `noticed` status/seen
+    guard detail/kindling `noticed` status/seen
+    retract hidden
+    assert known
+    assert self `revealed` status/known

@@ -1,0 +1,12 @@
+machine fact/flintworking
+  states
+    hidden
+    known
+
+  transition learn()
+    hidden -> known
+    guard detail/flintpicks `noticed` status/seen
+    guard fact/delverslive `revealed` status/known
+    retract hidden
+    assert known
+    assert self `revealed` status/known

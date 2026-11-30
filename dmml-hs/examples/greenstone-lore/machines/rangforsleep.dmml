@@ -1,0 +1,22 @@
+machine fact/rangforsleep
+  states
+    hidden
+    known
+
+  transition learn()
+    hidden -> known
+    guard fact/mercysupper `revealed` status/known
+    guard fact/mercybroken `revealed` status/known
+    guard detail/inscription `noticed` status/seen
+    retract hidden
+    assert known
+    assert self `revealed` status/known
+
+  transition learnFromSleepers()
+    hidden -> known
+    guard fact/waking `revealed` status/known
+    guard fact/mercybroken `revealed` status/known
+    guard detail/inscription `noticed` status/seen
+    retract hidden
+    assert known
+    assert self `revealed` status/known

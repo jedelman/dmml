@@ -1,0 +1,11 @@
+machine fact/hedgeolder
+  states
+    hidden
+    known
+
+  transition learn()
+    hidden -> known
+    guard line/wend4 `heard` status/heard
+    retract hidden
+    assert known
+    assert self `revealed` status/known

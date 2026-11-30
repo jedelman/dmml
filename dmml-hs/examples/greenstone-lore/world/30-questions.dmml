@@ -1,0 +1,444 @@
+commit mints
+  q/pothelmwhy :: a kind/question
+  q/pothelmwhy `askedBy` detail/pothelm
+  q/pothelmwhy `answeredBy` fact/kitchensstripped
+  q/pothelmwhy `source` source/design
+  q/pothelmwhy . text = "Why do the collectors wear pots?"
+
+  q/pothelmfall :: a kind/question
+  q/pothelmfall `askedBy` detail/pothelm
+  q/pothelmfall `answeredBy` fact/blackiron
+  q/pothelmfall `source` source/proposed
+  q/pothelmfall . text = "What becomes of a pot helm when its collector falls?"
+
+  q/liddents :: a kind/question
+  q/liddents `askedBy` detail/tamsinlid
+  q/liddents `answeredBy` fact/kitchensstripped
+  q/liddents `source` source/design
+  q/liddents . text = "Why would Tamsin mind a dent?"
+
+  q/lidshield :: a kind/question
+  q/lidshield `askedBy` detail/tamsinlid
+  q/lidshield `answeredBy` fact/sharedtable
+  q/lidshield `source` source/design
+  q/lidshield . text = "Why is your first shield kitchenware?"
+
+  q/potwhy :: a kind/question
+  q/potwhy `askedBy` detail/tamsinpot
+  q/potwhy `answeredBy` fact/tamsinhearths
+  q/potwhy `source` source/design
+  q/potwhy . text = "Why is there a pot on every hearth?"
+
+  q/potacorns :: a kind/question
+  q/potacorns `askedBy` detail/tamsinpot
+  q/potacorns `answeredBy` fact/acornsuse
+  q/potacorns `source` source/proposed
+  q/potacorns . text = "Why does a meal at the hearth take acorns, if Tamsin gives it?"
+
+  q/potheapwhy :: a kind/question
+  q/potheapwhy `askedBy` detail/potheap
+  q/potheapwhy `answeredBy` fact/blackiron
+  q/potheapwhy `source` source/proposed
+  q/potheapwhy . text = "Why are pot helms heaped by the forge?"
+
+  q/tollwhy :: a kind/question
+  q/tollwhy `askedBy` detail/tollgate
+  q/tollwhy `answeredBy` fact/tithe
+  q/tollwhy `source` source/proposed
+  q/tollwhy . text = "Why put a gate across a hedge road?"
+
+  q/tollacorns :: a kind/question
+  q/tollacorns `askedBy` detail/tollgate
+  q/tollacorns `answeredBy` fact/acornsmoney
+  q/tollacorns `source` source/proposed
+  q/tollacorns . text = "Why does the collector want acorns, not grain?"
+
+  q/tokenwhere :: a kind/question
+  q/tokenwhere `askedBy` detail/tallytoken
+  q/tokenwhere `answeredBy` fact/goldbronze
+  q/tokenwhere `source` source/proposed
+  q/tokenwhere . text = "Where do the tally tokens end up?"
+
+  q/goldring :: a kind/question
+  q/goldring `askedBy` detail/goldtool
+  q/goldring `answeredBy` fact/goldbronze
+  q/goldring `source` source/proposed
+  q/goldring . text = "Why does a gold tool ring like a bell?"
+
+  q/slingwhy :: a kind/question
+  q/slingwhy `askedBy` detail/sling
+  q/slingwhy `answeredBy` fact/acornsuse
+  q/slingwhy `source` source/proposed
+  q/slingwhy . text = "Why sling acorns and not stones?"
+
+  q/figurewho :: a kind/question
+  q/figurewho `askedBy` detail/chalkfigure
+  q/figurewho `answeredBy` fact/signposts
+  q/figurewho `source` source/design
+  q/figurewho . text = "Who cut the figure, and what for?"
+
+  q/figurewhere :: a kind/question
+  q/figurewhere `askedBy` detail/chalkfigure
+  q/figurewhere `answeredBy` fact/deeplines
+  q/figurewhere `source` source/design
+  q/figurewhere . text = "Why is the figure cut just there?"
+
+  q/mapfillhow :: a kind/question
+  q/mapfillhow `askedBy` detail/mapfill
+  q/mapfillhow `answeredBy` fact/signposts
+  q/mapfillhow `source` source/design
+  q/mapfillhow . text = "How does a figure show you the land around it?"
+
+  q/formswho :: a kind/question
+  q/formswho `askedBy` detail/hareforms
+  q/formswho `answeredBy` fact/hareslive
+  q/formswho `source` source/proposed
+  q/formswho . text = "Who sleeps in the grass and never digs?"
+
+  q/formssign :: a kind/question
+  q/formssign `askedBy` detail/hareforms
+  q/formssign `answeredBy` fact/signposts
+  q/formssign `source` source/proposed
+  q/formssign . text = "How do beasts who never dig find their way?"
+
+  q/pickswhose :: a kind/question
+  q/pickswhose `askedBy` detail/flintpicks
+  q/pickswhose `answeredBy` fact/flintworking
+  q/pickswhose `source` source/proposed
+  q/pickswhose . text = "Whose picks are these?"
+
+  q/kilnswho :: a kind/question
+  q/kilnswho `askedBy` detail/kilns
+  q/kilnswho `answeredBy` fact/delverslive
+  q/kilnswho `source` source/proposed
+  q/kilnswho . text = "Who keeps the kilns?"
+
+  q/kilnswhat :: a kind/question
+  q/kilnswhat `askedBy` detail/kilns
+  q/kilnswhat `answeredBy` fact/blackiron
+  q/kilnswhat `source` source/proposed
+  q/kilnswhat . text = "What do the kilns make?"
+
+  q/linesstraight :: a kind/question
+  q/linesstraight `askedBy` detail/delvingslines
+  q/linesstraight `answeredBy` fact/deeplines
+  q/linesstraight `source` source/design
+  q/linesstraight . text = "Why do the oldest tunnels run so straight?"
+
+  q/staddlewhy :: a kind/question
+  q/staddlewhy `askedBy` detail/staddlestones
+  q/staddlewhy `answeredBy` fact/staddlepurpose
+  q/staddlewhy `source` source/design
+  q/staddlewhy . text = "Why does the Granary stand on stones?"
+
+  q/staddlewho :: a kind/question
+  q/staddlewho `askedBy` detail/staddlestones
+  q/staddlewho `answeredBy` fact/fearedmice
+  q/staddlewho `source` source/design
+  q/staddlewho . text = "Who was meant to be kept out?"
+
+  q/wellwhy :: a kind/question
+  q/wellwhy `askedBy` detail/granarywell
+  q/wellwhy `answeredBy` fact/staddlepurpose
+  q/wellwhy `source` source/design
+  q/wellwhy . text = "Why is the well the only back way in?"
+
+  q/notunnelwhy :: a kind/question
+  q/notunnelwhy `askedBy` detail/notunnel
+  q/notunnelwhy `answeredBy` fact/staddlepurpose
+  q/notunnelwhy `source` source/design
+  q/notunnelwhy . text = "Why does no tunnel come up under the Granary?"
+
+  q/sackswhere :: a kind/question
+  q/sackswhere `askedBy` detail/sackline
+  q/sackswhere `answeredBy` fact/granaryfood
+  q/sackswhere `source` source/proposed
+  q/sackswhere . text = "Where does the grain go?"
+
+  q/sackswhy :: a kind/question
+  q/sackswhy `askedBy` detail/sackline
+  q/sackswhy `answeredBy` fact/tithe
+  q/sackswhy `source` source/proposed
+  q/sackswhy . text = "Why carry it all to one place?"
+
+  q/inscriptionwhat :: a kind/question
+  q/inscriptionwhat `askedBy` detail/inscription
+  q/inscriptionwhat `answeredBy` fact/rangforsleep
+  q/inscriptionwhat `source` source/design
+  q/inscriptionwhat . text = "Why would a supper bell speak of sleep?"
+
+  q/inscriptionwhose :: a kind/question
+  q/inscriptionwhose `askedBy` detail/inscription
+  q/inscriptionwhose `answeredBy` fact/mercysupper
+  q/inscriptionwhose `source` source/proposed
+  q/inscriptionwhose . text = "Whose bell is this?"
+
+  q/returnwhy :: a kind/question
+  q/returnwhy `askedBy` detail/returning
+  q/returnwhy `answeredBy` fact/mercybroken
+  q/returnwhy `source` source/game
+  q/returnwhy . text = "Why does nobeast stay dead?"
+
+  q/returnbell :: a kind/question
+  q/returnbell `askedBy` detail/returning
+  q/returnbell `answeredBy` fact/rangforsleep
+  q/returnbell `source` source/design
+  q/returnbell . text = "Why would a broken bell keep the dead up?"
+
+  q/autumnwhy :: a kind/question
+  q/autumnwhy `askedBy` detail/emptyautumn
+  q/autumnwhy `answeredBy` fact/supperfeast
+  q/autumnwhy `source` source/design
+  q/autumnwhy . text = "Why does nothing happen in autumn?"
+
+  q/sleepwhy :: a kind/question
+  q/sleepwhy `askedBy` detail/sleepingwood
+  q/sleepwhy `answeredBy` fact/waking
+  q/sleepwhy `source` source/design
+  q/sleepwhy . text = "Why can nobeast wake them?"
+
+  q/saplingwhy :: a kind/question
+  q/saplingwhy `askedBy` detail/sapling
+  q/saplingwhy `answeredBy` fact/squirrelcaches
+  q/saplingwhy `source` source/design
+  q/saplingwhy . text = "Why does a sapling grow where you fell?"
+
+  q/saplingoak :: a kind/question
+  q/saplingoak `askedBy` detail/sapling
+  q/saplingoak `answeredBy` fact/hedgeunplanted
+  q/saplingoak `source` source/design
+  q/saplingoak . text = "What will the sapling be in a hundred years?"
+
+  q/cachefate :: a kind/question
+  q/cachefate `askedBy` detail/squirrelcache
+  q/cachefate `answeredBy` fact/squirrelcaches
+  q/cachefate `source` source/design
+  q/cachefate . text = "What becomes of the acorns they forget?"
+
+  q/oaksspacing :: a kind/question
+  q/oaksspacing `askedBy` detail/hedgeoaks
+  q/oaksspacing `answeredBy` fact/hedgeunplanted
+  q/oaksspacing `source` source/proposed
+  q/oaksspacing . text = "Why are the hedge oaks spaced so unevenly?"
+
+  q/oaksage :: a kind/question
+  q/oaksage `askedBy` detail/hedgeoaks
+  q/oaksage `answeredBy` fact/hedgeolder
+  q/oaksage `source` source/proposed
+  q/oaksage . text = "How old are the hedge oaks?"
+
+  q/stumpswho :: a kind/question
+  q/stumpswho `askedBy` detail/stumps
+  q/stumpswho `answeredBy` fact/grubbing
+  q/stumpswho `source` source/game
+  q/stumpswho . text = "Who grubbed the hedge here?"
+
+  q/stumpsregrow :: a kind/question
+  q/stumpsregrow `askedBy` detail/stumps
+  q/stumpsregrow `answeredBy` fact/squirrelcaches
+  q/stumpsregrow `source` source/proposed
+  q/stumpsregrow . text = "What would grow back here, left alone?"
+
+  q/kindlingwhere :: a kind/question
+  q/kindlingwhere `askedBy` detail/kindling
+  q/kindlingwhere `answeredBy` fact/grubbing
+  q/kindlingwhere `source` source/design
+  q/kindlingwhere . text = "Where does the kindling come from?"
+
+  q/kindlingfee :: a kind/question
+  q/kindlingfee `askedBy` detail/kindling
+  q/kindlingfee `answeredBy` fact/crewsfee
+  q/kindlingfee `source` source/design
+  q/kindlingfee . text = "Why sell what the hedge gave for nothing?"
+
+  q/doorswho :: a kind/question
+  q/doorswho `askedBy` detail/hedgedoors
+  q/doorswho `answeredBy` fact/hedgefolklive
+  q/doorswho `source` source/proposed
+  q/doorswho . text = "Who lives behind the doors?"
+
+  q/doorsplait :: a kind/question
+  q/doorsplait `askedBy` detail/hedgedoors
+  q/doorsplait `answeredBy` fact/hedgelaying
+  q/doorsplait `source` source/proposed
+  q/doorsplait . text = "Why plait a door out of the hedge itself?"
+
+  q/kitchenswhy :: a kind/question
+  q/kitchenswhy `askedBy` fact/kitchensstripped
+  q/kitchenswhy `answeredBy` fact/tithe
+  q/kitchenswhy `source` source/proposed
+  q/kitchenswhy . text = "Why take pots, when there was grain to take?"
+
+  q/kitchensfed :: a kind/question
+  q/kitchensfed `askedBy` fact/kitchensstripped
+  q/kitchensfed `answeredBy` fact/sharedtable
+  q/kitchensfed `source` source/proposed
+  q/kitchensfed . text = "Whom did the kitchens feed?"
+
+  q/tamsinwhy :: a kind/question
+  q/tamsinwhy `askedBy` fact/tamsinhearths
+  q/tamsinwhy `answeredBy` fact/sharedtable
+  q/tamsinwhy `source` source/proposed
+  q/tamsinwhy . text = "Why feed anybeast who sits down?"
+
+  q/mercytrouble :: a kind/question
+  q/mercytrouble `askedBy` fact/mercysupper
+  q/mercytrouble `answeredBy` fact/sharedtable
+  q/mercytrouble `source` source/game
+  q/mercytrouble . text = "Why would a bell for supper trouble the fox?"
+
+  q/mercyelse :: a kind/question
+  q/mercyelse `askedBy` fact/mercysupper
+  q/mercyelse `answeredBy` fact/rangforsleep
+  q/mercyelse `source` source/design
+  q/mercyelse . text = "What else did Mercy ring for?"
+
+  q/brokendeath :: a kind/question
+  q/brokendeath `askedBy` fact/mercybroken
+  q/brokendeath `answeredBy` fact/rangforsleep
+  q/brokendeath `source` source/design
+  q/brokendeath . text = "What has a broken bell to do with dying?"
+
+  q/grubbingwhy :: a kind/question
+  q/grubbingwhy `askedBy` fact/grubbing
+  q/grubbingwhy `answeredBy` fact/hedgeunplanted
+  q/grubbingwhy `source` source/proposed
+  q/grubbingwhy . text = "Why would one crop need the hedges gone?"
+
+  q/grubbingcount :: a kind/question
+  q/grubbingcount `askedBy` fact/grubbing
+  q/grubbingcount `answeredBy` fact/acornseed
+  q/grubbingcount `source` source/proposed
+  q/grubbingcount . text = "Why count every grain?"
+
+  q/hedgefolkplanted :: a kind/question
+  q/hedgefolkplanted `askedBy` fact/hedgefolklive
+  q/hedgefolkplanted `answeredBy` fact/hedgeunplanted
+  q/hedgefolkplanted `source` source/design
+  q/hedgefolkplanted . text = "Who planted the hedge they live in?"
+
+  q/hedgefolkgranary :: a kind/question
+  q/hedgefolkgranary `askedBy` fact/hedgefolklive
+  q/hedgefolkgranary `answeredBy` fact/fearedmice
+  q/hedgefolkgranary `source` source/proposed
+  q/hedgefolkgranary . text = "Would beasts like these be let into the Granary?"
+
+  q/olderhow :: a kind/question
+  q/olderhow `askedBy` fact/hedgeolder
+  q/olderhow `answeredBy` fact/hedgeunplanted
+  q/olderhow `source` source/design
+  q/olderhow . text = "How can a hedge be older than the Library?"
+
+  q/haressign :: a kind/question
+  q/haressign `askedBy` fact/hareslive
+  q/haressign `answeredBy` fact/deeplines
+  q/haressign `source` source/proposed
+  q/haressign . text = "Why would beasts who never dig sign the ground?"
+
+  q/delversfollow :: a kind/question
+  q/delversfollow `askedBy` fact/delverslive
+  q/delversfollow `answeredBy` fact/deeplines
+  q/delversfollow `source` source/design
+  q/delversfollow . text = "What do the Delvers' tunnels follow?"
+
+  q/granaryguard :: a kind/question
+  q/granaryguard `askedBy` fact/granaryfood
+  q/granaryguard `answeredBy` fact/fearedmice
+  q/granaryguard `source` source/proposed
+  q/granaryguard . text = "Why keep the tithe in a building made against small beasts?"
+
+  q/tithebreak :: a kind/question
+  q/tithebreak `askedBy` fact/tithe
+  q/tithebreak `answeredBy` fact/sharedtable
+  q/tithebreak `source` source/design
+  q/tithebreak . text = "What did the tithe need to break?"
+
+  q/blackwhy :: a kind/question
+  q/blackwhy `askedBy` fact/blackiron
+  q/blackwhy `answeredBy` fact/takenback
+  q/blackwhy `source` source/design
+  q/blackwhy . text = "Why forge from pot helms?"
+
+  q/goldwhy :: a kind/question
+  q/goldwhy `askedBy` fact/goldbronze
+  q/goldwhy `answeredBy` fact/takenback
+  q/goldwhy `source` source/design
+  q/goldwhy . text = "Why melt the tokens?"
+
+  q/usecount :: a kind/question
+  q/usecount `askedBy` fact/acornsuse
+  q/usecount `answeredBy` fact/acornseed
+  q/usecount `source` source/design
+  q/usecount . text = "Why do the crews count what the Hedge folk eat?"
+
+  q/moneyuncounted :: a kind/question
+  q/moneyuncounted `askedBy` fact/acornsmoney
+  q/moneyuncounted `answeredBy` fact/acornseed
+  q/moneyuncounted `source` source/design
+  q/moneyuncounted . text = "What is an acorn that nobeast counts?"
+
+  q/signswhere :: a kind/question
+  q/signswhere `askedBy` fact/signposts
+  q/signswhere `answeredBy` fact/deeplines
+  q/signswhere `source` source/design
+  q/signswhere . text = "Why are the signposts where they are?"
+
+  q/flintfirst :: a kind/question
+  q/flintfirst `askedBy` fact/flintworking
+  q/flintfirst `answeredBy` fact/deeplines
+  q/flintfirst `source` source/proposed
+  q/flintfirst . text = "Where did the first diggers dig?"
+
+  q/staddlebuilder :: a kind/question
+  q/staddlebuilder `askedBy` fact/staddlepurpose
+  q/staddlebuilder `answeredBy` fact/fearedmice
+  q/staddlebuilder `source` source/design
+  q/staddlebuilder . text = "Who builds a granary small beasts can't climb?"
+
+  q/wakingcall :: a kind/question
+  q/wakingcall `askedBy` fact/waking
+  q/wakingcall `answeredBy` fact/rangforsleep
+  q/wakingcall `source` source/design
+  q/wakingcall . text = "Who used to call the Sleepers to sleep?"
+
+  q/feastlost :: a kind/question
+  q/feastlost `askedBy` fact/supperfeast
+  q/feastlost `answeredBy` fact/sharedtable
+  q/feastlost `source` source/design
+  q/feastlost . text = "Why can't the harvest supper be held without her?"
+
+  q/cachesgrew :: a kind/question
+  q/cachesgrew `askedBy` fact/squirrelcaches
+  q/cachesgrew `answeredBy` fact/hedgeunplanted
+  q/cachesgrew `source` source/design
+  q/cachesgrew . text = "What else did forgotten stores grow?"
+
+  q/feewhy :: a kind/question
+  q/feewhy `askedBy` fact/crewsfee
+  q/feewhy `answeredBy` fact/acornseed
+  q/feewhy `source` source/design
+  q/feewhy . text = "Why will the crews give nothing without pay?"
+
+  q/layingwhy :: a kind/question
+  q/layingwhy `askedBy` fact/hedgelaying
+  q/layingwhy `answeredBy` fact/hedgeunplanted
+  q/layingwhy `source` source/proposed
+  q/layingwhy . text = "Why tend a hedge nobody owns?"
+
+  q/whobuilt :: a kind/question
+  q/whobuilt `askedBy` fact/fearedmice
+  q/whobuilt `left` status/open
+  q/whobuilt `source` source/design
+  q/whobuilt . text = "Who raised the Library, the walls, the Granary and the culvert?"
+
+  q/whomadehedge :: a kind/question
+  q/whomadehedge `askedBy` fact/hedgeunplanted
+  q/whomadehedge `left` status/open
+  q/whomadehedge `source` source/design
+  q/whomadehedge . text = "Who made the hedge?"
+
+  q/linesunderlibrary :: a kind/question
+  q/linesunderlibrary `askedBy` fact/deeplines
+  q/linesunderlibrary `left` status/open
+  q/linesunderlibrary `source` source/proposed
+  q/linesunderlibrary . text = "Do the deep lines run under the Library?"

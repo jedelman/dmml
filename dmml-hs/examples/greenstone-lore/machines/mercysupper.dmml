@@ -1,0 +1,11 @@
+machine fact/mercysupper
+  states
+    hidden
+    known
+
+  transition learn()
+    hidden -> known
+    guard line/rue3 `heard` status/heard
+    retract hidden
+    assert known
+    assert self `revealed` status/known

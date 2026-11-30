@@ -1,0 +1,12 @@
+machine fact/granaryfood
+  states
+    hidden
+    known
+
+  transition learn()
+    hidden -> known
+    guard detail/sackline `noticed` status/seen
+    guard detail/staddlestones `noticed` status/seen
+    retract hidden
+    assert known
+    assert self `revealed` status/known

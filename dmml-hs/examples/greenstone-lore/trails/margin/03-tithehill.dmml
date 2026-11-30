@@ -1,0 +1,6 @@
+commit walks
+  detail/sackline `noticed` status/seen
+  detail/tollgate `noticed` status/seen
+  detail/pothelm `noticed` status/seen
+  detail/staddlestones `noticed` status/seen
+  detail/notunnel `noticed` status/seen

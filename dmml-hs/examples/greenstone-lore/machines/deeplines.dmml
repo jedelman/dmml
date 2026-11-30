@@ -1,0 +1,13 @@
+machine fact/deeplines
+  states
+    hidden
+    known
+
+  transition learn()
+    hidden -> known
+    guard fact/signposts `revealed` status/known
+    guard fact/flintworking `revealed` status/known
+    guard detail/delvingslines `noticed` status/seen
+    retract hidden
+    assert known
+    assert self `revealed` status/known

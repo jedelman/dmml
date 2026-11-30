@@ -1,0 +1,13 @@
+machine fact/acornseed
+  states
+    hidden
+    known
+
+  transition learn()
+    hidden -> known
+    guard fact/acornsuse `revealed` status/known
+    guard fact/acornsmoney `revealed` status/known
+    guard fact/squirrelcaches `revealed` status/known
+    retract hidden
+    assert known
+    assert self `revealed` status/known
