@@ -1,0 +1,2 @@
+{"machine": "hawk/one", "transition": "land", "params": {"perch": "perch/oak"}, "fired": true}
+{"machine": "hawk/one", "transition": "land", "params": {"perch": "perch/elm"}, "fired": true}

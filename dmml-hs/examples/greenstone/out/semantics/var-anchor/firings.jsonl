@@ -1,0 +1,2 @@
+{"machine": "owl/one", "transition": "stoop", "params": {}, "fired": true}
+{"machine": "owl/one", "transition": "stoop", "params": {}, "fired": false, "reason": "blocked"}

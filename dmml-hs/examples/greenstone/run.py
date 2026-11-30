@@ -42,8 +42,8 @@ def binary(name):
     return subprocess.run(["cabal", "list-bin", name], cwd=HS, capture_output=True, text=True, check=True).stdout.strip()
 
 
-VALIDATE, FIRE, RENDER, DECLARED, LITERALS, CITATIONS = (
-    binary(b) for b in ["validate-commit", "fire-transition", "render-snapshot", "check-declared", "check-guard-literals", "check-citations"])
+VALIDATE, FIRE, RENDER, DECLARED, LITERALS, CITATIONS, EXPORT = (
+    binary(b) for b in ["validate-commit", "fire-transition", "render-snapshot", "check-declared", "check-guard-literals", "check-citations", "export-world"])
 
 WORLD = sorted(glob.glob(os.path.join(HERE, "world", "*.dmml")))
 MACHINES = sorted(glob.glob(os.path.join(HERE, "machines", "*", "*.dmml")))
@@ -107,7 +107,7 @@ class Walk:
         os.makedirs(os.path.join(self.work, "machines"))
         run(["git", "init", "-q"], cwd=self.work)
         self.n, self.log, self.spawned, self.fired = 0, [], {}, set()
-        self.knows, self.reached = set(), []
+        self.knows, self.reached, self.firings = set(), [], []
         for f in WORLD:
             self.add(open(f).read(), "world-" + re.sub(r"^\d+-", "", os.path.basename(f)[:-5]))
         for line in open(os.path.join(HERE, "world", "50-beasts.dmml")):
@@ -204,6 +204,7 @@ class Walk:
         for k, v in params.items():
             cmd += ["--param", f"{k}={v}"]
         r = run(cmd, cwd=self.work, check=False)
+        self.firings.append({"machine": mnode, "transition": transition, "params": params, "fired": r.returncode == 0})
         if r.returncode != 0:
             if "guards do not currently hold" not in r.stdout:
                 sys.exit(f"{mnode} {transition} refused for another reason:\n{r.stdout}{r.stderr}")
@@ -299,6 +300,7 @@ class Walk:
                     cmd = [FIRE, f, tname, "check"] + sum([["--world", c] for c in self.commits()], []) + \
                         sum([["--param", f"{k}={v}"] for k, v in ps.items()], [])
                     r = run(cmd, cwd=self.work, check=False)
+                    self.firings.append({"machine": fnode, "transition": tname, "params": ps, "fired": r.returncode == 0, "sweep": True})
                     if r.returncode == 0:
                         sys.exit(f"sweep: DMML would fire {fnode} {tname} for {h}, the runner thought not")
                     checked += 1
@@ -420,6 +422,12 @@ class Walk:
         self.say(f"  {hidden} commits of spawned machine facts are in the walk but not copied here (see snapshot.txt)")
         with open(os.path.join(out, "walk.log"), "w") as fh:
             fh.write("\n".join(self.log) + "\n")
+        with open(os.path.join(out, "firings.jsonl"), "w") as fh:
+            fh.write("".join(json.dumps(f) + "\n" for f in self.firings))
+        end = tempfile.mkdtemp(prefix="greenstone-end-")
+        run([EXPORT, end] + self.commits(), cwd=self.work)
+        shutil.move(os.path.join(end, "world.json"), os.path.join(out, "end-world.json"))
+        shutil.rmtree(end)
         r = run([self.depth] + self.commits() + self.machine_files(), cwd=self.work, check=False)
         with open(os.path.join(out, "depth.txt"), "w") as fh:
             fh.write(r.stdout)
@@ -442,6 +450,7 @@ def main():
     print("validate-commit: every world commit parses")
     print(run([DECLARED] + WORLD).stdout.strip())
     print(run([LITERALS] + MACHINES).stdout.strip())
+    print(run([EXPORT, os.path.join(HERE, "out", "deploy")] + WORLD + MACHINES).stdout.strip())
     build = tempfile.mkdtemp(prefix="greenstone-build-")
     depth = check_depth_binary(build)
     r = run([depth] + WORLD + MACHINES, check=False)
@@ -471,6 +480,16 @@ def main():
         print(f"  never fired: {mnode} {t}")
     if not never:
         print("  every transition fired on at least one trail")
+    print("\n== DMML's core rules, case by case (engine/semantics.py)")
+    r = run([sys.executable, os.path.join(HERE, "engine", "semantics.py")], check=False)
+    print(r.stdout.rstrip() + r.stderr.rstrip())
+    if r.returncode != 0:
+        never.append(("engine/semantics.py", "cases"))
+    print("\n== The JavaScript runtime, held to every firing")
+    r = run(["node", os.path.join(HERE, "engine", "conformance.mjs")], check=False)
+    print(r.stdout.rstrip() + r.stderr.rstrip())
+    if r.returncode != 0:
+        never.append(("engine/dmml.mjs", "conformance"))
     shutil.rmtree(build)
     sys.exit(1 if never else 0)
 

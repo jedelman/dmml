@@ -206,6 +206,22 @@ DMML's snapshot and requires the same set of places. All 16 beats match.
   - "The fields", meaning everywhere (Tamsin's pots, the festival kindling),
     became Lammas Field.
 
+## The engine
+
+The notebook is **`ENGINE.md`**: the idea, the principles with whose words,
+the architecture, how it's held honest, findings and what's open. In short:
+
+- **`export-world`** (a dmml-hs binary) deploys the world to
+  `out/deploy/machines.json` and `world.json`. Every machine is read back
+  through DMML's own JSON reader and must be identical.
+- **`engine/dmml.mjs`** is a runtime for the locked machines in about 200 lines
+  of JavaScript, with no parser and no machine authoring.
+- **`engine/semantics.py`** runs 11 cases, one core DMML rule each, with dmml-hs
+  as the oracle.
+- **`engine/conformance.mjs`** replays every firing of every trail (1,206) and
+  every semantics case in the JavaScript runtime. It requires the same outcome,
+  the same refusal reason, and the same world at the end.
+
 ## Running it
 
 ```
@@ -236,6 +252,8 @@ Then it walks each trail:
 5. It fails if any machine's transition never fired on any trail. A seal opens
    once, from either end, so one of its two transitions is enough.
 6. It fails if any `reach` beat differs from the explorer.
+7. It runs `engine/semantics.py`, then `engine/conformance.mjs`, which needs
+   node.
 
 `out/<trail>/` keeps the walked and fired commits, the spawned machines, the
 walk log, DMML's end-state snapshot and the depth report. Each spawned acorn
@@ -303,15 +321,9 @@ The run makes 1,206 `fire-transition` calls and takes about a minute.
 
 ## Not done
 
-- **The engine and the world.** These are the next two steps of the build: export
-  the locked machines, run them in a JavaScript runtime held to these trails,
-  and build the three.js world from the exported map, starting with the
-  Library.
-- **The deploy step.** DMML reads machines from JSON (`DMML.FromJson`) and
-  writes world checkpoints as JSON (`DMML.Checkpoint`), but it can't yet write
-  machines as JSON. The game's runtime needs the locked set as JSON, proven by
-  reading it back through `machineFromJson`.
-- **A JavaScript runtime** for the game, held to the same trails as a test.
+- **The planner in JavaScript, and the world.** The next steps are in
+  `ENGINE.md` under Open: routes, the knowing cascade and ambient machines in
+  the browser, then three.js built from `out/deploy`, starting with the Library.
 - **The small model as the beasts' voice.** Gossip may misremember; the lines
   in `world/` are the fallback when there's no model.
 - **The 38 `source/proposed` nodes** need Jason's eye:

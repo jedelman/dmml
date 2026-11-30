@@ -1,0 +1,3 @@
+{"machine": "thing/one", "transition": "mintFromVar", "params": {}, "fired": true}
+{"machine": "thing/one", "transition": "missingParam", "params": {}, "fired": false, "reason": "unresolved"}
+{"machine": "thing/one", "transition": "nope", "params": {}, "fired": false, "reason": "not-declared"}

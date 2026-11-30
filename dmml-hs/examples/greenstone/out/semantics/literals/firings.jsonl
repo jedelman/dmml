@@ -1,0 +1,3 @@
+{"machine": "stone/one", "transition": "walkLiteral", "params": {}, "fired": false, "reason": "blocked"}
+{"machine": "stone/one", "transition": "label", "params": {}, "fired": true}
+{"machine": "stone/one", "transition": "walkLiteral", "params": {}, "fired": false, "reason": "blocked"}

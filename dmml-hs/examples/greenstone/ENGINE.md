@@ -1,0 +1,168 @@
+# A DMML game engine: notebook
+
+Started 2026-11-30. Jason: "Continue - and take notes! This might be a new type
+of game engine." This is the running record of what the engine is, the
+decisions that shaped it (with whose words), what each step showed, and what's
+still open. Claims here are provisional; the evidence for each is in this
+folder and named next to it.
+
+## The idea
+
+A game world written as facts and locked machines, in DMML. Every change in the
+world is one machine firing; nothing is written by hand at runtime. The truth
+lives in one place, and both ends are derived from it. Backwards is the runtime
+that operates the world. Forwards is the rendered world that shows it. Jason:
+"translating the design into dmml and working backwards to the engine and
+forwards to the world itself." The story is "a trail through it."
+
+## Principles, with where each came from
+
+1. **Facts and locked machines.** "The core dmml machines should be locked on
+   deployment. Our world is simply operating the machines, and no one writes
+   new ones in game. That makes the interpreter simpler because no DMML
+   authoring happens at runtime." (Jason)
+2. **Every change is a firing; a trail is intents, never facts.** Seeing,
+   telling, walking a way, cutting a seal, beating a captain, bringing a piece
+   of Mercy home, a season turning: all are transitions.
+3. **Knowing belongs to each beast; there is no command center.** "If there was
+   a single node marked Common that doesn't make it the commons, does it? ...
+   there's no actual command center no matter how much Tally wants there to be
+   one!" (Jason) A knowing is an edge (holder, of, from). Behaviour guards on
+   what that beast knows and where it stands.
+4. **Things end by being consumed.** "This [is] what consuming a fact is for."
+   "A fact can only be consumed once but it can be used multiple times." (Jason)
+   Seasons, a hawk leaving its perch, the Burning eating a road: each consumes
+   a fact, and the consumption is cited.
+5. **The log is the history.** Backward inference reads the log, not the
+   present: a transition that fired because the hawk was on the perch stays
+   explained after the hawk leaves.
+6. **New things come from old things.** "An acorn where you fell becomes a
+   sprout. If you don't have any acorns when you fall, no sprout!" (Jason)
+   Spawning instantiates a locked template; it doesn't author.
+7. **The world is deeper than the story, and the depth is checked.** "Every
+   detail has to ask a question that's answered two levels deep." (Jason) See
+   `CheckDepth.hs`.
+8. **Gossip may drift; the facts don't.** "Hallucinations are okay with NPCs -
+   they can misremember things." (Jason) A model may voice what a beast knows,
+   loosely. What the world acts on is DMML.
+
+## Architecture
+
+| Layer | What | Where | State |
+|---|---|---|---|
+| Authoring | DMML Surface: the world as commits, the rules as machines | `world/`, `machines/` | built |
+| Checks | parse, declared predicates, guard literals, the depth rule, every transition fires | dmml-hs binaries, `CheckDepth.hs`, `run.py` | built |
+| Deploy | `export-world`: `machines.json` in DMML's own JSON machine shape, `world.json` as materialized facts | `dmml-hs/app/ExportWorld.hs` | built |
+| Runtime | interpreter for the locked set: guards, effects, retracts, the gate, spawn | `engine/dmml.mjs` | built |
+| Planner | intents to firings: routes along legal ways, opening seals, every beast putting together what it can, the Burning turning | `run.py` (Python, prototype) | prototype |
+| Renderer | three.js built from the export, the Library first | the game, jason-edelman.org | next |
+| Voice | a small model voicing a beast's knowings | | later |
+
+**The runtime is small on purpose.** About 200 lines, no parser, no machine
+authoring, no dependencies. Facts sit in an in-memory map of
+(subject, predicate) to its live values.
+
+**Deploying is proven, not trusted.** Every machine's JSON is read back through
+dmml-hs's own `machineFromJson` and must equal the machine parsed from its
+source; any difference stops the export. Tested by breaking the encoder (it
+dropped every transition's `to`): the export refused and wrote nothing.
+
+## How it's held honest
+
+- **Against the design.** The world map's explorer
+  (`reference/explorer-spine.json`, its own `spine()` run under node) says
+  which places the page can reach at each of 16 beats. DMML must reach the
+  same places at each beat. All 16 match.
+- **Against dmml-hs, firing by firing.** `run.py` records every firing it asks
+  dmml-hs for: 1,206 across three trails, 284 fired and 922 refused. The
+  JavaScript runtime replays them from the deployed world. It must reach the
+  same outcome each time and the same world at the end. It does: zero
+  mismatches.
+- **Against dmml-hs, rule by rule.** `engine/semantics.py` has 11 cases built
+  to exercise one core rule each: value merging, unbound parameters, var
+  anchors, ambiguous and valued retracts, negated guards and the gate, the gate
+  ignoring parameter guards, chained retracts, literal values, unresolved
+  effects, fan-out over live values, spawning and missing templates. dmml-hs is
+  the oracle, including the reason for each refusal.
+- **Against itself, by mutation.** I broke the runtime 11 ways, one at a time.
+  The checks caught every break: rule order, `from -> to`, value merging,
+  unbound parameters, var anchors, walking literals, ambiguity, the gate,
+  parameter guards in the gate, chained retracts, missing templates.
+
+**The lesson that made the semantics suite.** At first the runtime agreed with
+dmml-hs on all 1,206 Greenstone firings. Yet breaking its value merging, or its
+reading of an unbound parameter, changed nothing on the trails: Greenstone
+never does either. Agreement on one game's trails proves agreement only on what
+that game happens to do. The fix was cases that do it on purpose. The
+end-world comparison also had to become a multiset: a set comparison hides a
+fact held twice.
+
+## What may be new here (provisional)
+
+- **The state is a fact graph with provenance, not a heap of objects.** Every
+  change is a cited commit, so replay, history and "how did it get there?" come
+  free. The log is the save file.
+- **The rules are data, shared across runtimes.** The same locked machines run
+  in the Haskell reference and the JavaScript runtime, and they're checked
+  against each other.
+- **A world can be verified before it ships.** Reachability beat by beat, the
+  depth rule, every transition fires: these are checks on the world, not
+  playtests.
+- **Knowledge is first class and distributed.** Who knows what, and from whom,
+  is state. Characters act on what they know, which is how the folk can be the
+  other players: a companion who saw you fall carries the story home.
+- **Design questions surface as failed or surprising checks.** The culvert
+  reachable before the mattock showed up by translating the explorer's graph
+  and comparing.
+
+## Honest limits
+
+- **Guards can't count or compare.** Counts become states: Mercy's `n0` to `n8`,
+  with lasting facts at two, three and eight. Quantities that gate behaviour
+  become qualitative: a satchel is holding or empty, and the count lives in the
+  game.
+- **One value per (subject, predicate) per commit.** Many-to-many relations get
+  reified: the question is the edge, the knowing is the edge. So far that has
+  been the right shape.
+- **A spawned machine costs dmml-hs 58 commits of machine facts.** It stores
+  machines as facts too; the runtime keeps them as machines.
+- **The prototype planner is slow, the runtime isn't.** `run.py` re-parses the
+  whole world for every call, about a minute for a trail set. The JavaScript
+  runtime is in memory.
+- **A var anchor scans every subject.** That's fine at 1,300 facts; it will want
+  an index at scale.
+
+## Findings, in order (2026-11-30)
+
+1. **Questions as edges.** DMML's one value per key forced the lore's graph into
+   reified questions, and that turned out to be where the depth rule lives.
+2. **Knowing as edges.** The first lore build kept "known" on the fact, which is
+   a global flag. Jason's "no command center" made it per beast.
+3. **The gate refused cyclical time.** A pond guarding on winter kept the sky
+   from turning. Jason: consuming is for exactly this. The gate now checks only
+   negated guards.
+4. **That opened a hole in backward inference.** It read only the present, so
+   after a consumption it would imply the consumed fact back. It now reads the
+   log (`retroconsistencyInHistory`). Double consumption is now caught
+   (`check-citations`).
+5. **CI had been red since at least September.** The cause was a stale cabal
+   trust root, then gold linker and JDK gaps. It's green again.
+6. **The design translated faithfully on the first comparison** (16 of 16
+   beats), and surfaced the culvert question.
+7. **The JavaScript runtime matched on the first run.** The mutation testing
+   showed that the match proved less than it seemed, until the semantics suite.
+
+## Open
+
+- **The planner in JavaScript:** routes, the knowing cascade, ambient machines.
+  Conformance should run from intents, not just firings, so the browser can
+  play a trail on its own.
+- **The renderer:** three.js from `out/deploy`, the Library first; places from
+  the lattice rows, ways as geometry, things where the facts put them.
+- **Beats that travel:** "Tally learns you've found it" as knowing that reaches
+  Tally, not the page's private sight.
+- **Persistence:** the player's world as their log of commits; save and load as
+  replay.
+- **The voice:** a small model voicing a beast's knowings, with the lines in
+  `world/` as the fallback.
+- **Scale:** indexing the fact store, and measuring the runtime on a phone.

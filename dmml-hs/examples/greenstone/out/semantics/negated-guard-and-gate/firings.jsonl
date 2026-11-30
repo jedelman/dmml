@@ -1,0 +1,5 @@
+{"machine": "actor/one", "transition": "oneShot", "params": {}, "fired": false, "reason": "consistency"}
+{"machine": "watcher/one", "transition": "ifUnseen", "params": {"who": "actor/one"}, "fired": true}
+{"machine": "actor/one", "transition": "mark", "params": {}, "fired": false, "reason": "consistency"}
+{"machine": "watcher/one", "transition": "ifUnseen", "params": {"who": "actor/one"}, "fired": true}
+{"machine": "actor/one", "transition": "oneShot", "params": {}, "fired": false, "reason": "consistency"}
