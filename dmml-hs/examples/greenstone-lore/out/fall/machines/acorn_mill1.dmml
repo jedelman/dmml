@@ -4,15 +4,15 @@ machine acorn/mill1
     sprout
     sapling
 
-  transition sprout(sky)
+  transition sprout()
     acorn -> sprout
-    guard $sky `season` season/spring
+    guard sky/greenstone `season` season/spring
     retract self `state`
     assert self `state` sprout
 
-  transition leaf(sky)
+  transition leaf()
     sprout -> sapling
-    guard $sky `season` season/summer
+    guard sky/greenstone `season` season/summer
     retract self `state`
     assert self `state` sapling
 

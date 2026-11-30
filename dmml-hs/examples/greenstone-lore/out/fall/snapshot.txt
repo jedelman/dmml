@@ -19,7 +19,6 @@ Declared predicates:
   relation hasEffect
   relation hasGuard
   relation hasHop
-  relation hasParam
   relation hasState
   relation hasTransition
   relation heldBy
@@ -35,7 +34,6 @@ Declared predicates:
   relation of
   relation offers
   relation offersTo
-  relation paramName
   attribute said
   relation season
   relation source
@@ -67,7 +65,6 @@ Facts:
     - world asserts acorn/hedge1/tr/leaf/e/0
     - world asserts acorn/hedge1/tr/leaf/e/1
   acorn/hedge1/tr/leaf . hasGuard = acorn/hedge1/tr/leaf/g/0
-  acorn/hedge1/tr/leaf . hasParam = acorn/hedge1/tr/leaf/p/sky
   acorn/hedge1/tr/leaf . toState = acorn/hedge1/st/sapling
   acorn/hedge1/tr/leaf . transitionName = "leaf"
   acorn/hedge1/tr/leaf/e/0 . effectHasValue = false
@@ -81,19 +78,17 @@ Facts:
   acorn/hedge1/tr/leaf/e/1 . effectSubject = "self"
   acorn/hedge1/tr/leaf/e/1 . effectValueKind = "term"
   acorn/hedge1/tr/leaf/e/1 . effectValueText = "node:sapling"
-  acorn/hedge1/tr/leaf/g/0 . guardAnchor = "$sky"
+  acorn/hedge1/tr/leaf/g/0 . guardAnchor = "node:sky/greenstone"
   acorn/hedge1/tr/leaf/g/0 . guardNegated = false
   acorn/hedge1/tr/leaf/g/0 . hasHop = acorn/hedge1/tr/leaf/g/0/h/0
   acorn/hedge1/tr/leaf/g/0/h/0 . hopIndex = 0
   acorn/hedge1/tr/leaf/g/0/h/0 . hopPredicate = "season"
   acorn/hedge1/tr/leaf/g/0/h/0 . hopTerm = "node:season/summer"
-  acorn/hedge1/tr/leaf/p/sky . paramName = "sky"
   acorn/hedge1/tr/sprout . fromState = acorn/hedge1/st/acorn
   acorn/hedge1/tr/sprout . hasEffect -- 2 live alternatives:
     - world asserts acorn/hedge1/tr/sprout/e/0
     - world asserts acorn/hedge1/tr/sprout/e/1
   acorn/hedge1/tr/sprout . hasGuard = acorn/hedge1/tr/sprout/g/0
-  acorn/hedge1/tr/sprout . hasParam = acorn/hedge1/tr/sprout/p/sky
   acorn/hedge1/tr/sprout . toState = acorn/hedge1/st/sprout
   acorn/hedge1/tr/sprout . transitionName = "sprout"
   acorn/hedge1/tr/sprout/e/0 . effectHasValue = false
@@ -107,13 +102,12 @@ Facts:
   acorn/hedge1/tr/sprout/e/1 . effectSubject = "self"
   acorn/hedge1/tr/sprout/e/1 . effectValueKind = "term"
   acorn/hedge1/tr/sprout/e/1 . effectValueText = "node:sprout"
-  acorn/hedge1/tr/sprout/g/0 . guardAnchor = "$sky"
+  acorn/hedge1/tr/sprout/g/0 . guardAnchor = "node:sky/greenstone"
   acorn/hedge1/tr/sprout/g/0 . guardNegated = false
   acorn/hedge1/tr/sprout/g/0 . hasHop = acorn/hedge1/tr/sprout/g/0/h/0
   acorn/hedge1/tr/sprout/g/0/h/0 . hopIndex = 0
   acorn/hedge1/tr/sprout/g/0/h/0 . hopPredicate = "season"
   acorn/hedge1/tr/sprout/g/0/h/0 . hopTerm = "node:season/spring"
-  acorn/hedge1/tr/sprout/p/sky . paramName = "sky"
   acorn/mill1 . at = region/mill
   acorn/mill1 . fellFrom = satchel/page
   acorn/mill1 . hasState -- 3 live alternatives:
@@ -132,7 +126,6 @@ Facts:
     - world asserts acorn/mill1/tr/leaf/e/0
     - world asserts acorn/mill1/tr/leaf/e/1
   acorn/mill1/tr/leaf . hasGuard = acorn/mill1/tr/leaf/g/0
-  acorn/mill1/tr/leaf . hasParam = acorn/mill1/tr/leaf/p/sky
   acorn/mill1/tr/leaf . toState = acorn/mill1/st/sapling
   acorn/mill1/tr/leaf . transitionName = "leaf"
   acorn/mill1/tr/leaf/e/0 . effectHasValue = false
@@ -146,19 +139,17 @@ Facts:
   acorn/mill1/tr/leaf/e/1 . effectSubject = "self"
   acorn/mill1/tr/leaf/e/1 . effectValueKind = "term"
   acorn/mill1/tr/leaf/e/1 . effectValueText = "node:sapling"
-  acorn/mill1/tr/leaf/g/0 . guardAnchor = "$sky"
+  acorn/mill1/tr/leaf/g/0 . guardAnchor = "node:sky/greenstone"
   acorn/mill1/tr/leaf/g/0 . guardNegated = false
   acorn/mill1/tr/leaf/g/0 . hasHop = acorn/mill1/tr/leaf/g/0/h/0
   acorn/mill1/tr/leaf/g/0/h/0 . hopIndex = 0
   acorn/mill1/tr/leaf/g/0/h/0 . hopPredicate = "season"
   acorn/mill1/tr/leaf/g/0/h/0 . hopTerm = "node:season/summer"
-  acorn/mill1/tr/leaf/p/sky . paramName = "sky"
   acorn/mill1/tr/sprout . fromState = acorn/mill1/st/acorn
   acorn/mill1/tr/sprout . hasEffect -- 2 live alternatives:
     - world asserts acorn/mill1/tr/sprout/e/0
     - world asserts acorn/mill1/tr/sprout/e/1
   acorn/mill1/tr/sprout . hasGuard = acorn/mill1/tr/sprout/g/0
-  acorn/mill1/tr/sprout . hasParam = acorn/mill1/tr/sprout/p/sky
   acorn/mill1/tr/sprout . toState = acorn/mill1/st/sprout
   acorn/mill1/tr/sprout . transitionName = "sprout"
   acorn/mill1/tr/sprout/e/0 . effectHasValue = false
@@ -172,13 +163,12 @@ Facts:
   acorn/mill1/tr/sprout/e/1 . effectSubject = "self"
   acorn/mill1/tr/sprout/e/1 . effectValueKind = "term"
   acorn/mill1/tr/sprout/e/1 . effectValueText = "node:sprout"
-  acorn/mill1/tr/sprout/g/0 . guardAnchor = "$sky"
+  acorn/mill1/tr/sprout/g/0 . guardAnchor = "node:sky/greenstone"
   acorn/mill1/tr/sprout/g/0 . guardNegated = false
   acorn/mill1/tr/sprout/g/0 . hasHop = acorn/mill1/tr/sprout/g/0/h/0
   acorn/mill1/tr/sprout/g/0/h/0 . hopIndex = 0
   acorn/mill1/tr/sprout/g/0/h/0 . hopPredicate = "season"
   acorn/mill1/tr/sprout/g/0/h/0 . hopTerm = "node:season/spring"
-  acorn/mill1/tr/sprout/p/sky . paramName = "sky"
   book/calendar . a = kind/book
   book/calendar . at = region/library
   book/calendar . name = "The Library's calendar of festivals"

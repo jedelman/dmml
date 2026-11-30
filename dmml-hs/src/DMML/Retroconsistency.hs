@@ -242,6 +242,20 @@ renderImpliedCommit verb facts =
 -- rerunning every existing 'gateConsistentTree' caller's own test suite
 -- unchanged after dropping the negation filter -- same PASS output).
 
+-- NARROWED 2026-11-30, back to negated guards only. Jason, asked whether
+-- the gate should learn that some facts come and go (a season turning
+-- strands every guard on the season it ends): "This [is] what consuming a
+-- fact is for." A retraction is a consumption: explicit, cited, the commit
+-- saying in so many words that something stopped being true. A positive
+-- guard elsewhere going false because its fact was consumed is the world
+-- changing, not the tree becoming inconsistent -- that transition simply
+-- can't fire now, the same as any transition whose guard doesn't hold.
+-- What stays a break is the other polarity: an ADDITION that newly
+-- satisfies a pattern some negated guard forbids. Found by the Greenstone
+-- lore (examples/greenstone-lore), where a literal season guard on a pond
+-- made the sky unable to turn to spring; see
+-- dev-journal/2026-11-30-consuming-is-not-breaking.md.
+
 -- | One guard, on some OTHER machine\/transition than the one a retro
 -- commit was generated for, that held before the candidate facts were
 -- applied and is now blocked after.
@@ -279,12 +293,10 @@ usesParam g = any isParam (patternAnchor pat : map hopTerm (patternHops pat))
 -- differ ONLY by the candidate content (the caller's job, same division
 -- of responsibility 'DMML.Governance' already has for its own inputs)
 -- -- this function doesn't compute the diff itself, it evaluates both
--- snapshots and compares. Checks every non-@$param@ guard regardless of
--- polarity (see this module's own doc comment, "GENERALIZED
--- 2026-09-04," for why that's complete and not just "checking more to
--- be safe": a negated guard can only ever break from addition, a
--- positive guard only ever from retraction, so one scan over both
--- catches whichever direction the candidate actually risks.
+-- snapshots and compares. Checks every non-@$param@ NEGATED guard: an
+-- addition that newly satisfies a forbidden pattern. Positive guards a
+-- consumption leaves unsatisfied are not breaks (see "NARROWED
+-- 2026-11-30" above; from 2026-09-04 to 2026-11-30 they were).
 gateConsistentTree :: Map.Map Text MachineStmt -> WorldSnapshot -> WorldSnapshot -> GateResult
 gateConsistentTree machines before after =
   case brokens of
@@ -296,6 +308,7 @@ gateConsistentTree machines before after =
       | m <- Map.elems machines
       , t <- machineTransitions m
       , g <- transitionGuards t
+      , guardNegated g
       , not (usesParam g)
       , let ctx = EvalContext {ctxSelfNode = nodeRefText (machineNode m), ctxParams = Map.empty}
       , evalGuard g ctx before

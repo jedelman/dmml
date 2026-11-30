@@ -94,10 +94,12 @@ it were the strong one.
 
 **Firing gates against the whole known machine set, not just the one
 transition being fired.** `DMML.Fire.fireTransition` takes every machine
-the caller knows about and checks the proposed effects wouldn't strand
-some OTHER machine's currently-held guard — a transition that looks
-locally sound can still break global consistency, and the gate exists
-specifically to catch that before it's committed, not after.
+the caller knows about and checks that the proposed effects don't newly
+satisfy a pattern some machine's negated guard forbids. Since 2026-11-30 a
+consumption that leaves another machine's positive guard unsatisfied is
+allowed: Jason, "This [is] what consuming a fact is for." That
+transition simply can't fire now
+(`dev-journal/2026-11-30-consuming-is-not-breaking.md`).
 
 **Every binary is a real, runnable, dogfooded artifact, not a design
 sketch.** `dmml-hs/examples/` holds real `.dmml` fixtures for every

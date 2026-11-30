@@ -4,8 +4,8 @@ commit turnSpring
   sky/greenstone `state` spring
   sky/greenstone `season` season/spring
   consumes
-    fact local:139-turnWinter-greenstone.dmml#fnv1a64:fd59cfbf17c74ba0
+    fact local:131-turnWinter-greenstone.dmml#fnv1a64:fd59cfbf17c74ba0
       sky/greenstone . state
-    fact local:139-turnWinter-greenstone.dmml#fnv1a64:fd59cfbf17c74ba0
+    fact local:131-turnWinter-greenstone.dmml#fnv1a64:fd59cfbf17c74ba0
       sky/greenstone . season = season/winter
 

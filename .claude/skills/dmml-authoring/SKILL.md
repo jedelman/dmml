@@ -331,26 +331,34 @@ parsed by the identical `pValue`, with the identical resulting
 `pInfixFact`). Neither is more or less capable than the other; pick
 whichever reads better in context.
 
-## The consistency gate scans EVERY transition's guards, including the firing transition's own — and it does not exempt negated guards
+## The consistency gate refuses additions that break a negated guard, and only those
 
-Verified directly (2026-09-06, both cases, against real `written-world
-fire` runs on throwaway worlds — not inferred from source alone).
-`DMML.Retroconsistency.gateConsistentTree` walks `transitionGuards t`
-for every machine in the known set, INCLUDING the transition currently
-being fired, and refuses if firing would make any currently-true,
-non-`$param` guard in that whole scan go false. Two consequences that
-are easy to get wrong:
+**Changed 2026-11-30.** Jason, asked whether the gate should learn that
+some facts come and go: "This [is] what consuming a fact is for." A
+retraction is a consumption: explicit, cited, the commit saying that
+something stopped being true. So a positive guard elsewhere going false
+because its fact was consumed is not a break anymore; that transition just
+can't fire now. Found by `examples/greenstone-lore/`, where a pond's literal
+`guard sky/greenstone \`season\` season/winter` made the sky unable to turn
+to spring. From 2026-09-04 until this change the gate refused that (see
+`dev-journal/2026-11-30-consuming-is-not-breaking.md`). Repos pinning an
+older dmml-hs (written-world) keep the old behaviour until they bump.
 
-1. **A single, isolated transition can deadlock against itself.** It
-   doesn't take a second transition elsewhere retracting a needed fact
-   (checklist item 7 below) — a transition whose own effect falsifies
-   its own guard is refused outright, on its very first firing attempt,
-   even alone in its machine.
+`DMML.Retroconsistency.gateConsistentTree` walks every non-`$param`
+**negated** guard in the known machine set, including the firing
+transition's own, and refuses if firing would make one go from true to
+false: an addition that newly satisfies a forbidden pattern.
+
+What follows:
+
+1. **Retracting a fact that literal guards depend on is fine.** Seasons,
+   weather, where a beast stands: consume the old fact, assert the new one,
+   and guard on them literally. You no longer need `$param` guards to get
+   past the gate, nor the "terminal vs transient" split the old rule forced.
 2. **`guard not X` + `assert X` — the single most natural "do this only
-   once" idiom — is refused categorically**, because asserting `X`
-   makes the guard's own `not X` go from true to false, and the gate
-   reads that as "a currently-held guard elsewhere just broke." Confirmed
-   directly:
+   once" idiom — is still refused categorically**, because asserting `X`
+   makes the guard's own `not X` go from true to false. Confirmed directly
+   (2026-09-06):
    ```
    transition oneShot()
      idle -> done
@@ -359,26 +367,12 @@ are easy to get wrong:
      retract idle
      assert self `seen` marker/here
    ```
-   fired against a fresh `idle` state: `fire: refused -- firing would
-   break the following currently-held guard(s) elsewhere in the known
-   machine set: actor/one's oneShot (predicate seen)` — refused on the
-   very first attempt, before the "only once" behavior even had a chance
-   to matter. **Do not reach for a negated guard as a one-shot idiom.**
-   If you need "has this already happened," gate on a `state` value
-   instead (a normal `from -> to` edge, whose implicit guard the scan
-   does NOT include) or on a `$param`-bound term (also excluded from the
-   scan by `usesParam`) — never on a negated literal guard over a fact
-   your own effects touch.
-
-The practical corollary, confirmed while building
-`examples/opus-world-test/`: **a fact required by any literal (non-
-`$param`) guard anywhere in the machine set must never be retracted by
-anything, including the transition that guards on it.** Every fact in a
-design should be classified up front as either *terminal* (asserted
-once, never retracted — safe to literal-guard on) or *transient*
-(guarded only via `$param`, or not guarded at all — safe to retract).
-`state` facts are always safe to retract because the implicit
-`from -> to` guard is never included in the scan.
+   fired against a fresh `idle` state: `refused -- firing would break the
+   following currently-held guard(s) elsewhere in the known machine set:
+   actor/one's oneShot (predicate seen)`. **Do not reach for a negated
+   guard as a one-shot idiom.** Gate on a `state` value instead (a normal
+   `from -> to` edge, whose implicit guard the scan does not include) or on
+   a `$param`-bound term (excluded by `usesParam`).
 
 ## A commit cannot assert the same (subject, predicate) pair twice — even with different values
 
@@ -415,11 +409,9 @@ pattern for dot-syntax facts too if the file mixes styles).
    clean `cabal build` alone, and don't stop at "it fired once."
 6. If you need governance-collapsed reads, use `render-snapshot`
    (with machine files as input), not `written-world look`.
-7. Check for a design deadlock: does ANY transition anywhere in the
-   machine set — including a transition's own effects against its own
-   guard, not just an earlier transition's guard versus a later one's
-   effect — retract a fact that any non-`$param` literal guard still
-   depends on? A single, isolated transition can deadlock against
-   itself (see "The consistency gate scans EVERY transition's guards"
-   above); this is not only a multi-transition ordering problem. A
-   machine can validate, fire twice, and still be a structural dead end.
+7. Check for a design deadlock: does any transition ASSERT a fact that a
+   non-`$param` negated guard anywhere forbids, including its own (the
+   one-shot idiom above)? The gate refuses that. Retracting facts that
+   positive guards depend on is allowed since 2026-11-30, so a design can
+   now strand a transition on purpose (that's consumption); check that the
+   ones you strand are the ones you meant to.

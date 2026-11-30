@@ -19,7 +19,7 @@ refuse rue advise heard=know/rue/event/fall1 fall=event/fall1 place=region/libra
 tell tamsin rue event/fall1
 fire rue advise heard=know/rue/event/fall1 fall=event/fall1 place=region/library page=page
 leg the Long Hedge
-fire squirrel cache acorn=acorn/hedge1 place=region/longhedge sky=sky
+fire squirrel cache acorn=acorn/hedge1 place=region/longhedge
 leg the last acorns, and a second fall
 fire satchel spendLast
 walk page region/mill
@@ -28,14 +28,14 @@ refuse satchel drop acorn=acorn/mill2 place=region/mill
 walk page region/library
 leg winter
 fire sky turnWinter
-refuse acorn/mill1 sprout sky=sky
+refuse acorn/mill1 sprout
 leg spring
 fire sky turnSpring
-fire acorn/mill1 sprout sky=sky
-fire acorn/hedge1 sprout sky=sky
+fire acorn/mill1 sprout
+fire acorn/hedge1 sprout
 leg summer
 fire sky turnSummer
-fire acorn/mill1 leaf sky=sky
+fire acorn/mill1 leaf
 leg autumn again
 fire sky turnAutumn
 fire satchel fill

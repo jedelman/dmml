@@ -4,14 +4,14 @@ machine template/oak
     sprout
     sapling
 
-  transition sprout(sky)
+  transition sprout()
     acorn -> sprout
-    guard $sky `season` season/spring
+    guard sky/greenstone `season` season/spring
     retract acorn
     assert sprout
 
-  transition leaf(sky)
+  transition leaf()
     sprout -> sapling
-    guard $sky `season` season/summer
+    guard sky/greenstone `season` season/summer
     retract sprout
     assert sapling

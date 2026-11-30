@@ -2,8 +2,8 @@ machine squirrel/red1
   states
     foraging
 
-  transition cache(acorn, place, sky)
-    guard $sky `season` season/autumn
+  transition cache(acorn, place)
+    guard sky/greenstone `season` season/autumn
     guard self `at` $place
     spawn $acorn from template/oak
     assert $acorn `state` acorn

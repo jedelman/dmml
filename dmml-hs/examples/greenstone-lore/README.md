@@ -19,6 +19,8 @@ Jason's rules for it, 2026-11-30:
   operating the machines, and no one writes new ones in game."
 - "Machines should be able to spawn through mutation: an acorn where you fell
   becomes a sprout. If you don't have any acorns when you fall, no sprout!"
+- On whether a season turning should be allowed to strand everything that
+  guards on the old season: "This [is] what consuming a fact is for."
 
 ## The layers
 
@@ -201,16 +203,19 @@ The run makes 531 `fire-transition` calls and takes about 17 seconds.
   in a checker beside DMML. And "has acorns" has to be a state the satchel is
   in, `holding` or `empty`, rather than a check on a number. The count itself
   belongs to the game.
-- **The consistency gate and cyclical time pull against each other.** The gate
-  refuses any firing that would make a currently-true guard elsewhere go false.
-  A season turning does exactly that, on purpose.
-  - Tested in a scratch world: with the pond's freeze guarded literally on
-    winter, the sky could not turn to spring.
-  - The route through is to guard on the sky as a parameter, because parameter
-    guards are outside the gate's scan. That's what every season guard here
-    does.
-  - If DMML wants time that comes round, it may want a way to mark a guard as
-    expected to come and go.
+- **The consistency gate refused cyclical time, so the gate changed.** It
+  refused any firing that made a currently-true guard elsewhere go false. A
+  season turning does exactly that, on purpose: in a scratch world, a pond
+  whose freeze guarded literally on winter kept the sky from turning to
+  spring.
+  - Jason's answer: "This [is] what consuming a fact is for." A retraction is
+    a consumption, explicit and cited, so a positive guard it leaves
+    unsatisfied is the world changing, not a break.
+  - The gate now checks only negated guards (an addition that newly satisfies
+    a forbidden pattern). That's its 2026-09-02 scope; see
+    `dev-journal/2026-11-30-consuming-is-not-breaking.md`.
+  - The season guards here are literal, and the sky turns through all four
+    seasons while acorns guard on them.
 - **Spawning works with locked templates.** The acorn is a new machine instance
   of a template that never changes. Firing it later needs no authoring: its
   Surface form, printed by `fire-transition`, is fired like any machine.

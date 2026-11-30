@@ -203,14 +203,15 @@ machine <node_ref>
   `consumes`/`fact` entry, its own provenance, its own ambiguity check —
   see `DMML.Fire.resolveRetractHops`), so this is genuinely "undo the
   whole pattern I just checked," not just a longer single retraction.
-  Firing ALSO now gates the whole resolved effect set (assert and
-  retract alike) against every guard in the known machine set —
-  `DMML.Retroconsistency.gateConsistentTree`, generalized the same day
-  to check both guard polarities in one pass — so a chained retract that
-  would silently strand some OTHER transition's guard elsewhere refuses
-  instead of firing. See `examples/chained-retract-demo/` for a real,
-  worked, verified run of both the chain itself and the gate catching a
-  real cross-machine break.
+  Firing ALSO gates the whole resolved effect set against the known
+  machine set (`DMML.Retroconsistency.gateConsistentTree`). From
+  2026-09-04 that meant both guard polarities, so a chained retract that
+  stranded some OTHER transition's positive guard was refused. Since
+  2026-11-30 only negated guards are checked. A consumption that strands
+  a positive guard is the world changing (Jason: "This [is] what
+  consuming a fact is for"), so `examples/chained-retract-demo/`'s
+  watchtower relay is now simply unable to fire after the keeper's
+  retract, rather than blocking it.
 - **`spawn <term> from <node_ref>`** — added alongside the general
   assert\/retract form, for machines that produce OTHER machines, not
   just facts. `<term>` is the same `self`\/`$param`\/literal-node
