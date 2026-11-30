@@ -1,8 +1,0 @@
-commit learns
-  declare relation state
-  declare relation revealed
-  fact/kitchensstripped `state` known
-  fact/kitchensstripped `revealed` status/known
-  consumes
-    fact local:005-world-hidden.dmml#fnv1a64:d521acdceb395d76
-      fact/kitchensstripped . state

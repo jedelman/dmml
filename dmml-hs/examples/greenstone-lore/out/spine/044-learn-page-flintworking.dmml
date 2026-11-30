@@ -1,0 +1,8 @@
+commit learn
+  declare relation holder
+  declare relation of
+  declare relation from
+  know/page/fact/flintworking `holder` player/page
+  know/page/fact/flintworking `of` fact/flintworking
+  know/page/fact/flintworking `from` fact/flintworking
+

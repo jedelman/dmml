@@ -1,0 +1,18 @@
+machine acorn/hedge1
+  states
+    acorn
+    sprout
+    sapling
+
+  transition sprout(sky)
+    acorn -> sprout
+    guard $sky `season` season/spring
+    retract self `state`
+    assert self `state` sprout
+
+  transition leaf(sky)
+    sprout -> sapling
+    guard $sky `season` season/summer
+    retract self `state`
+    assert self `state` sapling
+

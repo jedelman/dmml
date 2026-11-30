@@ -1,0 +1,9 @@
+machine custom/seeing
+  states
+    kept
+
+  transition see(who, place, thing, seen)
+    guard $who `at` $place
+    guard $thing `at` $place
+    assert $seen `holder` $who
+    assert $seen `of` $thing

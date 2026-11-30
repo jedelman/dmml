@@ -1,0 +1,41 @@
+  setting out, in autumn
+    page walks to region/mill
+    wick walks to region/mill
+  the mill
+    page falls to captain/gnaw at region/mill (event/fall1, lacked demand/parry)
+    wick sees event/fall1
+    acorn/mill1 spawned (58 commits of machine facts)
+    satchel/page drop fires
+  home to the hearth
+    page walks to region/library
+    wick walks to region/library
+    wick tells tamsin event/fall1
+    tamsin tells wend event/fall1
+    npc/wend advise fires
+    npc/rue advise is refused, as it should be
+    tamsin tells rue event/fall1
+    npc/rue advise fires
+  the Long Hedge
+    acorn/hedge1 spawned (58 commits of machine facts)
+    squirrel/red1 cache fires
+  the last acorns, and a second fall
+    satchel/page spendLast fires
+    page walks to region/mill
+    page falls to captain/gnaw at region/mill (event/fall2, lacked demand/parry)
+    satchel/page drop is refused, as it should be
+    page walks to region/library
+  winter
+    sky/greenstone turnWinter fires
+    acorn/mill1 sprout is refused, as it should be
+  spring
+    sky/greenstone turnSpring fires
+    acorn/mill1 sprout fires
+    acorn/hedge1 sprout fires
+  summer
+    sky/greenstone turnSummer fires
+    acorn/mill1 leaf fires
+  autumn again
+    sky/greenstone turnAutumn fires
+    satchel/page fill fires
+  sweep: DMML refused all 148 revelations the runner thought couldn't fire
+  116 commits of spawned machine facts are in the walk but not copied here (see snapshot.txt)

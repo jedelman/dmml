@@ -3,13 +3,22 @@
 The lore of Greenstone, Jason's hedgerow soulslike (jason-edelman.org PR #113,
 design in `claude-memory/drafts/greenstone/design.md`), written as DMML and
 walked for real. It's DMML's first application outside a demo: a world whose
-facts are layered, whose questions connect them, and whose deepest facts are
-never said, only put together.
+facts are layered, whose questions connect them, whose deepest facts are never
+said, only put together, and whose knowing belongs to each beast.
 
-The rule it's built to, from Jason (2026-11-30): "every detail has to ask a
-question that's answered two levels deep, and the cross connections become
-denser - the deeper the layers the more questions a fact answers." The story is
-"a trail through it."
+Jason's rules for it, 2026-11-30:
+
+- "Every detail has to ask a question that's answered two levels deep, and the
+  cross connections become denser - the deeper the layers the more questions a
+  fact answers." The story is "a trail through it."
+- "If there was a single node marked Common that doesn't make it the commons,
+  does it? ... The world responds to whoever is there doing whatever they're
+  doing - there's no actual command center no matter how much Tally wants there
+  to be one!"
+- "The core dmml machines should be locked on deployment. Our world is simply
+  operating the machines, and no one writes new ones in game."
+- "Machines should be able to spawn through mutation: an acorn where you fell
+  becomes a sprout. If you don't have any acorns when you fall, no sprout!"
 
 ## The layers
 
@@ -32,35 +41,70 @@ and whether the deep lines run under the Library.
 
 ## How it's written
 
-- `world/` is six commits: the ontology, the details, the facts, the questions,
-  the carriers (lines quoted from the v1 game, and one book), and every fact's
-  starting state, `hidden`.
-- **A question is an edge.** `q/x askedBy <detail or fact>`, `q/x answeredBy
-  <fact>`. DMML holds one value per (subject, predicate), so a fact can't list
-  the many questions it answers. Instead, each question points at its one asker
-  and its one answer. The many-to-many graph lives in the questions, which is
-  where the depth rule says it should.
-- `machines/` holds one revelation machine per fact, `hidden -> known`. Its
-  guards are the evidence: details you've noticed, lines you've heard, facts
-  you already know. Two transitions on one machine are two routes to the same
-  fact (DMML guards are AND; separate transitions give OR). Five facts have a
-  second route.
-- `trails/` holds two walks through the world, as commits of what the player
-  noticed, heard and read, leg by leg:
-  - **spine** follows the design's spine and sees everything.
-  - **margin** never goes to the Delvings or the downs, and skips most of what
-    Rue says.
-- Every node carries a `source`: `source/game` (said or shown in v1),
-  `source/design` (in the design record), or `source/proposed` (new here, for
-  Jason to keep or cut).
+**`world/`** holds six commits:
+- the ontology
+- the details
+- the facts
+- the questions
+- the carriers (lines quoted from the v1 game, each saying which fact it tells; a book; Wend's parry lesson)
+- the beasts: where everyone is, the sky and the satchel, and what the elders already know
+
+**A question is an edge.** `q/x askedBy <detail or fact>`, `q/x answeredBy
+<fact>`. DMML holds one value per (subject, predicate), so the many-to-many
+graph lives in the questions.
+
+**Knowing is an edge too, held by a beast.**
+- A knowing is `know/<beast>/<thing>`, with `holder` (who), `of` (what) and
+  `from` (who told it, or the fact that put it together).
+- Nothing records what everyone knows. Rue, Tamsin and Wend start with what
+  their v1 lines say. Everyone else starts with nothing.
+- Deep facts start with nobody.
+
+**`machines/`** holds the whole locked set. Every change in the world is one of
+these firing; nothing is written by hand.
+- `facts/`: one revelation machine per fact that can be put together.
+  - Its transition takes the beast as a parameter: any beast who holds every
+    knowing it asks for comes to know the fact.
+  - Five facts have a second route.
+  - Facts the elders simply know (Mercy's bell, Tamsin's hearths, the hedges
+    being older than the Library) have no machine; they travel by telling.
+- `customs/`: seeing, telling, walking, falling.
+  - Seeing needs the beast and the thing in the same place.
+  - Telling needs the teller to hold the knowing, and teller and listener to be
+    in the same place.
+- `beasts/`: Rue and Wend each have the same `advise` transition. It fires only
+  for a beast who holds the story of a fall that lacked a parry and is standing
+  where the page is.
+- `world/`:
+  - **The sky** turns through the seasons.
+  - **The satchel** spawns an acorn where the page falls, but only from
+    `holding`. An empty satchel has no transition that drops anything.
+  - **The squirrel** caches acorns in autumn.
+  - **`template/oak`** is what both spawn: acorn, then sprout in spring, then
+    sapling in summer.
+
+**`trails/`** are lists of intents (who sees, tells, walks or falls; which
+transition to try), never facts:
+- **spine** follows the design's spine. The elders tell the page what they
+  know, and the page sees everything.
+- **margin** skips the Delvings, the downs, and most of what Rue says.
+- **fall** is the social one.
+  - Wick sees the page fall to Gnaw at the mill for lack of a parry, and the
+    satchel drops an acorn.
+  - Back at the Library, Wick tells Tamsin and Tamsin tells Wend, who offers
+    the parry lesson. Rue's same transition is refused, because nobody has told
+    her yet. Then Tamsin tells her, and she offers it too.
+  - The squirrel caches an acorn. The page spends its last acorns, falls again,
+    and plants nothing.
+  - In winter the acorn won't sprout. In spring both acorns sprout, and in
+    summer the page's becomes a sapling.
 
 ## The rules (CheckDepth.hs)
 
-It reads the world through dmml-hs's own parser and materializer. To test it,
-the lore was broken ten ways, one rule at a time; it caught every break.
+It reads the world through dmml-hs's own parser and materializer.
 
-1. **Well formed:** one value per key, one asker per question, and one answer
-   or left open. Broken by adding a second answer in a later commit.
+1. **Well formed:** one value per key on every lore node, beast and knowing;
+   one asker per question; and one answer or left open.
 2. **Two deep:** every detail asks a question answered at layer 2 or deeper.
 3. **Keeps going:** every layer-1 and layer-2 fact asks a question the deep
    answers.
@@ -69,13 +113,26 @@ the lore was broken ten ways, one rule at a time; it caught every break.
    answers two or more questions from two or more askers.
 6. **Wider:** the number of details whose questions lead to a fact rises with
    depth.
-7. **Never said:** read from the machines' guards.
-   - Deep facts are revealed from two or more known facts, never by a line or a
-     book.
-   - Shallower facts need something in the world behind them.
+7. **Never said:**
+   - Deep facts are put together from two or more facts, never from a line or a
+     book, and nobody starts out holding one.
+   - Shallower facts come from something in the world, or from a beast who
+     already holds them.
    - No guard is negated.
 
-What it reports for this world:
+It also prints who knows what.
+
+To test the checker, the lore was broken eight ways, one rule at a time:
+- Rue holding a deep fact from the start
+- a fact with no machine that nobody holds
+- a deep fact told by a line
+- a deep fact resting on one fact
+- a shallow fact with nothing in the world behind it
+- a negated guard
+- a detail answered only at layer 1
+- a knowing with two holders
+
+It caught every break.
 
 ```
 layer  facts  answers/fact  reach/fact  regions/fact
@@ -88,76 +145,99 @@ layer  facts  answers/fact  reach/fact  regions/fact
 
 ```
 cd dmml-hs
-DMML_BIN=<dir with the dmml-hs binaries> examples/greenstone-lore/run.sh
+DMML_BIN=<dir with the dmml-hs binaries> examples/greenstone-lore/run.py
 ```
 
-This runs the following, in order:
+`run.py` first checks the world:
+- `validate-commit`, `check-declared`, `check-guard-literals`
+- the depth check
 
-1. `validate-commit` on every world and trail commit.
-2. `check-declared` and `check-guard-literals`.
-3. The depth check.
-4. Each trail. It lays the world down in a fresh git repository. After each
-   leg it fires every revelation machine that now holds, through
-   `fire-transition`, until a pass fires nothing. Then it runs
-   `check-citations` and `render-snapshot`, and the depth check again with what
-   that trail came to know.
-5. A check that every transition fired on at least one trail.
+Then it walks each trail:
+1. It lays the world down in a fresh git repository and fires each intent
+   through `fire-transition`.
+2. After every intent, each beast tries to put together whatever it now can.
+   The runner reads the guards to know which revelations to try. DMML evaluates
+   every one it fires; if DMML refuses one the runner expected, the run stops.
+3. At the end of each trail, DMML is asked about every revelation the runner
+   thinks still can't fire, and must refuse each one. 392 such refusals were
+   confirmed across the three trails, so the runner's reading and DMML's can't
+   silently drift apart.
+4. It runs `check-citations`, `render-snapshot` and the depth check on the end
+   state.
+5. It fails if any machine's transition never fired on any trail.
 
-`out/<trail>/` keeps the result:
-- the walked and fired commits, in order
-- `walk.log`
-- DMML's own end-state snapshot
-- the depth report
+`out/<trail>/` keeps the walked and fired commits, the spawned machines, the
+walk log, DMML's end-state snapshot and the depth report. Each spawned acorn
+also writes 58 commits of machine facts. Those are left out of `out/` to keep
+it readable, but they're in the snapshot.
 
-The run takes about 45 seconds, most of it in 624 `fire-transition` calls.
+The run makes 531 `fire-transition` calls and takes about 17 seconds.
 
-Results:
-- **spine:** all 30 facts known.
-- **margin:** 20 of 30. It reaches three deep facts by their second routes:
-  - the hedge from how the Hedge folk lay it, not from Wend;
-  - the bell through the Sleepers' Waking, not Rue's account of supper;
-  - the table from the empty autumn.
+**Results:**
+- **spine:** the page holds all 30 facts.
+- **margin:** the page holds 20. It reaches three deep facts by their second
+  routes:
+  - the hedge from how the Hedge folk lay it, not from Wend
+  - the bell through the Sleepers' Waking, not Rue's account of supper
+  - the table from the empty autumn
 
   It never learns the deep lines, the tools taken back, or anything of the
   downs.
-- All 35 transitions fire. Every refusal along the way was a guard that didn't
-  hold yet, never anything else, and no citation breaks.
+- **fall:**
+  - Wick, Tamsin, Wend and Rue each hold the story of the first fall. Each
+    knowing records who told it.
+  - Two beasts offer the lesson.
+  - One acorn is a sapling and one a sprout, and the second fall planted
+    nothing.
+- All transitions fire, every expected refusal is refused, and no citation
+  breaks.
 
 ## What this showed about DMML
 
 - **One value per (subject, predicate) shapes the ontology.** Many-to-many
-  relations have to be reified. Here that turned out to be right: the question
-  is the edge. A world that needs real sets will feel this sooner. Inside one
-  commit, `validate-commit` now rejects a duplicate pair outright. Across
-  commits, a second value becomes a live alternative, and the checker treats
-  that as an error.
-- **Guards can't count.** "Answers two or more questions" and "denser with
-  depth" are about the whole graph, and a guard is EXISTS over one pattern. So
-  the depth rule lives in a checker beside DMML, not in DMML itself. If DMML
-  wants to carry narrative constraints natively, aggregation is the missing
-  piece.
-- **OR as several transitions works well.** It also gives difference between
-  trails for free, because which route fired is recorded in each trail.
-- **The caller-driven cascade holds up at this size**: 624 invocations for
-  two trails. Every call re-parses the world, so a bigger world
-  would want the loop in-process.
-- **Building from a fresh container:**
-  - ghcup, not apt's cabal: its trust root is stale.
-  - `libgmp-dev` (the link failed without it).
-  - JDK include and lib dirs in a gitignored `cabal.project.local`.
-  - `LD_LIBRARY_PATH` pointing at `libjvm.so` to run any binary, even those
-    that never touch the JVM, because the library links it.
+  relations have to be reified, and twice here that was the right shape: the
+  question is the edge, and the knowing is the edge.
+- **Guards can't count or compare.** So "answers two or more questions" lives
+  in a checker beside DMML. And "has acorns" has to be a state the satchel is
+  in, `holding` or `empty`, rather than a check on a number. The count itself
+  belongs to the game.
+- **The consistency gate and cyclical time pull against each other.** The gate
+  refuses any firing that would make a currently-true guard elsewhere go false.
+  A season turning does exactly that, on purpose.
+  - Tested in a scratch world: with the pond's freeze guarded literally on
+    winter, the sky could not turn to spring.
+  - The route through is to guard on the sky as a parameter, because parameter
+    guards are outside the gate's scan. That's what every season guard here
+    does.
+  - If DMML wants time that comes round, it may want a way to mark a guard as
+    expected to come and go.
+- **Spawning works with locked templates.** The acorn is a new machine instance
+  of a template that never changes. Firing it later needs no authoring: its
+  Surface form, printed by `fire-transition`, is fired like any machine.
+- **OR as several transitions works well.** It also gives the trails their
+  differences.
+
+**Building from a fresh container:**
+- ghcup, not apt's cabal.
+- `libgmp-dev`.
+- JDK include and lib dirs in a gitignored `cabal.project.local`.
+- `LD_LIBRARY_PATH` pointing at `libjvm.so` to run any binary.
 
 ## Not done
 
-- The game doesn't read this yet. The next step is an export (facts, questions,
-  carriers, machines as guards) that the build turns into signs, lines and
-  props. Where the lore lives once the game reads it is Jason's call.
-- The 38 `source/proposed` nodes need Jason's eye:
+- **The deploy step.** DMML reads machines from JSON (`DMML.FromJson`) and
+  writes world checkpoints as JSON (`DMML.Checkpoint`), but it can't yet write
+  machines as JSON. The game's runtime needs the locked set as JSON, proven by
+  reading it back through `machineFromJson`.
+- **A JavaScript runtime** for the game, held to the same trails as a test.
+- **The small model as the beasts' voice.** Gossip may misremember; the lines
+  in `world/` are the fallback when there's no model.
+- **The 38 `source/proposed` nodes** need Jason's eye:
   - 5 details: the pot heap at the forge, the ringing gold tool, the straight
     old tunnels, the sack line up Tithe Hill, the unevenly spaced hedge oaks.
   - 1 fact: the Granary holds the tithe.
   - 1 book: the calendar of festivals.
-  - 31 of the 74 questions.
-- Seasons, the Burning and festivals as contributors aren't in the graph yet.
-  The year and the Burning would be machines over the world, not lore facts.
+  - 31 questions.
+  - Wick as companion is also new here.
+- **The world map's lore view** (the artifact) still shows the earlier single
+  trail of what the page learned, not who knows what.

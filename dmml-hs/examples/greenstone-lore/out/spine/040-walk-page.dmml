@@ -1,0 +1,7 @@
+commit walk
+  declare relation at
+  player/page `at` region/delvings
+  consumes
+    fact local:037-walk-page.dmml#fnv1a64:ad7641956eb8af62
+      player/page . at = region/coppice
+

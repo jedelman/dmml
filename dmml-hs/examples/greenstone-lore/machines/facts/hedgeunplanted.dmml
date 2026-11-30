@@ -1,0 +1,23 @@
+machine fact/hedgeunplanted
+  states
+    open
+
+  transition learn(who, known, r1, r2)
+    guard $r1 `holder` $who
+    guard $r1 `of` fact/squirrelcaches
+    guard $r2 `holder` $who
+    guard $r2 `of` fact/hedgeolder
+    assert $known `holder` $who
+    assert $known `of` self
+    assert $known `from` self
+
+  transition learnFromLaying(who, known, r1, r2, r3)
+    guard $r1 `holder` $who
+    guard $r1 `of` fact/squirrelcaches
+    guard $r2 `holder` $who
+    guard $r2 `of` fact/hedgelaying
+    guard $r3 `holder` $who
+    guard $r3 `of` detail/hedgeoaks
+    assert $known `holder` $who
+    assert $known `of` self
+    assert $known `from` self

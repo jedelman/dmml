@@ -1,0 +1,55 @@
+# The spine: the page follows the design's spine, sees everything, and is
+# told what the elders already hold.
+leg the Library
+see page detail/tamsinlid
+tell rue page fact/mercybroken
+tell rue page fact/mercysupper
+tell rue page fact/grubbing
+tell tamsin page fact/tamsinhearths
+tell wend page fact/hedgeolder
+leg the fields
+walk page region/fields
+see page detail/tamsinpot
+leg the Long Hedge
+walk page region/longhedge
+see page detail/hedgedoors
+see page detail/stumps
+see page detail/sling
+see page detail/squirrelcache
+see page detail/hedgeoaks
+leg Tithe Hill
+walk page region/tithehill
+see page detail/tollgate
+see page detail/pothelm
+see page detail/tallytoken
+see page detail/sackline
+leg the North Fields
+walk page region/northfields
+see page detail/hareforms
+see page detail/chalkfigure
+see page detail/mapfill
+leg the coppice
+walk page region/coppice
+see page detail/sleepingwood
+leg the Delvings
+walk page region/delvings
+see page detail/kilns
+see page detail/flintpicks
+see page detail/delvingslines
+see page detail/potheap
+see page detail/goldtool
+leg the fields again
+walk page region/fields
+see page detail/returning
+see page detail/sapling
+see page detail/kindling
+leg the Granary
+walk page region/tithehill
+see page detail/staddlestones
+see page detail/notunnel
+see page detail/granarywell
+leg the Library, late
+walk page region/library
+see page book/calendar
+see page detail/emptyautumn
+see page detail/inscription

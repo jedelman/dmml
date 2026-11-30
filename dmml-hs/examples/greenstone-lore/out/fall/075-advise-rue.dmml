@@ -1,0 +1,6 @@
+commit advise
+  declare relation offersTo
+  declare relation offers
+  npc/rue `offersTo` player/page
+  npc/rue `offers` lesson/parry
+

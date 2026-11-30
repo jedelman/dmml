@@ -1,9 +1,15 @@
-Greenstone lore: 28 details, 30 facts, 74 questions (3 left open), 30 revelation machines
+Greenstone lore: 28 details, 30 facts, 74 questions (3 left open), 26 revelation machines, 10 other machines
 
-layer  facts  answers/fact  reach/fact  regions/fact  known
-  1       10          1.20        1.20          1.20  6/10
-  2       13          1.92        2.00          1.38  9/13
-  3        7          4.86        5.29          2.43  5/7
+layer  facts  answers/fact  reach/fact  regions/fact
+  1       10          1.20        1.20          1.20
+  2       13          1.92        2.00          1.38
+  3        7          4.86        5.29          2.43
+
+Who knows what (facts by layer; things seen; events; told by others):
+  npc/rue           3  0  0   seen  0   events 0   told 0
+  npc/tamsin        2  0  0   seen  0   events 0   told 0
+  npc/wend          1  0  0   seen  0   events 0   told 0
+  player/page       6  9  5   seen 18   events 0   told 2
 
 The deep, and what leads to it:
   fact/sharedtable       answers 6, reached from 7 details in region/fields, region/library, region/tithehill
@@ -27,4 +33,4 @@ PASS  Keeps going: every layer-1 and layer-2 fact asks a question the deep answe
 PASS  Asked for: every fact answers at least one question
 PASS  Denser: questions answered per fact rise with depth; each deep fact answers two or more, from two or more askers
 PASS  Wider: the details that lead to a fact grow with depth
-PASS  Never said: deep facts are put together from two or more facts, never heard or read; shallower facts come from the world
+PASS  Never said: deep facts are put together from two or more facts, never heard or read, and nobody starts out holding one; shallower facts come from the world, or from someone who already holds them

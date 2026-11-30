@@ -6,17 +6,27 @@ commit mints
   declare relation speaker
   declare relation left
   declare relation state
-  declare relation revealed
-  declare relation noticed
-  declare relation heard
-  declare relation read
+  declare relation holder
+  declare relation of
+  declare relation from
+  declare relation tells
+  declare relation kind
+  declare relation by
+  declare relation to
+  declare relation lacked
+  declare relation season
+  declare relation fellFrom
+  declare relation cachedBy
+  declare relation heldBy
+  declare relation offersTo
+  declare relation offers
   declare attribute layer
   declare attribute text
   declare attribute name
   declare attribute said
 
   lore/greenstone . name = "Greenstone lore"
-  lore/greenstone . text = "What the world knows, in layers. A detail you can see asks questions; facts answer them; the deepest facts are never said, only put together."
+  lore/greenstone . text = "What the world knows, in layers, and who knows it. A detail asks questions; facts answer them; the deepest facts are never said, only put together. Every beast holds its own knowing; nothing holds it for everyone."
   layer/zero . name = "what you see"
   layer/zero . layer = 0
   layer/one . name = "the region and who lives there"

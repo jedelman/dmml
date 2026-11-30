@@ -1,45 +1,80 @@
-world-ontology
-world-details
-world-facts
-world-questions
-world-carriers
-world-hidden
-walk-library
-learn-grubbing
-learn-hedgeolder
-learn-mercybroken
-learn-mercysupper
-learn-tamsinhearths
-walk-longhedge
-learn-acornsuse
-learn-hedgefolklive
-learn-hedgelaying
-walk-tithehill
-learn-kitchensstripped
-learn-tithe
-learn-sharedtable
-walk-northfields
-learn-hareslive
-learn-signposts
-walk-coppice
-learn-waking
-walk-delvings
-learn-delverslive
-learn-flintworking
-learn-goldbronze
-learn-blackiron
-learn-deeplines
-learn-takenback
-walk-fields
-learn-acornsmoney
-learn-crewsfee
-learn-squirrelcaches
-learn-acornseed
-learn-hedgeunplanted
-walk-granary
-learn-granaryfood
-learn-staddlepurpose
-learn-fearedmice
-walk-library
-learn-rangforsleep
-learn-supperfeast
+  the Library
+    page sees detail/tamsinlid
+    rue tells page fact/mercybroken
+    rue tells page fact/mercysupper
+    rue tells page fact/grubbing
+    tamsin tells page fact/tamsinhearths
+    wend tells page fact/hedgeolder
+  the fields
+    page walks to region/fields
+    page sees detail/tamsinpot
+  the Long Hedge
+    page walks to region/longhedge
+    page sees detail/hedgedoors
+    page puts together fact/hedgefolklive (learn)
+    page puts together fact/hedgelaying (learn)
+    page sees detail/stumps
+    page sees detail/sling
+    page puts together fact/acornsuse (learn)
+    page sees detail/squirrelcache
+    page sees detail/hedgeoaks
+  Tithe Hill
+    page walks to region/tithehill
+    page sees detail/tollgate
+    page sees detail/pothelm
+    page puts together fact/kitchensstripped (learn)
+    page puts together fact/tithe (learn)
+    page puts together fact/sharedtable (learn)
+    page sees detail/tallytoken
+    page sees detail/sackline
+  the North Fields
+    page walks to region/northfields
+    page sees detail/hareforms
+    page puts together fact/hareslive (learn)
+    page sees detail/chalkfigure
+    page sees detail/mapfill
+    page puts together fact/signposts (learn)
+  the coppice
+    page walks to region/coppice
+    page sees detail/sleepingwood
+    page puts together fact/waking (learn)
+  the Delvings
+    page walks to region/delvings
+    page sees detail/kilns
+    page puts together fact/delverslive (learn)
+    page sees detail/flintpicks
+    page puts together fact/flintworking (learn)
+    page sees detail/delvingslines
+    page puts together fact/deeplines (learn)
+    page sees detail/potheap
+    page puts together fact/blackiron (learn)
+    page sees detail/goldtool
+    page puts together fact/goldbronze (learn)
+    page puts together fact/takenback (learn)
+  the fields again
+    page walks to region/fields
+    page sees detail/returning
+    page sees detail/sapling
+    page puts together fact/squirrelcaches (learn)
+    page puts together fact/hedgeunplanted (learn)
+    page sees detail/kindling
+    page puts together fact/acornsmoney (learn)
+    page puts together fact/crewsfee (learn)
+    page puts together fact/acornseed (learn)
+  the Granary
+    page walks to region/tithehill
+    page sees detail/staddlestones
+    page puts together fact/granaryfood (learn)
+    page sees detail/notunnel
+    page puts together fact/staddlepurpose (learn)
+    page puts together fact/fearedmice (learn)
+    page sees detail/granarywell
+  the Library, late
+    page walks to region/library
+    page sees book/calendar
+    page sees detail/emptyautumn
+    page puts together fact/supperfeast (learn)
+    page sees detail/inscription
+    page puts together fact/rangforsleep (learn)
+  sweep: DMML refused all 118 revelations the runner thought couldn't fire
+  0 commits of spawned machine facts are in the walk but not copied here (see snapshot.txt)

@@ -1,0 +1,7 @@
+commit walk
+  declare relation at
+  player/page `at` region/tithehill
+  consumes
+    fact local:012-walk-page.dmml#fnv1a64:9348964b3592cbb6
+      player/page . at = region/longhedge
+

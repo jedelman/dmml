@@ -1,0 +1,8 @@
+commit learn
+  declare relation holder
+  declare relation of
+  declare relation from
+  know/page/fact/blackiron `holder` player/page
+  know/page/fact/blackiron `of` fact/blackiron
+  know/page/fact/blackiron `from` fact/blackiron
+

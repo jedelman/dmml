@@ -1,0 +1,11 @@
+machine squirrel/red1
+  states
+    foraging
+
+  transition cache(acorn, place, sky)
+    guard $sky `season` season/autumn
+    guard self `at` $place
+    spawn $acorn from template/oak
+    assert $acorn `state` acorn
+    assert $acorn `at` $place
+    assert $acorn `cachedBy` self

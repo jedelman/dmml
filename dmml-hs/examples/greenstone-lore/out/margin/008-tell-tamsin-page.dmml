@@ -1,0 +1,8 @@
+commit tell
+  declare relation holder
+  declare relation of
+  declare relation from
+  know/page/fact/tamsinhearths `holder` player/page
+  know/page/fact/tamsinhearths `of` fact/tamsinhearths
+  know/page/fact/tamsinhearths `from` npc/tamsin
+

@@ -1,11 +1,13 @@
 {-# LANGUAGE OverloadedStrings #-}
 
 -- | The Greenstone lore depth check. Reads a lore world (commit files, in
--- order) and its revelation machines through dmml-hs's own parser and
--- materializer, then checks the rule Jason set on 2026-11-30: "every
--- detail has to ask a question that's answered two levels deep, and the
--- cross connections become denser - the deeper the layers the more
--- questions a fact answers."
+-- order) and its machines through dmml-hs's own parser and materializer,
+-- then checks the rule Jason set on 2026-11-30: "every detail has to ask a
+-- question that's answered two levels deep, and the cross connections
+-- become denser - the deeper the layers the more questions a fact
+-- answers." Knowledge is held per beast (a knowing: holder, of, from), so
+-- it also reports who knows what, and checks that nobody starts out
+-- holding the deep.
 --
 -- Run from dmml-hs/ (so the dmml-hs library is in scope):
 --   cabal exec -- runghc examples/greenstone-lore/CheckDepth.hs <file.dmml>...
@@ -57,6 +59,7 @@ data Lore = Lore
   { values :: Text -> Text -> [Text]
   , conflicts :: [(Text, Text, Int)]
   , subjects :: [Text]
+  , pairs :: [(Text, Text, Text)]
   }
 
 mkLore :: WorldSnapshot -> Lore
@@ -65,6 +68,7 @@ mkLore snap =
     { values = \s p -> maybe [] (map (valueText . snd) . alternativeValues) (Map.lookup (s, p) facts)
     , conflicts = [(s, p, n) | ((s, p), alts) <- Map.toList facts, let n = length (alternativeValues alts), n > 1]
     , subjects = Set.toList (Set.fromList [s | (s, _) <- Map.keys facts])
+    , pairs = [(s, p, valueText v) | ((s, p), alts) <- Map.toList facts, (_, v) <- alternativeValues alts]
     }
   where
     facts = snapshotFacts snap
@@ -120,13 +124,25 @@ main = do
                   ]
       mean xs = if null xs then 0 else fromIntegral (sum xs) / fromIntegral (length xs) :: Double
       machineOf f = [m | m <- machines, nodeText (machineNode m) == f]
-      guardAnchors t = [n | GuardClause {guardNegated = False, guardExists = ExistsExpr {existsPattern = Pattern {patternAnchor = TermNode n}}} <- transitionGuards t]
+      -- what a revelation asks for: a literal anchor, or the literal an `of` hop names
+      guardAnchors t =
+        [ n
+        | GuardClause {guardNegated = False, guardExists = ExistsExpr {existsPattern = Pattern {patternAnchor = a, patternHops = hs}}} <- transitionGuards t
+        , n <- case (a, hs) of
+            (TermNode x, _) -> [x]
+            (TermParam _, [PatternHop "of" (TermNode x)]) -> [x]
+            _ -> []
+        ]
+      knowings = [s | s <- subjects lore, values lore s "holder" /= []]
+      holders = Set.toList (Set.fromList [h | k <- knowings, Just h <- [one lore k "holder"]])
+      heldFromStart f = [k | k <- knowings, one lore k "of" == Just f, values lore k "from" == []]
+      loreSubject s = s `elem` (details ++ facts ++ questions ++ knowings) || kindOf s == "kind/beast"
       negatedGuards t = [() | GuardClause {guardNegated = True} <- transitionGuards t]
       say = T.unpack
 
       wellFormed =
         Rule "Well formed: one value per key, one asker and one answer (or left open) per question" $
-          [ say s <> " . " <> say p <> " has " <> show n <> " live alternatives" | (s, p, n) <- conflicts lore ]
+          [ say s <> " . " <> say p <> " has " <> show n <> " live alternatives" | (s, p, n) <- conflicts lore, loreSubject s ]
             ++ [ say q <> " has no asker" | q <- questions, askerOf q == Nothing ]
             ++ [ say q <> " is asked by " <> say a <> ", which is neither a detail nor a fact"
                | q <- questions, Just a <- [askerOf q], kindOf a `notElem` ["kind/detail", "kind/fact"] ]
@@ -168,7 +184,7 @@ main = do
           , ra >= rb ]
 
       unsaid =
-        Rule "Never said: deep facts are put together from two or more facts, never heard or read; shallower facts come from the world" $
+        Rule "Never said: deep facts are put together from two or more facts, never heard or read, and nobody starts out holding one; shallower facts come from the world, or from someone who already holds them" $
           concat
             [ case machineOf f of
                 [m] ->
@@ -189,26 +205,41 @@ main = do
                            | a <- anchors, kindOf a `notElem` ["kind/detail", "kind/line", "kind/book", "kind/fact"] ]
                   ]
                     ++ [ say f <> "'s machine has no transition" | null (machineTransitions m) ]
+                [] | layerOf f /= Just 3, not (null (heldFromStart f)) -> []
+                [] -> [ say f <> " has no revelation machine, and nobody holds it from the start" ]
                 ms -> [ say f <> " has " <> show (length ms) <> " revelation machines, not one" ]
             | f <- facts ]
-            ++ [ say f <> " does not start hidden" | f <- facts, values lore f "state" /= ["hidden"], values lore f "revealed" == [] ]
+            ++ [ say k <> " holds the deep fact " <> say f <> " from the start" | f <- factsAt 3, k <- heldFromStart f ]
 
       rules = [wellFormed, twoDeep, keepsGoing, askedFor, denser, wider, unsaid]
 
-  printf "Greenstone lore: %d details, %d facts, %d questions (%d left open), %d revelation machines\n\n"
-    (length details) (length facts) (length questions) (length (filter isOpen questions)) (length machines)
-  putStrLn "layer  facts  answers/fact  reach/fact  regions/fact  known"
+  printf "Greenstone lore: %d details, %d facts, %d questions (%d left open), %d revelation machines, %d other machines\n\n"
+    (length details) (length facts) (length questions) (length (filter isOpen questions))
+    (length [m | m <- machines, nodeText (machineNode m) `elem` facts])
+    (length [m | m <- machines, nodeText (machineNode m) `notElem` facts])
+  putStrLn "layer  facts  answers/fact  reach/fact  regions/fact"
   mapM_
     ( \l -> do
         let fs = factsAt l
-            known = length [f | f <- fs, values lore f "revealed" == ["status/known"]]
-        printf "  %d    %5d  %12.2f  %10.2f  %12.2f  %d/%d\n" l (length fs)
+        printf "  %d    %5d  %12.2f  %10.2f  %12.2f\n" l (length fs)
           (mean (map (length . answering) fs))
           (mean (map (Set.size . reach) fs))
           (mean (map (Set.size . Set.map regionOf . reach) fs))
-          known (length fs)
     )
     [1, 2, 3 :: Int]
+  putStrLn ""
+  putStrLn "Who knows what (facts by layer; things seen; events; told by others):"
+  mapM_
+    ( \h -> do
+        let mine = [k | k <- knowings, one lore k "holder" == Just h]
+            ofs = mapMaybe (\k -> one lore k "of") mine
+            at l = length [f | f <- ofs, f `elem` facts, layerOf f == Just l]
+            told = length [k | k <- mine, Just src <- [one lore k "from"], kindOf src == "kind/beast"]
+        printf "  %-16s %2d %2d %2d   seen %2d   events %d   told %d\n" (say h) (at 1) (at 2) (at 3)
+          (length [x | x <- ofs, kindOf x `elem` ["kind/detail", "kind/book"]])
+          (length [x | x <- ofs, one lore x "kind" == Just "event/fall"]) told
+    )
+    holders
   putStrLn ""
   putStrLn "The deep, and what leads to it:"
   mapM_

@@ -1,0 +1,8 @@
+commit learn
+  declare relation holder
+  declare relation of
+  declare relation from
+  know/page/fact/waking `holder` player/page
+  know/page/fact/waking `of` fact/waking
+  know/page/fact/waking `from` fact/waking
+
