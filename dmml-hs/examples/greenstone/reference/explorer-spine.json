@@ -1,5 +1,5 @@
 {
- "source": "spine(GS) from the Greenstone world map artifact (claude-memory drafts/greenstone/world-map.html, v8: the Buzzard holds the ash bridge), run under node on 2026-12-01",
+ "source": "spine(GS) from the Greenstone world map artifact (claude-memory drafts/greenstone/world-map.html, v9: Tally's crews set the fires), run under node on 2026-12-01",
  "steps": [
   {
    "beat": 0,
@@ -20,7 +20,16 @@
     "library",
     "mill",
     "rookery"
-   ]
+   ],
+   "burnt": [
+    "burning"
+   ],
+   "crews": {
+    "edge": "burning",
+    "hill": "hill"
+   },
+   "roadBurnt": false,
+   "burns": []
   },
   {
    "beat": 1,
@@ -44,7 +53,16 @@
     "mill",
     "rookery",
     "stacks"
-   ]
+   ],
+   "burnt": [
+    "burning"
+   ],
+   "crews": {
+    "edge": "burning",
+    "hill": "hill"
+   },
+   "roadBurnt": false,
+   "burns": []
   },
   {
    "beat": 2,
@@ -71,7 +89,16 @@
     "rookery",
     "stacks",
     "underhedge"
-   ]
+   ],
+   "burnt": [
+    "burning"
+   ],
+   "crews": {
+    "edge": "burning",
+    "hill": "hill"
+   },
+   "roadBurnt": false,
+   "burns": []
   },
   {
    "beat": 3,
@@ -100,7 +127,16 @@
     "rookery",
     "stacks",
     "underhedge"
-   ]
+   ],
+   "burnt": [
+    "burning"
+   ],
+   "crews": {
+    "edge": "burning",
+    "hill": "hill"
+   },
+   "roadBurnt": false,
+   "burns": []
   },
   {
    "beat": 4,
@@ -131,7 +167,16 @@
     "rookery",
     "stacks",
     "underhedge"
-   ]
+   ],
+   "burnt": [
+    "burning"
+   ],
+   "crews": {
+    "edge": "burning",
+    "hill": "hill"
+   },
+   "roadBurnt": false,
+   "burns": []
   },
   {
    "beat": 5,
@@ -167,6 +212,20 @@
     "rookery",
     "stacks",
     "underhedge"
+   ],
+   "burnt": [
+    "ashbridge",
+    "burning",
+    "lammas"
+   ],
+   "crews": {
+    "edge": "mill",
+    "hill": "hill"
+   },
+   "roadBurnt": false,
+   "burns": [
+    "the fire crew burns the ash bridge (the ash trunk): the ash bridge stopped paying when the Buzzard fell",
+    "the fire crew burns Lammas Field (grass): the mill stopped paying when Gnaw fell"
    ]
   },
   {
@@ -204,7 +263,18 @@
     "rookery",
     "stacks",
     "underhedge"
-   ]
+   ],
+   "burnt": [
+    "ashbridge",
+    "burning",
+    "lammas"
+   ],
+   "crews": {
+    "edge": "mill",
+    "hill": "hill"
+   },
+   "roadBurnt": false,
+   "burns": []
   },
   {
    "beat": 7,
@@ -244,7 +314,18 @@
     "stacks",
     "tower",
     "underhedge"
-   ]
+   ],
+   "burnt": [
+    "ashbridge",
+    "burning",
+    "lammas"
+   ],
+   "crews": {
+    "edge": "mill",
+    "hill": "hill"
+   },
+   "roadBurnt": false,
+   "burns": []
   },
   {
    "beat": 8,
@@ -287,7 +368,18 @@
     "stacks",
     "tower",
     "underhedge"
-   ]
+   ],
+   "burnt": [
+    "ashbridge",
+    "burning",
+    "lammas"
+   ],
+   "crews": {
+    "edge": "mill",
+    "hill": "hill"
+   },
+   "roadBurnt": false,
+   "burns": []
   },
   {
    "beat": 9,
@@ -330,7 +422,18 @@
     "stacks",
     "tower",
     "underhedge"
-   ]
+   ],
+   "burnt": [
+    "ashbridge",
+    "burning",
+    "lammas"
+   ],
+   "crews": {
+    "edge": "mill",
+    "hill": "hill"
+   },
+   "roadBurnt": false,
+   "burns": []
   },
   {
    "beat": 10,
@@ -375,6 +478,20 @@
     "stacks",
     "tower",
     "underhedge"
+   ],
+   "burnt": [
+    "ashbridge",
+    "burning",
+    "carr",
+    "lammas"
+   ],
+   "crews": {
+    "edge": "culvert",
+    "hill": "hill"
+   },
+   "roadBurnt": false,
+   "burns": [
+    "the fire crew burns the Carr (reeds): the culvert stopped paying when the Rat King fell"
    ]
   },
   {
@@ -420,7 +537,19 @@
     "stacks",
     "tower",
     "underhedge"
-   ]
+   ],
+   "burnt": [
+    "ashbridge",
+    "burning",
+    "carr",
+    "lammas"
+   ],
+   "crews": {
+    "edge": "culvert",
+    "hill": "hill"
+   },
+   "roadBurnt": false,
+   "burns": []
   },
   {
    "beat": 12,
@@ -465,7 +594,19 @@
     "stacks",
     "tower",
     "underhedge"
-   ]
+   ],
+   "burnt": [
+    "ashbridge",
+    "burning",
+    "carr",
+    "lammas"
+   ],
+   "crews": {
+    "edge": "culvert",
+    "hill": "hill"
+   },
+   "roadBurnt": false,
+   "burns": []
   },
   {
    "beat": 13,
@@ -510,6 +651,20 @@
     "stacks",
     "tower",
     "underhedge"
+   ],
+   "burnt": [
+    "ashbridge",
+    "burning",
+    "carr",
+    "lammas"
+   ],
+   "crews": {
+    "edge": "carr",
+    "hill": "hill"
+   },
+   "roadBurnt": true,
+   "burns": [
+    "the fire crew burns the east hedge road: Tally learned the commons had found its water"
    ]
   },
   {
@@ -556,6 +711,21 @@
     "stacks",
     "tower",
     "underhedge"
+   ],
+   "burnt": [
+    "ashbridge",
+    "burning",
+    "carr",
+    "hillfoot",
+    "lammas"
+   ],
+   "crews": {
+    "edge": "burning",
+    "hill": "hill"
+   },
+   "roadBurnt": true,
+   "burns": [
+    "the fire crew burns the foot of Tithe Hill (grass): the fire’s edge stopped paying when Old Smoke fell"
    ]
   },
   {
@@ -602,7 +772,20 @@
     "stacks",
     "tower",
     "underhedge"
-   ]
+   ],
+   "burnt": [
+    "ashbridge",
+    "burning",
+    "carr",
+    "hillfoot",
+    "lammas"
+   ],
+   "crews": {
+    "edge": "burning",
+    "hill": "hill"
+   },
+   "roadBurnt": true,
+   "burns": []
   }
  ]
 }

@@ -12,6 +12,14 @@ snapshot (render-snapshot) and decides what to try: a route along legal
 ways, which walk variant a way needs, which seal to open on the way. DMML
 decides every firing.
 
+After every intent, Tally's crews take their turn: the nearest crew walks
+by road to the nearest job its phase dares (a foreman's ground that stopped
+paying, the road Tally means to deny, the Library's gates) and burns what the
+job's transition allows. The runner picks the job and the route; DMML decides
+every step and every burn, and its guards are the reasons (custom/burning).
+The world map's explorer runs the same rule, and "reach N" compares what has
+burnt and where the crews stand, as well as where the page can go.
+
 After every intent, each beast tries to put together what it knows: for every
 revelation transition, if that beast holds every knowing the transition asks
 for, the runner fires it through fire-transition, and DMML decides. The runner
@@ -54,6 +62,7 @@ SHORT = {"page": "player/page", "rue": "npc/rue", "tamsin": "npc/tamsin", "wend"
 REFERENCE = json.load(open(os.path.join(HERE, "reference", "explorer-spine.json")))
 EXPLORER_PLACES = set().union(*[set(s["reachable"]) for s in REFERENCE["steps"]])
 HOLDERS = ["player/page", "npc/rue", "npc/tamsin", "npc/wend", "npc/wick"]
+CREWS = ["crew/edge", "crew/hill"]
 
 
 def run(cmd, cwd=None, check=True):
@@ -261,10 +270,98 @@ class Walk:
             sys.exit(f"{who} could not walk {way} from {here} ({name})")
 
     def ambient(self):
-        """The Burning turns whenever its phase's beat has happened."""
+        """The Burning turns whenever its phase's beat has happened, then the crews act."""
         for t in ("toAsh", "toEmbers", "toRedSky"):
             if self.fire("fire/burning", t, {}, f"{t}-burning"):
                 self.say(f"    the Burning turns: {t[2:]}")
+        self.tally()
+
+    def road(self, facts, way):
+        """A way the crews can use: free, passable, and not a gap the commons cut."""
+        one = lambda p: (facts.get((way, p)) or [None])[0]
+        return one("free") == "status/yes" and one("passable") == "status/yes" and not facts.get((way, "opensWith"))
+
+    def roads_from(self, facts, place):
+        out = []
+        for w in self.ways(facts):
+            if self.road(facts, w):
+                a, b = facts[(w, "from")][0], facts[(w, "to")][0]
+                if a == place:
+                    out.append((b, w, True))
+                if b == place:
+                    out.append((a, w, False))
+        return sorted(out)
+
+    def crew_reach(self, facts, start):
+        """Road distance from a crew's place, never through a place kept from crews."""
+        dist, prev, frontier = {start: 0}, {start: None}, [start]
+        while frontier:
+            nxt = []
+            for here in frontier:
+                for there, w, fwd in self.roads_from(facts, here):
+                    if there not in dist and facts.get((there, "keptFrom")) != ["kind/crew"]:
+                        dist[there], prev[there] = dist[here] + 1, (here, w, fwd)
+                        nxt.append(there)
+            frontier = nxt
+        return dist, prev
+
+    def burn(self, transition, crew, params, what):
+        ps = {"crew": crew, **params}
+        if not self.fire("custom/burning", transition, ps, f"{transition}-{crew.split('/')[1]}"):
+            sys.exit(f"{crew} could not {transition} {params}")
+        self.say(f"    {crew} {transition}: {what}")
+
+    def tally(self):
+        """Tally's turn: the nearest crew takes the nearest job, until no crew can reach one."""
+        for _ in range(60):
+            facts = self.snap()
+            yes = lambda pred: sorted(s for (s, p), v in facts.items() if p == pred and v == ["status/yes"])
+            dares = set(yes("dared"))
+            jobs = []
+            if "reason/arrears" in dares:
+                jobs += [("arrears", [p], p) for p in yes("arrears")]
+            if "reason/denial" in dares:
+                jobs += [("denial", sorted([facts[(w, "from")][0], facts[(w, "to")][0]]), w) for w in yes("denied")]
+            if "reason/siege" in dares and "place/library" in yes("besieged"):
+                jobs += [("siege", [q], (q, w)) for q, w, _ in self.roads_from(facts, "place/library") if facts.get((q, "fuel"))]
+            best = None
+            for ci, crew in enumerate(CREWS):
+                dist, prev = self.crew_reach(facts, self.at(crew, facts))
+                for ji, (kind, ends, what) in enumerate(jobs):
+                    for ti, t in enumerate(ends):
+                        if t in dist and (best is None or (dist[t], ji, ci, ti) < best[0]):
+                            best = ((dist[t], ji, ci, ti), kind, t, what, crew, prev)
+            if best is None:
+                return
+            _, kind, t, what, crew, prev = best
+            hops, cur = [], t
+            while prev[cur]:
+                here, w, fwd = prev[cur]
+                hops.append((here, cur, w, fwd))
+                cur = here
+            for here, there, w, fwd in reversed(hops):
+                if not self.fire("custom/burning", "prowl" if fwd else "prowlBack", {"crew": crew, "here": here, "there": there, "way": w}, f"prowl-{crew.split('/')[1]}"):
+                    sys.exit(f"{crew} could not prowl {w}")
+            if hops:
+                self.say(f"    {crew} goes to {t} ({len(hops)} roads)")
+            facts = self.snap()
+            if kind == "arrears":
+                fuel = facts.get((t, "fuel"))
+                if fuel:
+                    self.burn("answer", crew, {"place": t, "fuel": fuel[0]}, f"burns {t} ({fuel[0]}): it stopped paying")
+                else:
+                    for n, w, fwd in self.roads_from(facts, t):
+                        fuel = facts.get((n, "fuel"))
+                        if fuel:
+                            self.burn("answerRound" if fwd else "answerRoundBack", crew, {"place": t, "near": n, "way": w, "fuel": fuel[0]},
+                                      f"burns {n} ({fuel[0]}): {t} stopped paying")
+                self.burn("settle", crew, {"place": t}, f"{t} is settled")
+            elif kind == "denial":
+                self.burn("deny" if facts[(what, "from")] == [t] else "denyBack", crew, {"here": t, "way": what}, f"burns {what}: Tally learned of the water")
+            else:
+                q, w = what
+                self.burn("besiege", crew, {"place": q, "way": w, "fuel": facts[(q, "fuel")][0]}, f"burns {q} at the Library's gate")
+        sys.exit("the crews never settled")
 
     def think(self):
         """Every beast puts together whatever it now can."""
@@ -380,13 +477,19 @@ class Walk:
             facts = self.snap()
             _, seen = self.route("player/page", None, facts)
             mine = {p.split("/")[1] for p in seen} & EXPLORER_PLACES
-            ref = set(REFERENCE["steps"][k]["reachable"])
-            note = REFERENCE["steps"][k]["note"]
-            if mine == ref:
-                self.say(f"    reach {k} ({note}): {len(mine)} places, same as the explorer")
+            step = REFERENCE["steps"][k]
+            ref = set(step["reachable"])
+            note = step["note"]
+            burnt = sorted(s.split("/")[1] for (s, p), v in facts.items() if p == "burnt" and v == ["status/yes"] and s.startswith("place/"))
+            crews = {c.split("/")[1]: self.at(c, facts).split("/")[1] for c in CREWS}
+            road = facts.get(("way/hedge/carr", "burnt")) == ["status/yes"]
+            fire_ok = burnt == step["burnt"] and crews == step["crews"] and road == step["roadBurnt"]
+            if mine == ref and fire_ok:
+                self.say(f"    reach {k} ({note}): {len(mine)} places, {len(burnt)} burnt, crews at {crews['edge']} and {crews['hill']}, same as the explorer")
             else:
-                self.say(f"    reach {k} ({note}): DIFFERS from the explorer. only DMML: {sorted(mine - ref)}; only explorer: {sorted(ref - mine)}")
-            self.reached.append((k, mine == ref))
+                self.say(f"    reach {k} ({note}): DIFFERS from the explorer. only DMML: {sorted(mine - ref)}; only explorer: {sorted(ref - mine)}; "
+                         f"burnt {burnt} vs {step['burnt']}; crews {crews} vs {step['crews']}; road burnt {road} vs {step['roadBurnt']}")
+            self.reached.append((k, mine == ref and fire_ok))
             return
         elif verb in ("fire", "refuse"):
             mnode, tname = node(args[0]), args[1]

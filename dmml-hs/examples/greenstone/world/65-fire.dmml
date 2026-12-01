@@ -1,0 +1,36 @@
+commit fire
+  place/hedge `fuel` fuel/hedge
+  place/underhedge `fuel` fuel/hedge
+  place/lammas `fuel` fuel/grass
+  place/fields `fuel` fuel/grass
+  place/barrows `fuel` fuel/grass
+  place/glow `fuel` fuel/grass
+  place/hillfoot `fuel` fuel/grass
+  place/rookery `fuel` fuel/deadelms
+  place/mistwood `fuel` fuel/wood
+  place/coppice `fuel` fuel/wood
+  place/pollard `fuel` fuel/wood
+  place/ashbridge `fuel` fuel/ashtrunk
+  place/carr `fuel` fuel/reeds
+  place/heron `fuel` fuel/reeds
+  fuel/hedge . name = "hedge"
+  fuel/grass . name = "grass"
+  fuel/deadelms . name = "dead elms"
+  fuel/wood . name = "wood"
+  fuel/ashtrunk . name = "the ash trunk"
+  fuel/reeds . name = "reeds"
+  place/burning `burnt` status/yes
+  place/burning `burntFor` reason/clearing
+  reason/clearing . text = "Ground the crews grubbed and burnt to sow one crop"
+  reason/arrears . text = "A foreman's ground that stopped paying when he fell"
+  reason/denial . text = "What Tally learns the commons has found, and burns so it can't be shared"
+  reason/siege . text = "What stands at the Library's gates when the crews march on it"
+  place/library `keptFrom` kind/crew
+  crew/edge :: a kind/crew
+  crew/edge . name = "the fire crew"
+  crew/edge `at` place/burning
+  crew/edge `source` source/proposed
+  crew/hill :: a kind/crew
+  crew/hill . name = "the hill crew"
+  crew/hill `at` place/hill
+  crew/hill `source` source/proposed

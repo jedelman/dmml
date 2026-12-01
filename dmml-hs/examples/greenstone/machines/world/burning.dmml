@@ -10,6 +10,7 @@ machine fire/burning
     guard mercy/bell `reachedTwo` status/yes
     retract haze
     assert ash
+    assert reason/arrears `dared` status/yes
     assert way/carr/burning `passable` status/yes
     assert way/hillfoot/burning `passable` status/yes
 
@@ -18,12 +19,15 @@ machine fire/burning
     guard know/page/sign/springhead `holder` player/page
     retract ash
     assert embers
-    retract way/hedge/carr `passable` status/yes
+    assert reason/denial `dared` status/yes
+    assert way/hedge/carr `denied` status/yes
 
   transition toRedSky()
     embers -> redsky
     guard mercy/bell `reachedEight` status/yes
     retract embers
     assert redsky
+    assert reason/siege `dared` status/yes
+    assert place/library `besieged` status/yes
     assert way/barn/granary `passable` status/yes
     assert way/springhead/granary `passable` status/yes

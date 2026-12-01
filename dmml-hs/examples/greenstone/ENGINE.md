@@ -72,10 +72,10 @@ dropped every transition's `to`): the export refused and wrote nothing.
 
 - **Against the design.** The world map's explorer
   (`reference/explorer-spine.json`, its own `spine()` run under node) says
-  which places the page can reach at each of 16 beats. DMML must reach the
-  same places at each beat. All 16 match.
+  which places the page can reach at each of 16 beats, what has burnt and where
+  the crews stand. DMML must agree at each beat. All 16 match.
 - **Against dmml-hs, firing by firing.** `run.py` records every firing it asks
-  dmml-hs for: 1,206 across three trails, 284 fired and 922 refused. The
+  dmml-hs for: 1,878 across four trails, 503 fired and 1,375 refused. The
   JavaScript runtime replays them from the deployed world. It must reach the
   same outcome each time and the same world at the end. It does: zero
   mismatches.
@@ -300,11 +300,53 @@ fighting: "That's the core of it: an evolving game world, not a perfect script."
     - **All checks pass.** 16 of 16 beats match the new explorer, every transition fires, and the JavaScript runtime
       and dmml-hs agree everywhere.
 
+16. **Tally's crews set the fires, and their reasons are guards (2026-12-01).** Jason: "Its progression should not
+    be linear and aligned with the cardinal directions. It should expand via Tally's gangs. They're the ones setting
+    the fires, right? DMML would be a great way to model what they burn - and why."
+    - **The prose first.** The map had already said Tally burns, and the design doc's column rule ("moves west a
+      column per phase") contradicted it. The design now has the crews' rule, and the map explorer (v9) runs it.
+    - **The rule.** Fire goes where a crew walks. A phase sets what Tally dares (`reason/arrears`,
+      `reason/denial`, `reason/siege` each get `dared`), not where it burns. A beaten foreman's ground stops paying
+      (each captain's `beaten` now asserts `$place arrears`). The nearest crew walks there by road and burns it, or
+      what's round it. At Embers a crew burns the east hedge road, which used to be a bare retract in the phase
+      machine. At Red sky the crews burn what stands at the Library's gates.
+    - **`custom/burning`.** There's one transition per reason, and the guards are the reasons: `answer`,
+      `answerRound`, `settle`, `deny` and `besiege`, plus `prowl`, the crews' walk. Every burn commit cites the facts
+      that allowed it, so the log is a ledger of what burnt and why.
+      - `prowl` is stricter than walking, through two negated guards on parameters (the gate exempts those):
+        `not $way opensWith seal` (never a gap the commons cut) and `not $there keptFrom kind/crew` (never into the
+        Library).
+    - **The runner picks, DMML decides.** As with the page's routes, the runner picks the job (nearest crew, nearest
+      job) and the road, and DMML decides each step and each burn. The explorer runs the same rule. `reach N` now
+      also compares the burnt places, where each crew stands and whether the road has burnt.
+    - **The check caught the runner.** At Embers, Tally dared two things at once, and the runner's reading of the
+      snapshot turns a two-valued fact into "?". So the denial never happened, and `reach 13` flagged it: the crew
+      stood at the culvert, not the carr, and the road hadn't burnt. Each reason got its own single-valued fact, and
+      all 16 beats match.
+    - **What the roads imply, unwritten:**
+      - Places reached only by the commons' crafts never burn: Heronsholme, the great pollard, the barrow halls, the
+        barn loft.
+      - The east hedge road is the crews' only road west, so burning it at Embers strands them on whichever side
+        they're on.
+      - The hill crew never moves, because every way off Tithe Hill wants a tool.
+    - **Two orders, two fires.** A new trail, `hoard.trail`, takes the spine's road but holds Mercy's pieces until
+      after the Rat King. Ash comes late and Tally answers four foremen in one turn. The fire crew ends its round at
+      the mill and burns the road from the hedge side, and at Red sky it burns the Long Hedge and the North Fields.
+      On the spine, the siege burns nothing. Without the hoard, `besiege` would never fire, and the runner counts a
+      transition no trail fires as dead content.
+
 ## Open
 
 - **Skill across, and the Burning.** With the Buzzard beaten by skill alone, the foot of Tithe Hill also leads to the
   Burning (`way/hillfoot/burning`), which the explorer opens once smoke rises at phase one. Is that "not deep"
   enough, or should the Burning want more?
+- **The crews' calls** (design.md, "Tally's crews set the fires"): a tithe road for the hill crew; whether the ash
+  bridge burns; whether Red sky always reaches the Long Hedge; burnt brambles opening the culvert's mouth (a burn that
+  opens a way).
+- **The runner's snapshot reading** drops multi-valued facts to "?". It's fine while the runner reads only
+  single-valued facts, but it's a trap (finding 16).
+- **Crews in the game.** The 3D slice runs the deployed machines but not yet Tally's turn. It needs the crews' pick in
+  JavaScript, which is part of the planner.
 - **The game's log back through dmml-hs.** Conformance runs dmml-hs's firings through the JS runtime. The reverse
   isn't done yet: running a game's log (the save) through dmml-hs and requiring the same world.
 - **The runtime at scale.** Index the fact store (by predicate, by value), cache decoded machines, and measure on a
@@ -321,7 +363,8 @@ fighting: "That's the core of it: an evolving game world, not a perfect script."
 - **The renderer:** three.js from `out/deploy`, the Library first; places from
   the lattice rows, ways as geometry, things where the facts put them.
 - **Beats that travel:** "Tally learns you've found it" as knowing that reaches
-  Tally, not the page's private sight.
+  Tally, not the page's private sight. The crews now act on it (the denial burn),
+  but Embers still turns on the page's sight.
 - **Persistence:** the player's world as their log of commits; save and load as
   replay.
 - **The voice:** a small model voicing a beast's knowings, with the lines in

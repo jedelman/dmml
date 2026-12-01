@@ -10,6 +10,15 @@ commit mints
   declare relation of
   declare relation from
   declare relation tells
+  declare relation fuel
+  declare relation burnt
+  declare relation burntBy
+  declare relation burntFor
+  declare relation arrears
+  declare relation dared
+  declare relation denied
+  declare relation besieged
+  declare relation keptFrom
   declare relation kind
   declare relation by
   declare relation to

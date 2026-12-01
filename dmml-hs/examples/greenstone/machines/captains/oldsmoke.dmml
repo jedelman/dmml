@@ -10,5 +10,6 @@ machine captain/oldsmoke
     retract standing
     assert beaten
     assert self `beaten` status/yes
+    assert $place `arrears` status/yes
     retract piece/oldsmoke `heldBy` self
     assert piece/oldsmoke `at` $place

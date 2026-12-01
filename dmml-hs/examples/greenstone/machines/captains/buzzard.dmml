@@ -10,6 +10,7 @@ machine captain/buzzard
     retract standing
     assert beaten
     assert self `beaten` status/yes
+    assert $place `arrears` status/yes
     retract piece/buzzard `heldBy` self
     assert piece/buzzard `at` $place
     assert way/ashbridge/hillfoot `passable` status/yes
