@@ -186,6 +186,14 @@ describeError (FireSpawnTemplateNotFound eff templateRef) =
     <> ")"
 describeError (FireMachineDecodeError err) =
   "the acting machine's structure could not be decoded from the snapshot's live facts: " <> show err
+describeError (FireGraftParentNotFound eff parent) =
+  "a graft's parent is not a known machine: " <> T.unpack parent <> " (" <> show eff <> ")"
+describeError (FireGraftPoolInvalid eff) =
+  "the graft pool (pool/graft next) does not hold a whole number: " <> show eff
+describeError (FireGraftNameTaken eff name) =
+  "a graft's child name is already in use: " <> T.unpack name <> " (" <> show eff <> ")"
+describeError FireGraftMoreThanOne =
+  "more than one graft in one firing: each graft draws from the pool once"
 describeError (FireWouldBreakConsistency broken) =
   "firing would break the following currently-held guard(s) elsewhere in the known machine set:\n"
     <> unlines

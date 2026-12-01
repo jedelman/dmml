@@ -322,30 +322,32 @@ data PatternTerm
 -- producing instances of itself forever.
 -- | 'EffectGraft' (added 2026-09-18, Jason: "we were relying on the
 -- LLMs to perform copying and references -- let's move that
--- functionality into the machines"). Where 'EffectSpawn' copies a
--- FIXED, authored template (a 'NodeRef' resolved against the known-
--- machine set at authoring time), a graft copies whatever machine its
--- SOURCE term names AT FIRE TIME: @EffectGraft target source@ resolves
--- both terms (each @self@\/@$param@\/a literal node, the ordinary
--- 'DMML.Guard.resolveTerm' way), decodes the source machine's whole
--- structure from the live snapshot's own facts
--- ('DMML.MachineFacts.decodeMachineFromSnapshot' -- so the source must
--- be fact-native, exactly what a prior spawn or graft produced), rebinds
--- it onto @target@, and re-encodes ('DMML.MachineFacts.encodeMachine'
--- derives every sub-node from the machine node, so all internal
--- references rewrite to the target's namespace for free). It resolves
--- to the same 'DMML.Fire.ResolvedSpawn' a spawn does, so nothing
--- downstream changes. This is the runtime copy 'EffectSpawn'
--- deliberately refused -- the price is that a graft's source is dynamic,
--- so 'DMML.SpawnCycles' cannot statically follow it (a real, disclosed
--- gap: graft cycles are a run-time budget concern, not a static one).
--- Recombination is then expressible without any further primitive:
--- graft parent A onto a fresh node, then graft parent B onto the same
--- node, and its @hasState@\/@hasTransition@ facts become the union of
--- both parents (clean when the parents' transition idents are disjoint;
--- overlapping idents collide on the shared sub-node, which fine-grained
--- crossover at authoring time -- the recombinant cannon -- handles by
--- renaming, not this primitive).
+-- functionality into the machines"; redesigned 2026-12-01). Graft is a
+-- function on machines: @EffectGraft rootstock scion@ makes a NEW machine,
+-- the union of both parents, and leaves the parents untouched. Jason: "A
+-- hawk can't sneak and a fox can't fly, but a hawk-fox can sneak and fly."
+--
+-- * Parents are machines as values: each term resolves at fire time to a
+--   node, found in the known machine set or decoded from the snapshot's
+--   facts, so a locked machine can be a parent.
+-- * The union: the rootstock's states and transitions, then the scion's
+--   (see 'DMML.Fire.graftUnion' for how same-named states and transitions
+--   meet). The child starts in the rootstock's current state, if it has
+--   exactly one.
+-- * The name: Jason, "named by their lineage, pulling tokens from a shared
+--   pool, in a way that's guaranteed to be unique. Numbers are ok." The
+--   child is @<rootstock word><Scion word>/<N>@ (@hawkFox/7@), N drawn from
+--   @pool/graft `next`@, which the graft consumes, citing it, and advances.
+--   A fact is consumed once, so no two grafts draw the same N; a name that
+--   is somehow already live is refused, never reused.
+-- * Lineage is facts: @child `rootstock` A@ and @child `scion` B@.
+--
+-- It resolves to a 'DMML.Fire.ResolvedSpawn' plus those facts. A graft's
+-- parents are dynamic, so 'DMML.SpawnCycles' cannot statically follow it
+-- (a disclosed gap: graft cycles are a run-time budget concern). The
+-- 2026-09-18 form, @graft target from source@, copied one machine onto a
+-- named node, and combining took two grafts onto the same node; it is
+-- retired.
 data Effect
   = EffectAssert PatternTerm PredicateRef EffectValue
   | EffectRetract PatternTerm [PatternHop] PredicateRef (Maybe EffectValue)

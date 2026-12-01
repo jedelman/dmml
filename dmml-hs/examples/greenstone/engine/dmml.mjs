@@ -21,10 +21,12 @@
 //             the world changing, not a break.
 //   machines  DMML.MachineFacts: a spawned or grafted machine lives in the
 //   as facts  world as facts (hasState, hasTransition and sub-nodes), and is
-//             fired by decoding them. A graft copies whatever machine its
-//             source names, decoded from facts; grafting twice onto one node
-//             holds the union. Decoding takes the newest value of a single
-//             field and refuses a machine with no state.
+//             fired by decoding them. Decoding takes the newest value of a
+//             single field and refuses a machine with no state.
+//   graft     DMML.Fire.graftUnion (2026-12-01): `graft A with B` makes a new
+//             machine, the union of both, named for its lineage with a number
+//             drawn from pool/graft (hawkFox/7). Jason: "A hawk can't sneak
+//             and a fox can't fly, but a hawk-fox can sneak and fly."
 // conformance.mjs holds it to dmml-hs on every firing of every trail.
 
 const key = (s, p) => s + "\u0000" + p;
@@ -68,13 +70,38 @@ export function encodeMachine(m) {
         hops(en, e.hops || []);
         if (e.value) value(en, e.value);
       } else if (e.kind === "spawn") out.push([en, "effectKind", S("spawn")], [en, "effectSubject", S(termText(e.newNode))], [en, "effectTemplate", S(e.template)]);
-      else out.push([en, "effectKind", S("graft")], [en, "effectSubject", S(termText(e.newNode))], [en, "effectSource", S(termText(e.source))]);
+      else out.push([en, "effectKind", S("graft")], [en, "effectSubject", S(termText(e.rootstock))], [en, "effectSource", S(termText(e.scion))]);
     });
   }
   return out;
 }
 
 class DecodeError extends Error {}
+
+const upperFirst = (w) => (w ? w[0].toUpperCase() + w.slice(1) : w);
+const letter = (c) => c !== undefined && /[A-Za-z]/.test(c);
+const byIdent = (a, b) => (a.ident < b.ident ? -1 : a.ident > b.ident ? 1 : 0);
+
+// DMML.Fire.graftUnion: the rootstock's states and transitions, then the
+// scion's. Same-named states are one state. A same-named scion transition is
+// dropped when it's the same move (equal machine facts), otherwise renamed:
+// the name plus the scion's word, plus the pool number until it's free.
+function graftUnion(node, r, s, scionWord, n) {
+  const canon = (t) => encodeMachine({ node: "x", states: [], transitions: [{ ...t, ident: "x" }] }).map((f) => JSON.stringify(f)).sort().join("\n");
+  const taken = new Set([...r.transitions, ...s.transitions].map((t) => t.ident));
+  const transitions = [...r.transitions];
+  for (const t of [...s.transitions].sort(byIdent)) {
+    const twin = r.transitions.find((x) => x.ident === t.ident);
+    if (!twin) { transitions.push(t); continue; }
+    if (canon(twin) === canon(t)) continue;
+    let id = t.ident + upperFirst(scionWord);
+    while (taken.has(id)) id += n;
+    taken.add(id);
+    transitions.push({ ...t, ident: id });
+  }
+  const states = [...r.states, ...s.states.filter((st) => !r.states.some((x) => x.ident === st.ident))];
+  return structuredClone({ node, states, transitions });
+}
 
 export class World {
   constructor({ facts }, { machines }) {
@@ -131,7 +158,7 @@ export class World {
               return { kind, subject, hops: hops(en), predicate: one(en, "effectPredicate", "str"), ...(has ? { value: value(en) } : {}) };
             }
             if (kind === "spawn") return { kind, newNode: subject, template: one(en, "effectTemplate", "str") };
-            if (kind === "graft") return { kind, newNode: subject, source: termFrom(one(en, "effectSource", "str")) };
+            if (kind === "graft") return { kind, rootstock: subject, scion: termFrom(one(en, "effectSource", "str")) };
             throw new DecodeError(`malformed effectKind ${kind}`);
           }),
         };
@@ -163,6 +190,20 @@ export class World {
     const k = key(s, p);
     const alts = facts.get(k) || [];
     if (!alts.some((x) => same(x, v))) facts.set(k, [...alts, v]);
+  }
+
+  // DMML.Fire.graftWord: a grafted parent goes by its first segment, any
+  // other by its last, joined to earlier ones until it starts with a letter.
+  #word(node) {
+    let w;
+    if (this.values(node, "rootstock").length) w = node.split("/")[0];
+    else {
+      const segs = node.split("/");
+      w = segs.pop();
+      while (!letter(w[0]) && segs.length) w = segs.pop() + upperFirst(w);
+    }
+    w = w.replace(/[^A-Za-z0-9_]/g, "");
+    return letter(w[0]) ? w : "g" + w;
   }
 
   #resolve(term, ctx) {
@@ -237,6 +278,7 @@ export class World {
       ? [{ negated: false, exists: { anchor: { kind: "self" }, hops: [{ predicate: "state", term: { kind: "node", value: t.from } }] } }, ...t.guards]
       : t.guards;
     if (!guards.every((g) => this.#guard(this.facts, g, ctx))) return { fired: false, reason: "blocked" };
+    if (t.effects.filter((e) => e.kind === "graft").length > 1) return { fired: false, reason: "graft-twice" };
     try {
       const retracts = [], asserts = [], spawned = [];
       for (const e of t.effects) {
@@ -261,12 +303,22 @@ export class World {
           if (!template) throw new Refusal("no-template", e.template);
           spawned.push({ ...structuredClone(template), node: n });
         } else if (e.kind === "graft") {
-          const n = this.#resolve(e.newNode, ctx), src = this.#resolve(e.source, ctx);
-          if (n === null || src === null) throw new Refusal("unresolved", "a graft's target or source did not resolve");
-          try { spawned.push({ ...this.decode(src), node: n }); } catch (err) {
-            if (err instanceof DecodeError) throw new Refusal("machine-decode", err.message);
-            throw err;
-          }
+          const a = this.#resolve(e.rootstock, ctx), b = this.#resolve(e.scion, ctx);
+          if (a === null || b === null) throw new Refusal("unresolved", "a graft's parent did not resolve");
+          const ra = known.get(a), rb = known.get(b);
+          if (!ra) throw new Refusal("graft-parent", a);
+          if (!rb) throw new Refusal("graft-parent", b);
+          retracts.push(this.#retractOne("pool/graft", "next", undefined));
+          const cur = this.values("pool/graft", "next")[0];
+          if (cur.num === undefined || !/^[0-9]+$/.test(cur.num)) throw new Refusal("graft-pool", "pool/graft next is not a whole number");
+          const n = BigInt(cur.num), scionWord = this.#word(b);
+          const name = `${this.#word(a)}${upperFirst(scionWord)}/${n}`;
+          if (known.has(name) || [...this.facts.keys()].some((k) => k.split("\u0000")[0] === name)) throw new Refusal("graft-name-taken", name);
+          asserts.push({ subj: "pool/graft", pred: "next", val: { num: String(n + 1n) } },
+            { subj: name, pred: "rootstock", val: { node: a } }, { subj: name, pred: "scion", val: { node: b } });
+          const st = this.values(a, "state");
+          if (st.length === 1) asserts.push({ subj: name, pred: "state", val: st[0] });
+          spawned.push(graftUnion(name, ra, rb, scionWord, String(n)));
         } else {
           throw new Refusal("unsupported", `effect kind ${e.kind}`);
         }

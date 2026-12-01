@@ -84,9 +84,9 @@ dropped every transition's `to`): the export refused and wrote nothing.
   anchors, ambiguous and valued retracts, negated guards and the gate, the gate
   ignoring parameter guards, chained retracts, literal values, unresolved
   effects, fan-out over live values, spawning and missing templates, grafting
-  (copy, union by grafting twice, refusal from a locked machine, overlapping
-  transitions), and the gate covering spawned machines. dmml-hs is the oracle,
-  including the reason for each refusal.
+  (the union, lineage names from the pool, and every way a graft is refused),
+  and the gate covering spawned machines. dmml-hs is the oracle, including the
+  reason for each refusal, and `check-citations` runs on every case.
 - **Against itself, by mutation.** I broke the runtime 17 ways, one at a time.
   The checks caught every break: rule order, `from -> to`, value merging,
   unbound parameters, var anchors, walking literals, ambiguity, the gate,
@@ -94,6 +94,12 @@ dropped every transition's `to`): the export refused and wrote nothing.
   decoding the oldest value instead of the newest, decoding a machine with no
   states, grafting from a locked machine, grafting by replacing instead of
   joining, leaving spawned machines out of the gate, and effects out of order.
+  The union graft then got 11 of its own: no dedupe, the scion overwriting a
+  same-named move, the pool not advancing, the lineage word ignored, the
+  name-taken check dropped, two grafts allowed, no seeded state, state seeded
+  from the scion, the scion's states dropped, lineage facts left out, parents
+  only from facts. All caught. (Two of the first 17 were about the retired
+  copy-graft.)
 
 **The lesson that made the semantics suite.** At first the runtime agreed with
 dmml-hs on all 1,206 Greenstone firings. Yet breaking its value merging, or its
@@ -176,25 +182,54 @@ fact held twice.
 9. **The gate has to see machines made at runtime.** A spawned egg whose guard
    forbids cracking must stop the fox cracking it. The runtime's gate first
    scanned only the locked machines; a case now holds it to dmml-hs.
+10. **Graft became a function, and a union (2026-12-01).** Jason answered the
+    three questions finding 8 left:
+    - "Grafted machines should be named by their lineage, pulling tokens from
+      a shared pool, in a way that's guaranteed to be unique. Numbers are ok."
+    - "Graft should combine machines, not just make copies? It's a function."
+    - "the game is scripted, no need for graft!" Greenstone doesn't graft;
+      this is DMML core.
+    - On union versus product: "Grafts get interesting as union types. A hawk
+      can't sneak and a fox can't fly, but a hawk-fox can sneak and fly."
+
+    So `graft $a with $b` (the rootstock, then the scion) now makes a new
+    machine and leaves both parents alone.
+    - **Parents are values.** A parent can be a locked machine or one that
+      lives as facts.
+    - **The union.** The rootstock gives the life: its states, its
+      transitions, and its current state for the child to start in. The scion
+      adds its moves. States with the same name are one state.
+    - **Name collisions.** A scion transition that's the same move as the
+      rootstock's is kept once. One that differs is renamed by lineage
+      (`settle` becomes `settleFox`).
+    - **The name.** The child is named `<rootstock word><Scion word>/<N>`
+      (`hawkFox/1`; a grafted parent lends its own lineage word, so
+      `hawkFoxOwl/3`).
+    - **The pool.** N comes from the pool fact `pool/graft next N`, which the
+      graft consumes and advances. That's DMML's first arithmetic in an
+      effect.
+    - **Lineage is facts:** `rootstock` and `scion`.
+
+    **Uniqueness is DMML's own rule.** A fact is consumed once, so two grafts
+    can't draw one number: `check-citations` now runs on every rule case, and
+    a hand-made double draw comes back CONSUMED TWICE. A drawn name that's
+    somehow already live is refused, never reused. Two grafts in one firing
+    are refused too, because they would read the same pool.
+
+    **The finding inside it.** Union works through shared state names. Hawk
+    and fox both have `resting`, so the hawk-fox can fly, settle and then
+    sneak. The owl shares no state with them, so a hawk-fox-owl carries the
+    owl's `hunt` and can never reach it. The case shows both. Whether parents
+    meant to be grafted should share a vocabulary of states is open.
+
+    The `graft` case covers all of this; 11 mutations of the JavaScript graft
+    were all caught, and the old copy-graft form is retired.
 
 ## Open
 
-- **Graft, redesigned (Jason, 2026-12-01).** His answers to the three
-  questions:
-  - "Grafted machines should be named by their lineage, pulling tokens from a
-    shared pool, in a way that's guaranteed to be unique. Numbers are ok."
-  - "Graft should combine machines, not just make copies? It's a function."
-  - On grafts against pre-ship checks: "the game is scripted, no need for
-    graft!" Greenstone doesn't graft. This is DMML core work, off Greenstone's
-    path.
-
-  The proposal: `graft(A, B)` makes a new machine and leaves its parents alone.
-  It reads its parents as values, so the locked set is fine as a source. It's
-  named for its parents plus a number drawn from a pool fact the graft
-  consumes. Uniqueness then rests on DMML's own rule that a fact is consumed
-  once. Open: what combining does to state. Union means one life with both
-  parents' moves. Product means both lives running in one body. Also open:
-  the n+1 is DMML's first arithmetic in an effect.
+- **Graftable parents.** A union only connects through states the parents
+  share. Should DMML say which states are shared (a lexicon of lifecycles),
+  or report the moves a child can never reach when it's made?
 
 - **The planner in JavaScript:** routes, the knowing cascade, ambient machines.
   Conformance should run from intents, not just firings, so the browser can

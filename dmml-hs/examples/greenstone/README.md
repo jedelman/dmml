@@ -326,9 +326,14 @@ The run makes 1,206 `fire-transition` calls and takes about a minute.
   machine's transitions onto another node. In dmml-hs, grafting from a machine
   that exists only as a locked file silently wrote an empty machine, which
   broke the next call. It's refused now. The JavaScript runtime had no graft
-  at all; it has one now, decoded from facts like dmml-hs's. A semantics case
-  covers copying, union by grafting twice, the refusal, and overlapping
-  transitions. See `ENGINE.md`, finding 8.
+  at all; it has one now, decoded from facts like dmml-hs's. See `ENGINE.md`,
+  finding 8.
+- **Then graft became a union (2026-12-01).** Jason: "A hawk can't sneak and a
+  fox can't fly, but a hawk-fox can sneak and fly." `graft $a with $b` makes a
+  new machine named for its lineage with a number drawn from a pool fact
+  (`hawkFox/1`). Because the pool is consumed once, no two grafts share a
+  name. The `graft` semantics case is the hawk, the fox and the owl. See
+  finding 10.
 - **OR as several transitions works well.** It also gives the trails their
   differences.
 

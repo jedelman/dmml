@@ -26,6 +26,7 @@ HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BIN = os.environ.get("DMML_BIN")
 FIRE = os.path.join(BIN, "fire-transition") if BIN else "fire-transition"
 EXPORT = os.path.join(BIN, "export-world") if BIN else "export-world"
+CITATIONS = os.path.join(BIN, "check-citations") if BIN else "check-citations"
 
 REASONS = [
     ("guards do not currently hold", "blocked"),
@@ -37,6 +38,10 @@ REASONS = [
     ("would break the following currently-held guard", "consistency"),
     ("could not be decoded from the snapshot", "machine-decode"),
     ("openFile: does not exist", "no-machine"),
+    ("a graft's parent is not a known machine", "graft-parent"),
+    ("does not hold a whole number", "graft-pool"),
+    ("child name is already in use", "graft-name-taken"),
+    ("more than one graft in one firing", "graft-twice"),
 ]
 
 CASES = {
@@ -94,24 +99,36 @@ CASES = {
         ["machine owl/one\n  states\n    perched\n    hunting\n\n  transition stoopB()\n    perched -> hunting\n    guard mouse/one `at` field/b\n    retract perched\n    assert hunting\n"],
         [("owl/one", "stoopB", {})],
     ),
+    # Graft as union (Jason, 2026-12-01): "A hawk can't sneak and a fox can't
+    # fly, but a hawk-fox can sneak and fly." Each child is named for its
+    # lineage with a number drawn from pool/graft. Shared state names
+    # (resting) are what let the parents' moves reach each other; the owl
+    # shares none, so a hawk-fox-owl can never hunt.
     "graft": (
-        ["commit setup\n  declare relation state\n  breeder/one `state` working\n"],
-        ["machine template/a\n  states\n    idle\n    done\n\n  transition finishA()\n    idle -> done\n    retract idle\n    assert done\n", "machine template/b\n  states\n    idle\n    done\n\n  transition finishB()\n    idle -> done\n    retract idle\n    assert done\n", "machine template/a2\n  states\n    idle\n    other\n\n  transition finishA()\n    idle -> other\n    retract idle\n    assert other\n", "machine breeder/one\n  states\n    working\n\n  transition spawnFrom(x, template)\n    guard $template `isTemplate` status/yes\n    spawn $x from template/a\n    assert $x `state` idle\n\n  transition spawnA(x)\n    spawn $x from template/a\n    assert $x `state` idle\n\n  transition spawnB(x)\n    spawn $x from template/b\n    assert $x `state` idle\n\n  transition spawnA2(x)\n    spawn $x from template/a2\n    assert $x `state` idle\n\n  transition graftFrom(child, parent)\n    graft $child from $parent\n    assert $child `state` idle\n"],
-        [("breeder/one", "graftFrom", {"child": "inst/locked", "parent": "template/a"}),
-         ("breeder/one", "spawnA", {"x": "inst/a"}),
-         ("breeder/one", "graftFrom", {"child": "inst/c", "parent": "inst/a"}),
-         ("inst/c", "finishA", {}),
-         ("breeder/one", "spawnB", {"x": "inst/b"}),
-         ("breeder/one", "graftFrom", {"child": "inst/d", "parent": "inst/a"}),
-         ("breeder/one", "graftFrom", {"child": "inst/d", "parent": "inst/b"}),
-         ("inst/d", "finishA", {}),
-         ("inst/d", "finishB", {}),
-         ("breeder/one", "graftFrom", {"child": "inst/e", "parent": "inst/d"}),
-         ("inst/e", "finishA", {}),
-         ("breeder/one", "spawnA2", {"x": "inst/a2"}),
-         ("breeder/one", "graftFrom", {"child": "inst/f", "parent": "inst/a"}),
-         ("breeder/one", "graftFrom", {"child": "inst/f", "parent": "inst/a2"}),
-         ("breeder/one", "graftFrom", {"child": "inst/g", "parent": "inst/f"})],
+        ['commit setup\n  declare relation state\n  declare attribute next\n  declare relation note\n  breeder/one `state` working\n  beast/hawk `state` resting\n  beast/fox `state` resting\n  pool/graft . next = 1\n  foxOwl/5 `note` thing/taken\n'],
+        ['machine beast/hawk\n  states\n    resting\n    flying\n\n  transition fly()\n    resting -> flying\n    retract resting\n    assert flying\n\n  transition settle()\n    flying -> resting\n    retract flying\n    assert resting\n\n  transition call()\n    assert self `calls` sound/cry\n',
+         'machine beast/fox\n  states\n    resting\n    sneaking\n\n  transition sneak()\n    resting -> sneaking\n    retract resting\n    assert sneaking\n\n  transition settle()\n    sneaking -> resting\n    retract sneaking\n    assert resting\n\n  transition call()\n    assert self `calls` sound/cry\n',
+         'machine beast/owl\n  states\n    perched\n    hunting\n\n  transition hunt()\n    perched -> hunting\n    retract perched\n    assert hunting\n',
+         'machine breeder/one\n  states\n    working\n\n  transition breed(a, b)\n    graft $a with $b\n\n  transition breedTwice(a, b)\n    graft $a with $b\n    graft $b with $a\n'],
+        [("breeder/one", "breed", {"a": "beast/hawk", "b": "beast/nothing"}),
+         ("breeder/one", "breed", {"a": "beast/hawk", "b": "beast/fox"}),
+         ("hawkFox/1", "fly", {}),
+         ("hawkFox/1", "sneak", {}),
+         ("hawkFox/1", "settle", {}),
+         ("hawkFox/1", "sneak", {}),
+         ("hawkFox/1", "settle", {}),
+         ("hawkFox/1", "settleFox", {}),
+         ("hawkFox/1", "call", {}),
+         ("hawkFox/1", "callFox", {}),
+         ("breeder/one", "breed", {"a": "beast/hawk", "b": "beast/fox"}),
+         ("breeder/one", "breed", {"a": "hawkFox/1", "b": "beast/owl"}),
+         ("hawkFoxOwl/3", "hunt", {}),
+         ("hawkFoxOwl/3", "sneak", {}),
+         ("breeder/one", "breed", {"a": "beast/hawk", "b": "beast/hawk"}),
+         ("breeder/one", "breed", {"a": "beast/fox", "b": "beast/owl"}),
+         ("breeder/one", "breed", {"a": "beast/owl", "b": "beast/fox"}),
+         ("owlFox/5", "sneak", {}),
+         ("breeder/one", "breedTwice", {"a": "beast/hawk", "b": "beast/fox"})],
     ),
     "gate-covers-spawned-machines": (
         ["commit setup\n  declare relation state\n  nest/one `state` building\n  fox/one `state` prowling\n"],
@@ -176,6 +193,11 @@ def main():
                     commits.append(fn)
             log.append(entry)
             total[entry.get("reason", "fired")] = total.get(entry.get("reason", "fired"), 0) + 1
+        # Every consumption cited, nothing consumed twice: for the graft
+        # pool, that is the guarantee that no two grafts draw one number.
+        r = run([CITATIONS] + commits, cwd=work)
+        if r.returncode:
+            sys.exit(f"{name}: check-citations failed\n{r.stdout}{r.stderr}")
         with open(os.path.join(out, "firings.jsonl"), "w") as fh:
             fh.write("".join(json.dumps(e) + "\n" for e in log))
         end = tempfile.mkdtemp(prefix="dmml-sem-end-")

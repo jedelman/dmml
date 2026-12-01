@@ -400,18 +400,34 @@ duplicates yourself before trusting the line number:
 `grep -oP '^\s*\S+ \x60\w+\x60' file.dmml | sort | uniq -d` (adjust the
 pattern for dot-syntax facts too if the file mixes styles).
 
-## `graft` needs a source that exists as facts
+## `graft A with B` makes a new machine: a union, named from a pool
 
-Verified 2026-11-30 (`dmml-hs/examples/greenstone/engine/semantics.py`, case
-`graft`). `graft $target from $source` decodes the source machine from the
-world's machine facts (`DMML.MachineFacts`), not from the machine files passed
-to the CLI. A source that exists only as a locked `.dmml` file has no facts,
-so the graft is refused: "could not be decoded from the snapshot". Before
-that fix it silently wrote an empty machine onto the target, which broke the
-next call. A spawned or grafted machine is facts, so it can be a source.
-Grafting twice onto one node gives the union of the two; two sources with a
-transition of the same name merge field by field, the newest winning.
-`fire-transition` can fire such a machine by its node instead of a file.
+Verified 2026-12-01 (`dmml-hs/examples/greenstone/engine/semantics.py`, case
+`graft`; `dev-journal/2026-12-01-graft-as-union.md`). The old form, `graft
+$target from $source`, is retired and no longer parses.
+
+- `graft $rootstock with $scion` makes a NEW machine and leaves both parents
+  alone. A parent can be a locked machine or one that lives as facts.
+- The child is the union. It has the rootstock's states and transitions, then
+  the scion's. Same-named states are one state. The child starts in the
+  rootstock's current state, if it has exactly one.
+- A scion transition with the same name as a rootstock one is dropped if it's
+  the same move. If it differs, it's renamed: name plus the scion's word, so
+  `settle` becomes `settleFox`.
+- The child's name is drawn, not chosen: `<rootstockWord><ScionWord>/<N>`, for
+  example `hawkFox/1`. N comes from the fact `pool/graft . next = N`, a whole
+  number.
+  - **The world must hold that pool fact**, or every graft is refused as a
+    retract with no live fact.
+  - The graft consumes the pool fact and advances it to N+1.
+  - Lineage is asserted as `child rootstock A` and `child scion B`.
+- Only one graft per transition. The transition can't name the child in its
+  other effects; a later transition gets the name as a `$param`. The planner
+  reads the name from the fired output's `machine` block.
+- **Union only connects through shared state names.** If the parents share no
+  state, the child carries moves it can never reach. Give graftable parents a
+  common state such as `resting`.
+- `fire-transition` fires a grafted child by its node instead of a file.
 
 ## Practical checklist before trusting generated DMML content
 

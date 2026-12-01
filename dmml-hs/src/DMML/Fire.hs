@@ -61,7 +61,9 @@ module DMML.Fire
   , renderFiredMachine
   ) where
 
-import Data.List (nub)
+import Control.Monad (when)
+import Data.Char (isAsciiLower, isAsciiUpper, isDigit, toUpper)
+import Data.List (nub, sort, sortOn)
 import qualified Data.Map.Strict as Map
 import Data.Text (Text)
 import qualified Data.Text as T
@@ -69,7 +71,7 @@ import qualified Data.Text as T
 import DMML.Ast
 import DMML.MachineFacts (DecodeError, decodeMachineFromSnapshot, encodeMachine)
 import DMML.Guard (EvalContext (..), mayFire, resolveTerm)
-import DMML.Materialize (WorldSnapshot, applyCommit, currentValueWithProvenance)
+import DMML.Materialize (WorldSnapshot (..), applyCommit, currentValueWithProvenance)
 import DMML.Retroconsistency (BrokenGuard (..), GateResult (..), gateConsistentTree)
 import DMML.Surface (parseCommitSurface)
 
@@ -188,6 +190,22 @@ data FireError
     -- 'fireTransition' (which takes an already-parsed 'MachineStmt'
     -- directly, nothing to decode).
     FireMachineDecodeError DecodeError
+  | -- | An 'EffectGraft'\'s parent names no machine: neither one in the
+    -- known @machines@ map nor one that lives as facts in the snapshot.
+    FireGraftParentNotFound Effect Text
+  | -- | The graft pool (@pool/graft `next` N@) holds something other than
+    -- a whole number, so no child name can be drawn from it. A missing or
+    -- ambiguous pool is refused the way any retract is
+    -- ('FireRetractNoSuchFact', 'FireRetractAmbiguous').
+    FireGraftPoolInvalid Effect
+  | -- | The child's name, drawn from the pool, already names a live
+    -- subject or a known machine. Refused, never reused: the name is how a
+    -- graft is guaranteed unique.
+    FireGraftNameTaken Effect Text
+  | -- | A transition with more than one graft. Each graft draws once from
+    -- the pool, and a firing reads the pool once, so two would draw the
+    -- same number.
+    FireGraftMoreThanOne
   | -- | Firing legally, and resolving every effect soundly, would still
     -- leave the world in a state where some OTHER guard -- on this
     -- machine or any other in the known set -- that held before this
@@ -224,6 +242,7 @@ fireTransition machines machine ident ctx snap =
     Nothing -> Left FireNotDeclared
     Just (False, _, _) -> Left FireBlocked
     Just (True, rawEffects, _to) -> do
+      when (length [() | EffectGraft {} <- rawEffects] > 1) (Left FireGraftMoreThanOne)
       effects <- concat <$> traverse (resolveOneEffect machines ctx snap) rawEffects
       -- A 'ResolvedSpawn' asserts no fact, so it has nothing for the
       -- fact-consistency gate to check -- only the fact-shaped effects
@@ -334,8 +353,8 @@ resolveRetractHops eff ctx snap anchor (hop : rest) = do
   (finalAnchor, more) <- resolveRetractHops eff ctx snap targetText rest
   pure (finalAnchor, retracted : more)
 
--- | Takes the known @machines@ map (needed only by 'EffectSpawn', to
--- look up its template) alongside the context every effect kind
+-- | Takes the known @machines@ map (needed by 'EffectSpawn', to look up
+-- its template, and by 'EffectGraft', to find a parent) alongside the context every effect kind
 -- already needed -- threaded through from 'fireTransition'\'s own
 -- first argument, not looked up some other way.
 resolveOneEffect :: Map.Map Text MachineStmt -> EvalContext -> WorldSnapshot -> Effect -> Either FireError [ResolvedEffect]
@@ -355,13 +374,100 @@ resolveOneEffect machines ctx _snap eff@(EffectSpawn newNodeTerm templateRef) = 
   template <- maybe (Left (FireSpawnTemplateNotFound eff templateRef)) Right (Map.lookup templateText machines)
   let spawned = template {machineNode = NodeRef (T.splitOn "/" newNodeText)}
   pure [ResolvedSpawn spawned]
-resolveOneEffect _machines ctx snap eff@(EffectGraft targetTerm sourceTerm) = do
-  targetText <- resolveTermOrFail eff ctx targetTerm
-  sourceText <- resolveTermOrFail eff ctx sourceTerm
-  let sourceNode = NodeRef (T.splitOn "/" sourceText)
-  case decodeMachineFromSnapshot sourceNode snap of
-    Left err -> Left (FireMachineDecodeError err)
-    Right m -> pure [ResolvedSpawn (m {machineNode = NodeRef (T.splitOn "/" targetText)})]
+resolveOneEffect machines ctx snap eff@(EffectGraft rootTerm scionTerm) = do
+  rootText <- resolveTermOrFail eff ctx rootTerm
+  scionText <- resolveTermOrFail eff ctx scionTerm
+  rootstock <- graftParent rootText
+  scion <- graftParent scionText
+  poolRetract <- resolveSingleRetract eff snap graftPool (PredIdent "next") Nothing
+  n <- case currentValueWithProvenance (graftPool, "next") snap of
+    [(_, _, ValueLiteral (LitNumber t))] | not (T.null t), T.all isDigit t -> Right (read (T.unpack t) :: Integer)
+    _ -> Left (FireGraftPoolInvalid eff)
+  let scionWord = graftWord snap scionText
+      childText = graftWord snap rootText <> upperFirst scionWord <> "/" <> T.pack (show n)
+      live k = not (null (currentValueWithProvenance k snap))
+      taken = Map.member childText machines || any (\k@(subj, _) -> subj == childText && live k) (Map.keys (snapshotFacts snap))
+  when taken (Left (FireGraftNameTaken eff childText))
+  let node t = ValueNode (NodeRef (T.splitOn "/" t))
+      assertF subj p v = ResolvedAssert ResolvedFact {rfSubject = subj, rfPredicate = PredIdent p, rfValue = v}
+      seed = case currentValueWithProvenance (rootText, "state") snap of
+        [(_, _, v)] -> [assertF childText "state" v]
+        _ -> []
+      child = graftUnion (NodeRef (T.splitOn "/" childText)) scionWord n rootstock scion
+  pure $
+    [ poolRetract
+    , assertF graftPool "next" (ValueLiteral (LitNumber (T.pack (show (n + 1)))))
+    , assertF childText "rootstock" (node rootText)
+    , assertF childText "scion" (node scionText)
+    ]
+      ++ seed
+      ++ [ResolvedSpawn child]
+  where
+    graftParent t = case Map.lookup t machines of
+      Just m -> Right m
+      Nothing -> either (const (Left (FireGraftParentNotFound eff t))) Right (decodeMachineFromSnapshot (NodeRef (T.splitOn "/" t)) snap)
+
+-- | The shared pool every graft draws its number from: @pool/graft `next`
+-- N@, a whole number. A graft consumes it and asserts N+1 -- the only
+-- arithmetic in DMML's effects (2026-12-01, Jason: grafted machines
+-- "named by their lineage, pulling tokens from a shared pool, in a way
+-- that's guaranteed to be unique. Numbers are ok."). Uniqueness rests on
+-- DMML's own rule that a fact is consumed once.
+graftPool :: Text
+graftPool = "pool/graft"
+
+-- | A parent's word in its child's name. A grafted parent (one with a
+-- @rootstock@ fact) is known by its first segment, its own lineage word; any
+-- other by its last segment, joined to earlier ones until it starts with a
+-- letter (@acorn/1@ is @acorn1@). Only letters, digits and @_@ survive.
+graftWord :: WorldSnapshot -> Text -> Text
+graftWord snap t = clean raw
+  where
+    segs = T.splitOn "/" t
+    grafted = not (null (currentValueWithProvenance (t, "rootstock") snap))
+    raw = if grafted then T.takeWhile (/= '/') t else back (init segs) (last segs)
+    back rest w
+      | startsLetter w || null rest = w
+      | otherwise = back (init rest) (last rest <> upperFirst w)
+    clean w =
+      let w' = T.filter (\c -> letter c || isDigit c || c == '_') w
+       in if startsLetter w' then w' else "g" <> w'
+    letter c = isAsciiLower c || isAsciiUpper c
+    startsLetter w = maybe False (letter . fst) (T.uncons w)
+
+upperFirst :: Text -> Text
+upperFirst w = maybe w (\(c, r) -> T.cons (toUpper c) r) (T.uncons w)
+
+-- | Graft as union (Jason, 2026-12-01: "A hawk can't sneak and a fox can't
+-- fly, but a hawk-fox can sneak and fly"). The rootstock gives the life:
+-- its states and transitions come first, and the child starts in its
+-- state. The scion adds its own: states it doesn't share, and every
+-- transition. States with the same name are one state, which is what lets
+-- both parents' moves reach each other. A scion transition with the same
+-- name as a rootstock one is dropped when it's the same move (equal machine
+-- facts), and otherwise renamed by lineage: the name plus the scion's word,
+-- plus the pool number until it's free. Scion transitions are taken in name
+-- order, so the result never depends on how a parent was stored.
+graftUnion :: NodeRef -> Text -> Integer -> MachineStmt -> MachineStmt -> MachineStmt
+graftUnion child scionWord n r s =
+  MachineStmt
+    { machineNode = child
+    , machineStates = machineStates r ++ [st | st <- machineStates s, stateIdent st `notElem` map stateIdent (machineStates r)]
+    , machineTransitions = machineTransitions r ++ go (map transitionIdent (machineTransitions r ++ machineTransitions s)) (sortOn transitionIdent (machineTransitions s))
+    , machineSpan = machineSpan r
+    }
+  where
+    go _ [] = []
+    go taken (t : ts) = case [x | x <- machineTransitions r, transitionIdent x == transitionIdent t] of
+      [] -> t : go taken ts
+      (twin : _)
+        | sameMove twin t -> go taken ts
+        | otherwise ->
+            let i = fresh taken (transitionIdent t <> upperFirst scionWord)
+             in t {transitionIdent = i} : go (i : taken) ts
+    fresh taken c = if c `elem` taken then fresh taken (c <> T.pack (show n)) else c
+    sameMove a b = canon a == canon b
+    canon t = sort (map show (encodeMachine (MachineStmt (NodeRef ["x"]) [] [t {transitionIdent = "x"}] (Span "x"))))
 
 predText :: PredicateRef -> Text
 predText RdfType = "a"
@@ -541,5 +647,5 @@ renderEffect (EffectRetract subj hops predRef mVal) =
     renderHop h = ["`" <> hopPredicate h <> "`", renderPatternTerm (hopTerm h)]
 renderEffect (EffectSpawn newNodeTerm templateRef) =
   "spawn " <> renderPatternTerm newNodeTerm <> " from " <> renderNodeRef templateRef
-renderEffect (EffectGraft targetTerm sourceTerm) =
-  "graft " <> renderPatternTerm targetTerm <> " from " <> renderPatternTerm sourceTerm
+renderEffect (EffectGraft rootTerm scionTerm) =
+  "graft " <> renderPatternTerm rootTerm <> " with " <> renderPatternTerm scionTerm

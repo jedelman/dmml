@@ -222,10 +222,10 @@ encodeMachine m =
               , strF eNode "effectSubject" (termToText newNodeTerm)
               , strF eNode "effectTemplate" (T.intercalate "/" (nodeRefSegments templateRef))
               ]
-            EffectGraft targetTerm sourceTerm ->
+            EffectGraft rootTerm scionTerm ->
               [ strF eNode "effectKind" "graft"
-              , strF eNode "effectSubject" (termToText targetTerm)
-              , strF eNode "effectSource" (termToText sourceTerm)
+              , strF eNode "effectSubject" (termToText rootTerm)
+              , strF eNode "effectSource" (termToText scionTerm)
               ]
 
     encodeEffectValue eNode val = case val of
