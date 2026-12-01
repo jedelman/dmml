@@ -1,0 +1,11 @@
+commit besiege
+  declare relation burnt
+  declare relation burntBy
+  declare relation burntFor
+  place/hedge `burnt` status/yes
+  place/hedge `burntBy` crew/edge
+  place/hedge `burntFor` reason/siege
+  consumes
+    fact local:007-world-fire.dmml#fnv1a64:ee739b052d863b8c
+      place/hedge . fuel = fuel/hedge
+

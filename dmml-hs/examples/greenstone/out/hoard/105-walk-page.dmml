@@ -1,0 +1,7 @@
+commit walk
+  declare relation at
+  player/page `at` place/holloway
+  consumes
+    fact local:104-walk-page.dmml#fnv1a64:3c25f53c219ed9bd
+      player/page . at = place/library
+

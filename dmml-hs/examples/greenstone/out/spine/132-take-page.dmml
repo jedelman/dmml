@@ -1,7 +1,0 @@
-commit take
-  declare relation heldBy
-  piece/ratking `heldBy` player/page
-  consumes
-    fact local:131-beat-ratking.dmml#fnv1a64:012c4ae31c3b2f91
-      piece/ratking . at = place/culvert
-

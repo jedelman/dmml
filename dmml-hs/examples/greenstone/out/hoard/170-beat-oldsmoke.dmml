@@ -1,0 +1,15 @@
+commit beat
+  declare relation state
+  declare relation beaten
+  declare relation arrears
+  declare relation at
+  captain/oldsmoke `state` beaten
+  captain/oldsmoke `beaten` status/yes
+  place/burning `arrears` status/yes
+  piece/oldsmoke `at` place/burning
+  consumes
+    fact local:006-world-design.dmml#fnv1a64:f909324434038486
+      captain/oldsmoke . state
+    fact local:006-world-design.dmml#fnv1a64:f909324434038486
+      piece/oldsmoke . heldBy = captain/oldsmoke
+

@@ -1,4 +1,4 @@
-Greenstone lore: 28 details, 30 facts, 74 questions (3 left open), 26 revelation machines, 31 other machines
+Greenstone lore: 28 details, 30 facts, 74 questions (3 left open), 26 revelation machines, 32 other machines
 
 layer  facts  answers/fact  reach/fact  regions/fact
   1       10          1.20        1.20          1.20

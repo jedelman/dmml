@@ -1,0 +1,7 @@
+commit fill
+  declare relation state
+  satchel/page `state` holding
+  consumes
+    fact local:129-spendLast-page.dmml#fnv1a64:dab832a6c9202eac
+      satchel/page . state
+

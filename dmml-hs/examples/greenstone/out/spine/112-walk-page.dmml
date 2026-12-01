@@ -1,7 +1,0 @@
-commit walk
-  declare relation at
-  player/page `at` place/hedge
-  consumes
-    fact local:111-walk-page.dmml#fnv1a64:6d74e6fa2ca0791a
-      player/page . at = place/underhedge
-

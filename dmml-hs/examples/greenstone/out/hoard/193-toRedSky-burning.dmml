@@ -1,0 +1,14 @@
+commit toRedSky
+  declare relation state
+  declare relation dared
+  declare relation besieged
+  declare relation passable
+  fire/burning `state` redsky
+  reason/siege `dared` status/yes
+  place/library `besieged` status/yes
+  way/barn/granary `passable` status/yes
+  way/springhead/granary `passable` status/yes
+  consumes
+    fact local:163-toEmbers-burning.dmml#fnv1a64:c8ab6d58dbb576da
+      fire/burning . state
+

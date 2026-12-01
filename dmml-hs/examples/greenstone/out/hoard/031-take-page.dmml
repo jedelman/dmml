@@ -1,0 +1,7 @@
+commit take
+  declare relation heldBy
+  piece/gnaw `heldBy` player/page
+  consumes
+    fact local:029-beat-gnaw.dmml#fnv1a64:bfc69f14e1a770ab
+      piece/gnaw . at = place/mill
+

@@ -1,0 +1,9 @@
+commit cast
+  declare relation state
+  declare relation whole
+  mercy/bell `state` cast
+  mercy/bell `whole` status/yes
+  consumes
+    fact local:198-give-oldsmoke.dmml#fnv1a64:73ac4497ae6c89fc
+      mercy/bell . state
+

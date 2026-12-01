@@ -1,0 +1,11 @@
+commit toEmbers
+  declare relation state
+  declare relation dared
+  declare relation denied
+  fire/burning `state` embers
+  reason/denial `dared` status/yes
+  way/hedge/carr `denied` status/yes
+  consumes
+    fact local:119-toAsh-burning.dmml#fnv1a64:42fcae3ca5f598b5
+      fire/burning . state
+

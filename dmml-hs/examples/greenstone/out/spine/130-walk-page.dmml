@@ -1,7 +1,0 @@
-commit walk
-  declare relation at
-  player/page `at` place/culvert
-  consumes
-    fact local:129-walk-page.dmml#fnv1a64:2cc41e4d10a0635d
-      player/page . at = place/holloway
-

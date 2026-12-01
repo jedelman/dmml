@@ -215,6 +215,18 @@
 {"machine": "fire/burning", "transition": "toAsh", "params": {}, "fired": true}
 {"machine": "fire/burning", "transition": "toEmbers", "params": {}, "fired": false}
 {"machine": "fire/burning", "transition": "toRedSky", "params": {}, "fired": false}
+{"machine": "custom/burning", "transition": "prowlBack", "params": {"crew": "crew/edge", "here": "place/burning", "there": "place/hillfoot", "way": "way/hillfoot/burning"}, "fired": true}
+{"machine": "custom/burning", "transition": "prowlBack", "params": {"crew": "crew/edge", "here": "place/hillfoot", "there": "place/ashbridge", "way": "way/ashbridge/hillfoot"}, "fired": true}
+{"machine": "custom/burning", "transition": "answer", "params": {"crew": "crew/edge", "place": "place/ashbridge", "fuel": "fuel/ashtrunk"}, "fired": true}
+{"machine": "custom/burning", "transition": "settle", "params": {"crew": "crew/edge", "place": "place/ashbridge"}, "fired": true}
+{"machine": "custom/burning", "transition": "prowl", "params": {"crew": "crew/edge", "here": "place/ashbridge", "there": "place/hillfoot", "way": "way/ashbridge/hillfoot"}, "fired": true}
+{"machine": "custom/burning", "transition": "prowl", "params": {"crew": "crew/edge", "here": "place/hillfoot", "there": "place/burning", "way": "way/hillfoot/burning"}, "fired": true}
+{"machine": "custom/burning", "transition": "prowlBack", "params": {"crew": "crew/edge", "here": "place/burning", "there": "place/carr", "way": "way/carr/burning"}, "fired": true}
+{"machine": "custom/burning", "transition": "prowlBack", "params": {"crew": "crew/edge", "here": "place/carr", "there": "place/hedge", "way": "way/hedge/carr"}, "fired": true}
+{"machine": "custom/burning", "transition": "prowl", "params": {"crew": "crew/edge", "here": "place/hedge", "there": "place/lammas", "way": "way/hedge/lammas"}, "fired": true}
+{"machine": "custom/burning", "transition": "prowlBack", "params": {"crew": "crew/edge", "here": "place/lammas", "there": "place/mill", "way": "way/mill/lammas"}, "fired": true}
+{"machine": "custom/burning", "transition": "answerRound", "params": {"crew": "crew/edge", "place": "place/mill", "near": "place/lammas", "way": "way/mill/lammas", "fuel": "fuel/grass"}, "fired": true}
+{"machine": "custom/burning", "transition": "settle", "params": {"crew": "crew/edge", "place": "place/mill"}, "fired": true}
 {"machine": "custom/walking", "transition": "walk", "params": {"who": "player/page", "here": "place/library", "there": "place/fields", "way": "way/library/fields"}, "fired": true}
 {"machine": "custom/walking", "transition": "walk", "params": {"who": "player/page", "here": "place/fields", "there": "place/rookery", "way": "way/fields/rookery"}, "fired": true}
 {"machine": "custom/walking", "transition": "walk", "params": {"who": "player/page", "here": "place/rookery", "there": "place/barrows", "way": "way/rookery/barrows"}, "fired": true}
@@ -335,6 +347,12 @@
 {"machine": "fire/burning", "transition": "toAsh", "params": {}, "fired": false}
 {"machine": "fire/burning", "transition": "toEmbers", "params": {}, "fired": false}
 {"machine": "fire/burning", "transition": "toRedSky", "params": {}, "fired": false}
+{"machine": "custom/burning", "transition": "prowl", "params": {"crew": "crew/edge", "here": "place/mill", "there": "place/lammas", "way": "way/mill/lammas"}, "fired": true}
+{"machine": "custom/burning", "transition": "prowlBack", "params": {"crew": "crew/edge", "here": "place/lammas", "there": "place/hedge", "way": "way/hedge/lammas"}, "fired": true}
+{"machine": "custom/burning", "transition": "prowl", "params": {"crew": "crew/edge", "here": "place/hedge", "there": "place/carr", "way": "way/hedge/carr"}, "fired": true}
+{"machine": "custom/burning", "transition": "prowlBack", "params": {"crew": "crew/edge", "here": "place/carr", "there": "place/culvert", "way": "way/culvert/carr"}, "fired": true}
+{"machine": "custom/burning", "transition": "answerRound", "params": {"crew": "crew/edge", "place": "place/culvert", "near": "place/carr", "way": "way/culvert/carr", "fuel": "fuel/reeds"}, "fired": true}
+{"machine": "custom/burning", "transition": "settle", "params": {"crew": "crew/edge", "place": "place/culvert"}, "fired": true}
 {"machine": "custom/taking", "transition": "take", "params": {"who": "player/page", "place": "place/culvert", "thing": "piece/ratking"}, "fired": true}
 {"machine": "fire/burning", "transition": "toAsh", "params": {}, "fired": false}
 {"machine": "fire/burning", "transition": "toEmbers", "params": {}, "fired": false}
@@ -384,6 +402,8 @@
 {"machine": "fire/burning", "transition": "toAsh", "params": {}, "fired": false}
 {"machine": "fire/burning", "transition": "toEmbers", "params": {}, "fired": true}
 {"machine": "fire/burning", "transition": "toRedSky", "params": {}, "fired": false}
+{"machine": "custom/burning", "transition": "prowl", "params": {"crew": "crew/edge", "here": "place/culvert", "there": "place/carr", "way": "way/culvert/carr"}, "fired": true}
+{"machine": "custom/burning", "transition": "denyBack", "params": {"crew": "crew/edge", "here": "place/carr", "way": "way/hedge/carr"}, "fired": true}
 {"machine": "custom/walking", "transition": "walkBackWith", "params": {"who": "player/page", "here": "place/springhead", "there": "place/pollard", "way": "way/pollard/springhead", "tool": "tool/lantern"}, "fired": true}
 {"machine": "custom/walking", "transition": "walkBackWith", "params": {"who": "player/page", "here": "place/pollard", "there": "place/carr", "way": "way/carr/pollard", "tool": "tool/coracle"}, "fired": true}
 {"machine": "custom/walking", "transition": "walk", "params": {"who": "player/page", "here": "place/carr", "there": "place/burning", "way": "way/carr/burning"}, "fired": true}
@@ -394,6 +414,9 @@
 {"machine": "fire/burning", "transition": "toAsh", "params": {}, "fired": false}
 {"machine": "fire/burning", "transition": "toEmbers", "params": {}, "fired": false}
 {"machine": "fire/burning", "transition": "toRedSky", "params": {}, "fired": false}
+{"machine": "custom/burning", "transition": "prowl", "params": {"crew": "crew/edge", "here": "place/carr", "there": "place/burning", "way": "way/carr/burning"}, "fired": true}
+{"machine": "custom/burning", "transition": "answerRoundBack", "params": {"crew": "crew/edge", "place": "place/burning", "near": "place/hillfoot", "way": "way/hillfoot/burning", "fuel": "fuel/grass"}, "fired": true}
+{"machine": "custom/burning", "transition": "settle", "params": {"crew": "crew/edge", "place": "place/burning"}, "fired": true}
 {"machine": "custom/taking", "transition": "take", "params": {"who": "player/page", "place": "place/burning", "thing": "piece/oldsmoke"}, "fired": true}
 {"machine": "fire/burning", "transition": "toAsh", "params": {}, "fired": false}
 {"machine": "fire/burning", "transition": "toEmbers", "params": {}, "fired": false}

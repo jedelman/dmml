@@ -1,0 +1,18 @@
+commit beat
+  declare relation state
+  declare relation beaten
+  declare relation arrears
+  declare relation at
+  captain/ninefold `state` beaten
+  captain/ninefold `beaten` status/yes
+  place/barrowhalls `arrears` status/yes
+  piece/ninefold `at` place/barrowhalls
+  tool/mattock `at` place/barrowhalls
+  consumes
+    fact local:006-world-design.dmml#fnv1a64:f909324434038486
+      captain/ninefold . state
+    fact local:006-world-design.dmml#fnv1a64:f909324434038486
+      piece/ninefold . heldBy = captain/ninefold
+    fact local:006-world-design.dmml#fnv1a64:f909324434038486
+      tool/mattock . heldBy = captain/ninefold
+

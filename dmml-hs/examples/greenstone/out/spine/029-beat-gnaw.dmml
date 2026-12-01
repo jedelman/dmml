@@ -1,0 +1,18 @@
+commit beat
+  declare relation state
+  declare relation beaten
+  declare relation arrears
+  declare relation at
+  captain/gnaw `state` beaten
+  captain/gnaw `beaten` status/yes
+  place/mill `arrears` status/yes
+  piece/gnaw `at` place/mill
+  tool/billhook `at` place/mill
+  consumes
+    fact local:006-world-design.dmml#fnv1a64:f909324434038486
+      captain/gnaw . state
+    fact local:006-world-design.dmml#fnv1a64:f909324434038486
+      piece/gnaw . heldBy = captain/gnaw
+    fact local:006-world-design.dmml#fnv1a64:f909324434038486
+      tool/billhook . heldBy = captain/gnaw
+

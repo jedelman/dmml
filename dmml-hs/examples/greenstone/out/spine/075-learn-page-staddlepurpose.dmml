@@ -1,0 +1,8 @@
+commit learn
+  declare relation holder
+  declare relation of
+  declare relation from
+  know/page/fact/staddlepurpose `holder` player/page
+  know/page/fact/staddlepurpose `of` fact/staddlepurpose
+  know/page/fact/staddlepurpose `from` fact/staddlepurpose
+
