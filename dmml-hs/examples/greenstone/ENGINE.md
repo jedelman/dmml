@@ -56,7 +56,7 @@ forwards to the world itself." The story is "a trail through it."
 | Runtime | interpreter for the locked set: guards, effects, retracts, the gate, spawn, graft; machines made at runtime kept as facts | `engine/dmml.mjs` | built |
 | Planner | intents to firings: routes along legal ways, opening seals, every beast putting together what it can, the Burning turning | `run.py` (Python, prototype) | prototype |
 | Inspector | any run replayed in the browser by the runtime, checked against dmml-hs; the world, the firing, who knows what and the machines at each tick | `engine/inspector.html`, `engine/inspector.py` | built |
-| Renderer | three.js built from the export, the Library first | the game, jason-edelman.org | next |
+| Renderer | three.js built from the export: the Library, with an N64 look; the runtime inside it, firing on every change of place, the log as the save | jason-edelman.org `greenstone/3d/` | first slice |
 | Voice | a small model voicing a beast's knowings | | later |
 
 **The runtime is small on purpose.** About 320 lines, no parser, no machine
@@ -253,7 +253,42 @@ fact held twice.
     - **Limit:** reachability reads `from -> to`. A move that changes state
       only through explicit effects, with no `from`, counts as always taking.
 
+## The game runs on it (2026-12-01)
+
+Jason: "Honestly I'm imagining N64, my golden era." Then, choosing to put the runtime inside the game before the
+fighting: "That's the core of it: an evolving game world, not a perfect script."
+
+12. **The facts drew the first 3D place.** The slice at jason-edelman.org `greenstone/3d/` lays the Library out
+    from `out/deploy/world.json`:
+    - The lattice gives the walls and the neighbours.
+    - `place/tower` is I4, above, and `place/stacks` is H4, below.
+    - Each `way/library/*` gets a gate on the side facing its place.
+    - **The rules changed the design.** `way/library/tower needs tool/rope`, so the stair breaks and the rope is the
+      way up. `way/library/stacks needs tool/lantern`, so the stacks are dark.
+13. **Then the runtime went inside the game.** `dmml.mjs` is vendored unchanged, and every change of place is a
+    `custom/walking` firing: the gates, the rope, the stacks, the vault to the ash bridge.
+    - If the machines refuse, she stays where she was and is told why. One example: "There's no way from the North
+      Fields to the scar", because the scar is reached from the Rookery.
+    - An act is offered only if a copy of the world would allow it.
+    - **The log of firings is the save.** Reloading replays it onto the deployed world.
+    - **A game begins from a log as well.** The default is the spine trail's 111 firings, as dmml-hs fired them, up
+      to the hedge folk plaiting the rope. The status line (Mercy 3 of 8, the Burning: ash, autumn), the ash in the
+      air and the trees' colour are read from the facts.
+    - The JS runtime takes 0.29 ms a firing at about 1,300 facts on a server. It isn't measured on a phone yet.
+14. **The build found a disagreement between the design's prose and its facts.** The prose says "The ash bridge at K4
+    joins the Library's east gate to the foot of Tithe Hill". The facts route the east gate into the Holloway (free),
+    and reach the ash bridge from the Holloway only with the hazel pole (`way/holloway/ashbridge needs tool/pole`),
+    which the design's tool table backs ("Hazel pole ... holloway ruts"). The game follows the facts. A question for
+    Jason.
+
 ## Open
+
+- **The ash bridge (for Jason).** Is the design's prose right (the bridge joins the gate to the hill), or the facts
+  (the gate leads into the Holloway, and the bridge needs the pole)?
+- **The game's log back through dmml-hs.** Conformance runs dmml-hs's firings through the JS runtime. The reverse
+  isn't done yet: running a game's log (the save) through dmml-hs and requiring the same world.
+- **The runtime at scale.** Index the fact store (by predicate, by value), cache decoded machines, and measure on a
+  phone at ten times today's world.
 
 - **Prophecy beyond the inspector.** The waking rule is computable before
   anything ships. A checker could answer "what would wake this?" for any
