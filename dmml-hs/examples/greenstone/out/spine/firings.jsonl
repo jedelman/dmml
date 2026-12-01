@@ -146,8 +146,7 @@
 {"machine": "custom/walking", "transition": "walkBackKnowing", "params": {"who": "player/page", "here": "place/coppice", "there": "place/mistwood", "way": "way/mistwood/coppice", "path": "path/mistwood", "known": "know/page/path/mistwood"}, "fired": true}
 {"machine": "custom/walking", "transition": "walkBack", "params": {"who": "player/page", "here": "place/mistwood", "there": "place/fields", "way": "way/fields/mistwood"}, "fired": true}
 {"machine": "custom/walking", "transition": "walkBack", "params": {"who": "player/page", "here": "place/fields", "there": "place/library", "way": "way/library/fields"}, "fired": true}
-{"machine": "custom/walking", "transition": "walk", "params": {"who": "player/page", "here": "place/library", "there": "place/holloway", "way": "way/library/holloway"}, "fired": true}
-{"machine": "custom/walking", "transition": "walkWith", "params": {"who": "player/page", "here": "place/holloway", "there": "place/ashbridge", "way": "way/holloway/ashbridge", "tool": "tool/pole"}, "fired": true}
+{"machine": "custom/walking", "transition": "walk", "params": {"who": "player/page", "here": "place/library", "there": "place/ashbridge", "way": "way/library/ashbridge"}, "fired": true}
 {"machine": "fire/burning", "transition": "toAsh", "params": {}, "fired": false}
 {"machine": "fire/burning", "transition": "toEmbers", "params": {}, "fired": false}
 {"machine": "fire/burning", "transition": "toRedSky", "params": {}, "fired": false}
@@ -167,7 +166,7 @@
 {"machine": "fire/burning", "transition": "toAsh", "params": {}, "fired": false}
 {"machine": "fire/burning", "transition": "toEmbers", "params": {}, "fired": false}
 {"machine": "fire/burning", "transition": "toRedSky", "params": {}, "fired": false}
-{"machine": "custom/walking", "transition": "walk", "params": {"who": "player/page", "here": "place/hillfoot", "there": "place/hill", "way": "way/hillfoot/hill"}, "fired": true}
+{"machine": "custom/walking", "transition": "walkWith", "params": {"who": "player/page", "here": "place/hillfoot", "there": "place/hill", "way": "way/hillfoot/hill", "tool": "tool/pole"}, "fired": true}
 {"machine": "fire/burning", "transition": "toAsh", "params": {}, "fired": false}
 {"machine": "fire/burning", "transition": "toEmbers", "params": {}, "fired": false}
 {"machine": "fire/burning", "transition": "toRedSky", "params": {}, "fired": false}
@@ -201,10 +200,9 @@
 {"machine": "fire/burning", "transition": "toAsh", "params": {}, "fired": false}
 {"machine": "fire/burning", "transition": "toEmbers", "params": {}, "fired": false}
 {"machine": "fire/burning", "transition": "toRedSky", "params": {}, "fired": false}
-{"machine": "custom/walking", "transition": "walkBack", "params": {"who": "player/page", "here": "place/hill", "there": "place/hillfoot", "way": "way/hillfoot/hill"}, "fired": true}
+{"machine": "custom/walking", "transition": "walkBackWith", "params": {"who": "player/page", "here": "place/hill", "there": "place/hillfoot", "way": "way/hillfoot/hill", "tool": "tool/pole"}, "fired": true}
 {"machine": "custom/walking", "transition": "walkBack", "params": {"who": "player/page", "here": "place/hillfoot", "there": "place/ashbridge", "way": "way/ashbridge/hillfoot"}, "fired": true}
-{"machine": "custom/walking", "transition": "walkBackWith", "params": {"who": "player/page", "here": "place/ashbridge", "there": "place/holloway", "way": "way/holloway/ashbridge", "tool": "tool/pole"}, "fired": true}
-{"machine": "custom/walking", "transition": "walkBack", "params": {"who": "player/page", "here": "place/holloway", "there": "place/library", "way": "way/library/holloway"}, "fired": true}
+{"machine": "custom/walking", "transition": "walkBack", "params": {"who": "player/page", "here": "place/ashbridge", "there": "place/library", "way": "way/library/ashbridge"}, "fired": true}
 {"machine": "fire/burning", "transition": "toAsh", "params": {}, "fired": false}
 {"machine": "fire/burning", "transition": "toEmbers", "params": {}, "fired": false}
 {"machine": "fire/burning", "transition": "toRedSky", "params": {}, "fired": false}
@@ -326,7 +324,7 @@
 {"machine": "fire/burning", "transition": "toRedSky", "params": {}, "fired": false}
 {"machine": "custom/walking", "transition": "walkBackWith", "params": {"who": "player/page", "here": "place/barnloft", "there": "place/barn", "way": "way/barn/barnloft", "tool": "tool/rope"}, "fired": true}
 {"machine": "custom/walking", "transition": "walkBack", "params": {"who": "player/page", "here": "place/barn", "there": "place/hill", "way": "way/hill/barn"}, "fired": true}
-{"machine": "custom/walking", "transition": "walkBack", "params": {"who": "player/page", "here": "place/hill", "there": "place/hillfoot", "way": "way/hillfoot/hill"}, "fired": true}
+{"machine": "custom/walking", "transition": "walkBackWith", "params": {"who": "player/page", "here": "place/hill", "there": "place/hillfoot", "way": "way/hillfoot/hill", "tool": "tool/pole"}, "fired": true}
 {"machine": "custom/walking", "transition": "walkBack", "params": {"who": "player/page", "here": "place/hillfoot", "there": "place/ashbridge", "way": "way/ashbridge/hillfoot"}, "fired": true}
 {"machine": "custom/walking", "transition": "walkBackWith", "params": {"who": "player/page", "here": "place/ashbridge", "there": "place/holloway", "way": "way/holloway/ashbridge", "tool": "tool/pole"}, "fired": true}
 {"machine": "custom/walking", "transition": "walk", "params": {"who": "player/page", "here": "place/holloway", "there": "place/culvert", "way": "way/holloway/culvert"}, "fired": true}

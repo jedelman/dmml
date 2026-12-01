@@ -1,5 +1,5 @@
 {
- "source": "spine(GS) from the Greenstone world map artifact (claude-memory drafts/greenstone/world-map.html, v7), run under node on 2026-11-30",
+ "source": "spine(GS) from the Greenstone world map artifact (claude-memory drafts/greenstone/world-map.html, v8: the Buzzard holds the ash bridge), run under node on 2026-12-01",
  "steps": [
   {
    "beat": 0,
@@ -8,6 +8,7 @@
    "phase": 0,
    "pieces": 0,
    "reachable": [
+    "ashbridge",
     "barrows",
     "carr",
     "culvert",
@@ -30,6 +31,7 @@
    "phase": 0,
    "pieces": 0,
    "reachable": [
+    "ashbridge",
     "barrows",
     "carr",
     "culvert",
@@ -54,6 +56,7 @@
    "phase": 0,
    "pieces": 1,
    "reachable": [
+    "ashbridge",
     "barrows",
     "carr",
     "culvert",
@@ -81,6 +84,7 @@
    "phase": 0,
    "pieces": 1,
    "reachable": [
+    "ashbridge",
     "barrows",
     "carr",
     "coppice",
@@ -111,7 +115,6 @@
    "pieces": 1,
    "reachable": [
     "ashbridge",
-    "barn",
     "barrowhalls",
     "barrows",
     "carr",
@@ -120,14 +123,11 @@
     "fields",
     "glow",
     "hedge",
-    "hill",
-    "hillfoot",
     "holloway",
     "lammas",
     "library",
     "mill",
     "mistwood",
-    "ridge",
     "rookery",
     "stacks",
     "underhedge"

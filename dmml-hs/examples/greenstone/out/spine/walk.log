@@ -5,7 +5,7 @@
     rue tells page fact/grubbing
     tamsin tells page fact/tamsinhearths
     wend tells page fact/hedgeolder
-    reach 0 (The page wakes in the Library): 11 places, same as the explorer
+    reach 0 (The page wakes in the Library): 12 places, same as the explorer
   glow-worms in the barrow meadow
     page goes to place/fields
     page sees detail/hareforms
@@ -15,18 +15,18 @@
     page puts together fact/signposts (learn)
     page goes to place/glow (3 ways)
     page takes tool/lantern
-    reach 1 (Glow-worms in the barrow meadow): 12 places, same as the explorer
+    reach 1 (Glow-worms in the barrow meadow): 13 places, same as the explorer
   Gnaw at the mill
     page goes to place/mill (5 ways)
     page beats captain/gnaw
     page takes tool/billhook
     page takes piece/gnaw
-    reach 2 (Gnaw falls at the mill): 14 places, same as the explorer
+    reach 2 (Gnaw falls at the mill): 15 places, same as the explorer
   a book in the stacks
     page goes to place/stacks (2 ways)
     page sees book/mistwood
     page puts together path/mistwood (learn)
-    reach 3 (A book returned to the Library): 15 places, same as the explorer
+    reach 3 (A book returned to the Library): 16 places, same as the explorer
   the hedge, and a pole from the coppice
     page goes to place/lammas (3 ways)
     page cuts open way/lammas/mistwood
@@ -46,9 +46,9 @@
     page sees detail/sleepingwood
     page puts together fact/waking (learn)
     page takes tool/pole
-    reach 4 (A hazel pole from the coppice): 21 places, same as the explorer
+    reach 4 (A hazel pole from the coppice): 17 places, same as the explorer
   the Buzzard on the ash bridge, and Tithe Hill
-    page goes to place/ashbridge (5 ways)
+    page goes to place/ashbridge (4 ways)
     page beats captain/buzzard
     page takes piece/buzzard
     page goes to place/hillfoot
@@ -66,7 +66,7 @@
     page puts together fact/staddlepurpose (learn)
     page puts together fact/fearedmice (learn)
     page sees detail/granarywell
-    page goes to place/library (4 ways)
+    page goes to place/library (3 ways)
     page brings piece/gnaw home: Mercy has 1 of 8
     page brings piece/buzzard home: Mercy has 2 of 8
     the Burning turns: Ash

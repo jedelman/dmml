@@ -54,8 +54,9 @@ Facts:
   captain/brackwater . state = standing
   captain/buzzard . a = kind/beast
   captain/buzzard . at = place/ashbridge
+  captain/buzzard . beaten = status/yes
   captain/buzzard . source = source/design
-  captain/buzzard . state = standing
+  captain/buzzard . state = beaten
   captain/gnaw . a = kind/beast
   captain/gnaw . at = place/mill
   captain/gnaw . beaten = status/yes
@@ -533,7 +534,7 @@ Facts:
   path/mistwood . name = "the path through the Mistwood"
   piece/brackwater . heldBy = captain/brackwater
   piece/brackwater . isPiece = status/yes
-  piece/buzzard . heldBy = captain/buzzard
+  piece/buzzard . at = place/ashbridge
   piece/buzzard . isPiece = status/yes
   piece/gnaw . at = place/mill
   piece/gnaw . isPiece = status/yes
@@ -1190,8 +1191,8 @@ Facts:
   way/hillfoot/burning . source = source/design
   way/hillfoot/burning . to = place/burning
   way/hillfoot/hill . a = kind/way
-  way/hillfoot/hill . free = status/yes
   way/hillfoot/hill . from = place/hillfoot
+  way/hillfoot/hill . needs = tool/pole
   way/hillfoot/hill . passable = status/yes
   way/hillfoot/hill . source = source/design
   way/hillfoot/hill . to = place/hill
@@ -1215,6 +1216,12 @@ Facts:
   way/lammas/mistwood . source = source/design
   way/lammas/mistwood . state = sealed
   way/lammas/mistwood . to = place/mistwood
+  way/library/ashbridge . a = kind/way
+  way/library/ashbridge . free = status/yes
+  way/library/ashbridge . from = place/library
+  way/library/ashbridge . passable = status/yes
+  way/library/ashbridge . source = source/design
+  way/library/ashbridge . to = place/ashbridge
   way/library/fields . a = kind/way
   way/library/fields . free = status/yes
   way/library/fields . from = place/library

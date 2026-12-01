@@ -12,3 +12,4 @@ machine captain/buzzard
     assert self `beaten` status/yes
     retract piece/buzzard `heldBy` self
     assert piece/buzzard `at` $place
+    assert way/ashbridge/hillfoot `passable` status/yes

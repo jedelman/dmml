@@ -1,6 +1,6 @@
 commit see
   declare relation holder
   declare relation of
-  know/page/detail/delvingslines `holder` player/page
-  know/page/detail/delvingslines `of` detail/delvingslines
+  know/page/detail/potheap `holder` player/page
+  know/page/detail/potheap `of` detail/potheap
 
