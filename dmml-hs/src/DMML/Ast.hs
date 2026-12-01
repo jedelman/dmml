@@ -341,6 +341,10 @@ data PatternTerm
 --   A fact is consumed once, so no two grafts draw the same N; a name that
 --   is somehow already live is refused, never reused.
 -- * Lineage is facts: @child `rootstock` A@ and @child `scion` B@.
+-- * Straight dormancy (same day, Jason: "Let's take straight dormancy, no
+--   need for chance. Lets us do prophecies"): only what the child can reach
+--   takes. The rest sleeps on the child ('DMML.MachineFacts.encodeDormant'),
+--   is inherited, and wakes when a later graft brings a way into its state.
 --
 -- It resolves to a 'DMML.Fire.ResolvedSpawn' plus those facts. A graft's
 -- parents are dynamic, so 'DMML.SpawnCycles' cannot statically follow it

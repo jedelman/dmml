@@ -48,6 +48,7 @@ svg text{font:12px Inter,system-ui,sans-serif;fill:var(--ink);paint-order:stroke
 .list{max-height:460px;overflow:auto;border-top:1px solid var(--rule);font-size:13px}
 .list div{padding:5px 0;border-bottom:1px solid var(--rule);overflow-wrap:anywhere}
 .list .chg{background:color-mix(in srgb,var(--fire) 10%,transparent)}
+.list .sleep{display:block;padding:2px 0 0 14px;color:var(--why)}
 .list .who{font-weight:600;padding-top:10px;border-bottom:0}
 .muted{color:var(--soft)}
 .row{display:flex;gap:8px;align-items:center;margin-bottom:8px;flex-wrap:wrap}
@@ -219,9 +220,25 @@ function renderKnows(w) {
     const how = atStart.has(k) ? "from the start" : from === of ? "put together" : from && w.one(from, "a") === "kind/beast" ? "told by " + from.split("/")[1] : "seen";
     return `<div class="${JSON.stringify(prev.facts.get(key(k, "of"))) !== JSON.stringify(w.facts.get(key(k, "of"))) ? "chg" : ""}">${esc(of)} <span class="muted">${esc(how)}</span></div>`; }).join("")).join("") : '<div class="muted">No one holds any knowing in this world.</div>';
 }
+// A grafted machine's lineage, and its sleeping moves with their prophecy:
+// nothing in heredity is random, so what would wake each one is known now.
 function renderMachines(w) {
   const ms = [...w.known().values()].sort((a, b) => a.node < b.node ? -1 : 1);
-  $("machines").innerHTML = ms.map((m) => `<div>${esc(m.node)} <span class="muted">${esc(w.one(m.node, "state") ?? "")}${w.machines.has(m.node) ? "" : " · as facts"} · ${m.transitions.length} transition${m.transitions.length === 1 ? "" : "s"}</span></div>`).join("");
+  $("machines").innerHTML = ms.map((m) => {
+    const root = w.one(m.node, "rootstock"), scion = w.one(m.node, "scion"), d = w.dormant(m.node);
+    // A sleeping move wakes when a later graft brings a way into its state,
+    // or into any sleeping state that leads there by sleeping moves.
+    const sleeping = d.transitions.map((t) => {
+      const into = [t.from];
+      for (let grew = true; grew;) {
+        grew = false;
+        for (const o of d.transitions) if (o.from !== undefined && into.includes(o.to) && !into.includes(o.from)) { into.push(o.from); grew = true; }
+      }
+      const states = into.map(esc).join(" or ");
+      return `<span class="sleep">sleeping: ${esc(t.ident)} <span class="muted">· wakes when a graft brings a way into ${states}</span></span>`;
+    }).join("");
+    return `<div>${esc(m.node)} <span class="muted">${esc(w.one(m.node, "state") ?? "")}${w.machines.has(m.node) ? "" : " · as facts"} · ${m.transitions.length} transition${m.transitions.length === 1 ? "" : "s"}${root ? ` · from ${esc(root)} and ${esc(scion)}` : ""}</span>${sleeping}</div>`;
+  }).join("");
 }
 
 async function load(id) {

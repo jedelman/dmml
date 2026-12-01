@@ -224,12 +224,41 @@ fact held twice.
 
     The `graft` case covers all of this; 11 mutations of the JavaScript graft
     were all caught, and the old copy-graft form is retired.
+11. **Straight dormancy, and prophecy (2026-12-01).** Jason: "One thing that's
+    interesting to consider is a partial graft, where not every submachine
+    takes; but then we're getting into heredity." Then: "Let's take straight
+    dormancy, no need for chance. Lets us do prophecies."
+    - **A graft takes only what the child can reach.** The rootstock's own
+      moves always take. Every other move takes when it has no `from`, or its
+      `from` is a state the rootstock has or a taken move leads to. This
+      repeats until nothing new takes. It's the horticulture rule: a scion
+      takes where it meets compatible stock.
+    - **What can't connect sleeps.** The child holds the rest through
+      `hasDormantState` and `hasDormantTransition`, encoded like any machine.
+      Firing, guards and the gate read only `hasState` and `hasTransition`, so
+      a sleeping move is inert by construction: firing it is `not-declared`.
+    - **Sleeping moves are inherited** from both parents, and a later graft
+      can wake them. In the case, the owl's `hunt` sleeps in `hawkFoxOwl/3`.
+      It wakes in `hawkFoxOwlJay/6` because the jay brings `alight` (resting
+      to perched), and also in `jayHawkFoxOwl/7`, where the jay is the
+      rootstock. `owlFox/5` carries the fox's `sneak` and `settle` asleep.
+    - **Prophecy.** Nothing is random, so what would wake each sleeping move
+      is known now. A move wakes when a graft brings a way into its state, or
+      into any sleeping state that leads there by sleeping moves. The
+      inspector's machines panel shows each grafted machine's lineage and each
+      sleeping move with its prophecy, e.g. "sleeping: hunt · wakes when a
+      graft brings a way into perched".
+    - **Checks:** 9 mutations of the dormancy logic, all caught, and both
+      runtimes agree on all 27 of the case's firings.
+    - **Limit:** reachability reads `from -> to`. A move that changes state
+      only through explicit effects, with no `from`, counts as always taking.
 
 ## Open
 
-- **Graftable parents.** A union only connects through states the parents
-  share. Should DMML say which states are shared (a lexicon of lifecycles),
-  or report the moves a child can never reach when it's made?
+- **Prophecy beyond the inspector.** The waking rule is computable before
+  anything ships. A checker could answer "what would wake this?" for any
+  world. It could also answer the reverse: which existing machine, grafted
+  in, fulfils a prophecy.
 
 - **The planner in JavaScript:** routes, the knowing cascade, ambient machines.
   Conformance should run from intents, not just firings, so the browser can
