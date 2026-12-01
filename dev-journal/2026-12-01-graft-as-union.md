@@ -75,3 +75,43 @@ The `graft` case in `examples/greenstone/engine/semantics.py`:
   of all 13 cases and the three Greenstone trails.
 - 11 mutations of the JavaScript graft, all caught.
 - CI's demos and the four Fire and machine-facts self-tests pass.
+
+## Later the same day: straight dormancy
+
+Jason: "One thing that's interesting to consider is a partial graft, where not
+every submachine takes; but then we're getting into heredity." I suggested the
+owl finding and partial grafts were one thing: in horticulture a scion takes
+only where it meets compatible stock. Jason: "Let's take straight dormancy, no
+need for chance. Lets us do prophecies."
+
+**What changed:**
+- **What takes.** A graft takes only what the child can reach. The
+  rootstock's live moves always take. Any other move (the rootstock's dormant
+  ones, the scion's live and dormant ones) takes when it has no `from`, or its
+  `from` is a rootstock state or the target of a taken move, to a fixpoint.
+- **What sleeps.** The rest is held through `hasDormantState` and
+  `hasDormantTransition` (`DMML.MachineFacts.encodeDormant`). `decodeMachine`
+  never reads them, so a sleeping move can't fire, be guarded on or reach the
+  gate. A later graft reads them with `decodeDormantFromSnapshot`.
+- **The case.**
+  - The owl's `hunt` sleeps in `hawkFoxOwl/3`; firing it is `not-declared`.
+  - It wakes in `hawkFoxOwlJay/6`, because the jay's `alight` brings resting
+    to perched. It also wakes in `jayHawkFoxOwl/7`, with the jay as rootstock.
+  - `owlFox/5` sleeps the fox's `sneak` and `settle`.
+- **Prophecy.** Nothing is random, so what would wake a sleeping move is
+  decidable now: a way into its state, or into any sleeping state that leads
+  there by sleeping moves. The world inspector shows it next to each sleeping
+  move. Its first draft said "sneak wakes after settle; settle after sneak",
+  which is circular. The two form a cycle, and a way into either state wakes
+  both; the prophecy now names every such state.
+
+**Checks:**
+- Both runtimes agree on all 27 firings of the case.
+- 9 mutations of the dormancy logic were all caught: everything takes, one
+  pass only, the closure ignoring taken moves, either parent's dormant genes
+  not inherited, dormant genes never written, written as live, dormant states
+  made live, a from-less move going dormant.
+- With the 11 union mutations, that's 20 for graft.
+
+**Limit:** reachability reads `from -> to` only. A move that changes state
+through explicit effects with no `from` counts as always taking.

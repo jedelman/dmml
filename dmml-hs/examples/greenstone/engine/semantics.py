@@ -102,13 +102,16 @@ CASES = {
     # Graft as union (Jason, 2026-12-01): "A hawk can't sneak and a fox can't
     # fly, but a hawk-fox can sneak and fly." Each child is named for its
     # lineage with a number drawn from pool/graft. Shared state names
-    # (resting) are what let the parents' moves reach each other; the owl
-    # shares none, so a hawk-fox-owl can never hunt.
+    # (resting) are what let the parents' moves reach each other. With
+    # straight dormancy ("Lets us do prophecies"), what can't connect doesn't
+    # take: the owl's hunt sleeps in the hawk-fox-owl, and wakes in its child
+    # by the jay, who brings a way to perch.
     "graft": (
-        ['commit setup\n  declare relation state\n  declare attribute next\n  declare relation note\n  breeder/one `state` working\n  beast/hawk `state` resting\n  beast/fox `state` resting\n  pool/graft . next = 1\n  foxOwl/5 `note` thing/taken\n'],
+        ['commit setup\n  declare relation state\n  declare attribute next\n  declare relation note\n  breeder/one `state` working\n  beast/hawk `state` resting\n  beast/fox `state` resting\n  beast/jay `state` resting\n  pool/graft . next = 1\n  foxOwl/5 `note` thing/taken\n'],
         ['machine beast/hawk\n  states\n    resting\n    flying\n\n  transition fly()\n    resting -> flying\n    retract resting\n    assert flying\n\n  transition settle()\n    flying -> resting\n    retract flying\n    assert resting\n\n  transition call()\n    assert self `calls` sound/cry\n',
          'machine beast/fox\n  states\n    resting\n    sneaking\n\n  transition sneak()\n    resting -> sneaking\n    retract resting\n    assert sneaking\n\n  transition settle()\n    sneaking -> resting\n    retract sneaking\n    assert resting\n\n  transition call()\n    assert self `calls` sound/cry\n',
          'machine beast/owl\n  states\n    perched\n    hunting\n\n  transition hunt()\n    perched -> hunting\n    retract perched\n    assert hunting\n',
+         'machine beast/jay\n  states\n    resting\n    perched\n\n  transition alight()\n    resting -> perched\n    retract resting\n    assert perched\n\n  transition hop()\n    perched -> resting\n    retract perched\n    assert resting\n',
          'machine breeder/one\n  states\n    working\n\n  transition breed(a, b)\n    graft $a with $b\n\n  transition breedTwice(a, b)\n    graft $a with $b\n    graft $b with $a\n'],
         [("breeder/one", "breed", {"a": "beast/hawk", "b": "beast/nothing"}),
          ("breeder/one", "breed", {"a": "beast/hawk", "b": "beast/fox"}),
@@ -128,6 +131,14 @@ CASES = {
          ("breeder/one", "breed", {"a": "beast/fox", "b": "beast/owl"}),
          ("breeder/one", "breed", {"a": "beast/owl", "b": "beast/fox"}),
          ("owlFox/5", "sneak", {}),
+         ("breeder/one", "breed", {"a": "hawkFoxOwl/3", "b": "beast/jay"}),
+         ("hawkFoxOwlJay/6", "settleFox", {}),
+         ("hawkFoxOwlJay/6", "alight", {}),
+         ("hawkFoxOwlJay/6", "hunt", {}),
+         ("breeder/one", "breed", {"a": "beast/jay", "b": "hawkFoxOwl/3"}),
+         ("jayHawkFoxOwl/7", "hunt", {}),
+         ("jayHawkFoxOwl/7", "alight", {}),
+         ("jayHawkFoxOwl/7", "hunt", {}),
          ("breeder/one", "breedTwice", {"a": "beast/hawk", "b": "beast/fox"})],
     ),
     "gate-covers-spawned-machines": (

@@ -424,9 +424,16 @@ $target from $source`, is retired and no longer parses.
 - Only one graft per transition. The transition can't name the child in its
   other effects; a later transition gets the name as a `$param`. The planner
   reads the name from the fired output's `machine` block.
-- **Union only connects through shared state names.** If the parents share no
-  state, the child carries moves it can never reach. Give graftable parents a
-  common state such as `resting`.
+- **A move takes only if the child can reach it.** That means it has no
+  `from`, or its `from` is a rootstock state or the target of a taken move.
+- **Everything else goes dormant.** It's held via `hasDormantState` and
+  `hasDormantTransition`. Firing a dormant move is `not-declared`, not
+  `blocked`. Dormant moves are inherited, and a later graft that supplies a
+  way into their state wakes them.
+- **Union only connects through shared state names.** Give graftable parents
+  a common state, such as `resting`, or their moves will sleep.
+- Reachability reads `from -> to` only. A move with no `from` always takes,
+  even if its effects change state.
 - `fire-transition` fires a grafted child by its node instead of a file.
 
 ## Practical checklist before trusting generated DMML content

@@ -332,8 +332,11 @@ The run makes 1,206 `fire-transition` calls and takes about a minute.
   fox can't fly, but a hawk-fox can sneak and fly." `graft $a with $b` makes a
   new machine named for its lineage with a number drawn from a pool fact
   (`hawkFox/1`). Because the pool is consumed once, no two grafts share a
-  name. The `graft` semantics case is the hawk, the fox and the owl. See
-  finding 10.
+  name. What the child can't reach sleeps, inherited, until a later graft
+  wakes it ("straight dormancy, no need for chance. Lets us do prophecies"):
+  the owl's hunt sleeps in the hawk-fox-owl and wakes when the jay brings a
+  way to perch. The `graft` semantics case is the hawk, the fox, the owl and
+  the jay. See findings 10 and 11.
 - **OR as several transitions works well.** It also gives the trails their
   differences.
 

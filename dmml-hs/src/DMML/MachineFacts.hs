@@ -70,8 +70,10 @@
 -- of what order the facts themselves were read in.
 module DMML.MachineFacts
   ( encodeMachine
+  , encodeDormant
   , decodeMachine
   , decodeMachineFromSnapshot
+  , decodeDormantFromSnapshot
   , snapshotToFacts
   , machineNodesInSnapshot
   , candidateTransitions
@@ -424,6 +426,42 @@ snapshotToFacts snap =
     -- 'DMML.Materialize.alternativeValues' avoids a second import just
     -- for a one-line drop of the (Maybe StrongRef) column.
     dedupValues (Alternatives xs) = [(label, v) | (label, _ref, v) <- xs]
+
+-- | A grafted machine's dormant genes (2026-12-01, Jason: "Let's take
+-- straight dormancy, no need for chance. Lets us do prophecies"): the
+-- states and transitions a graft carried that didn't take, because nothing
+-- in the child reaches them. They're encoded exactly as 'encodeMachine'
+-- encodes a machine, except that the machine node holds them through
+-- @hasDormantState@ and @hasDormantTransition@. 'decodeMachine' reads only
+-- @hasState@ and @hasTransition@, so a dormant transition can never fire,
+-- be guarded on or reach the gate: it is inert by construction. A later
+-- graft reads it back with 'decodeDormantFromSnapshot' and may wake it.
+encodeDormant :: MachineStmt -> [FactStmt]
+encodeDormant m = map rename (encodeMachine m)
+  where
+    rename f
+      | factSubject f == machineNode m, PredIdent "hasState" <- factPredicate f = f {factPredicate = PredIdent "hasDormantState"}
+      | factSubject f == machineNode m, PredIdent "hasTransition" <- factPredicate f = f {factPredicate = PredIdent "hasDormantTransition"}
+      | otherwise = f
+
+-- | The dormant states and transitions @mNode@ carries, decoded the way
+-- 'decodeMachineFromSnapshot' decodes its live ones. A machine with none
+-- (every locked machine, and any child whose graft took whole) gives two
+-- empty lists.
+decodeDormantFromSnapshot :: NodeRef -> WorldSnapshot -> ([StateDecl], [TransitionDecl])
+decodeDormantFromSnapshot mNode snap =
+  case decodeMachine mNode (concatMap swap (snapshotToFacts snap)) of
+    Right m -> (machineStates m, machineTransitions m)
+    Left _ -> ([], [])
+  where
+    swap f
+      | factSubject f /= mNode = [f]
+      | otherwise = case factPredicate f of
+          PredIdent "hasState" -> []
+          PredIdent "hasTransition" -> []
+          PredIdent "hasDormantState" -> [f {factPredicate = PredIdent "hasState"}]
+          PredIdent "hasDormantTransition" -> [f {factPredicate = PredIdent "hasTransition"}]
+          _ -> [f]
 
 -- | The real phase-2 entry point: decodes @mNode@\'s structure from
 -- whatever a real 'WorldSnapshot' currently holds about it (and its

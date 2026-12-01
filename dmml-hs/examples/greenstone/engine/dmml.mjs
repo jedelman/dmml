@@ -26,7 +26,10 @@
 //   graft     DMML.Fire.graftUnion (2026-12-01): `graft A with B` makes a new
 //             machine, the union of both, named for its lineage with a number
 //             drawn from pool/graft (hawkFox/7). Jason: "A hawk can't sneak
-//             and a fox can't fly, but a hawk-fox can sneak and fly."
+//             and a fox can't fly, but a hawk-fox can sneak and fly." What
+//             the child can't reach stays dormant (hasDormantState,
+//             hasDormantTransition), inert until a later graft wakes it:
+//             "straight dormancy, no need for chance. Lets us do prophecies."
 // conformance.mjs holds it to dmml-hs on every firing of every trail.
 
 const key = (s, p) => s + "\u0000" + p;
@@ -37,7 +40,10 @@ const termFrom = (x) => x === "self" ? { kind: "self" } : x.startsWith("$") ? { 
   : x.startsWith("node:") ? { kind: "node", value: x.slice(5) } : { kind: "var", value: x.startsWith("var:") ? x.slice(4) : x };
 
 // DMML.MachineFacts.encodeMachine, fact for fact and in the same order.
-export function encodeMachine(m) {
+// With dormant, DMML.MachineFacts.encodeDormant: the same facts, held by the
+// machine node through hasDormantState and hasDormantTransition.
+export function encodeMachine(m, dormant = false) {
+  const [HS, HT] = dormant ? ["hasDormantState", "hasDormantTransition"] : ["hasState", "hasTransition"];
   const out = [], N = (x) => ({ node: x }), S = (x) => ({ str: x }), I = (x) => ({ num: String(x) }), B = (x) => ({ bool: x });
   const hops = (owner, hs) => hs.forEach((h, hi) => {
     const hn = `${owner}/h/${hi}`;
@@ -49,10 +55,10 @@ export function encodeMachine(m) {
     else if (v.kind === "number") out.push([en, "effectValueKind", S("number")], [en, "effectValueText", S(v.value)]);
     else out.push([en, "effectValueKind", S("bool")], [en, "effectValueText", S(v.value ? "true" : "false")]);
   };
-  for (const st of m.states) out.push([m.node, "hasState", N(`${m.node}/st/${st.ident}`)], [`${m.node}/st/${st.ident}`, "stateName", S(st.ident)]);
+  for (const st of m.states) out.push([m.node, HS, N(`${m.node}/st/${st.ident}`)], [`${m.node}/st/${st.ident}`, "stateName", S(st.ident)]);
   for (const t of m.transitions) {
     const tn = `${m.node}/tr/${t.ident}`;
-    out.push([m.node, "hasTransition", N(tn)], [tn, "transitionName", S(t.ident)]);
+    out.push([m.node, HT, N(tn)], [tn, "transitionName", S(t.ident)]);
     if (t.from !== undefined) out.push([tn, "fromState", N(`${m.node}/st/${t.from}`)]);
     if (t.to !== undefined) out.push([tn, "toState", N(`${m.node}/st/${t.to}`)]);
     for (const p of t.params) out.push([tn, "hasParam", N(`${tn}/p/${p}`)], [`${tn}/p/${p}`, "paramName", S(p)]);
@@ -82,25 +88,44 @@ const upperFirst = (w) => (w ? w[0].toUpperCase() + w.slice(1) : w);
 const letter = (c) => c !== undefined && /[A-Za-z]/.test(c);
 const byIdent = (a, b) => (a.ident < b.ident ? -1 : a.ident > b.ident ? 1 : 0);
 
-// DMML.Fire.graftUnion: the rootstock's states and transitions, then the
-// scion's. Same-named states are one state. A same-named scion transition is
-// dropped when it's the same move (equal machine facts), otherwise renamed:
-// the name plus the scion's word, plus the pool number until it's free.
-function graftUnion(node, r, s, scionWord, n) {
+// DMML.Fire.graftUnion, with straight dormancy. The rootstock's live states
+// and transitions always take. Everything else is a candidate: the
+// rootstock's dormant genes, then the scion's live and dormant ones (renamed
+// by lineage, or dropped as the same move, against the rootstock's). A
+// candidate takes when the child can reach it: no `from`, or a `from` the
+// rootstock has or a taken move leads to, until nothing new takes. The rest
+// stays dormant. Returns [live, dormant].
+function graftUnion(node, [r, rd], [s, sd], scionWord, n) {
   const canon = (t) => encodeMachine({ node: "x", states: [], transitions: [{ ...t, ident: "x" }] }).map((f) => JSON.stringify(f)).sort().join("\n");
-  const taken = new Set([...r.transitions, ...s.transitions].map((t) => t.ident));
-  const transitions = [...r.transitions];
-  for (const t of [...s.transitions].sort(byIdent)) {
-    const twin = r.transitions.find((x) => x.ident === t.ident);
-    if (!twin) { transitions.push(t); continue; }
+  const rootNames = r.states.map((x) => x.ident);
+  const rootTs = [...r.transitions, ...rd.transitions];
+  const names = new Set([...rootTs, ...s.transitions, ...sd.transitions].map((t) => t.ident));
+  const scionTs = [];
+  for (const t of [...s.transitions, ...sd.transitions].sort(byIdent)) {
+    const twin = rootTs.find((x) => x.ident === t.ident);
+    if (!twin) { scionTs.push(t); continue; }
     if (canon(twin) === canon(t)) continue;
     let id = t.ident + upperFirst(scionWord);
-    while (taken.has(id)) id += n;
-    taken.add(id);
-    transitions.push({ ...t, ident: id });
+    while (names.has(id)) id += n;
+    names.add(id);
+    scionTs.push({ ...t, ident: id });
   }
-  const states = [...r.states, ...s.states.filter((st) => !r.states.some((x) => x.ident === st.ident))];
-  return structuredClone({ node, states, transitions });
+  const reach = [...rootNames], taken = [];
+  let rest = [...rd.transitions, ...scionTs];
+  for (;;) {
+    const ok = (t) => t.from === undefined || reach.includes(t.from);
+    const now = rest.filter(ok);
+    if (!now.length) break;
+    rest = rest.filter((t) => !ok(t));
+    for (const t of now) if (t.to !== undefined && !reach.includes(t.to)) reach.push(t.to);
+    taken.push(...now);
+  }
+  const uniq = (xs) => xs.filter((st, i) => xs.findIndex((y) => y.ident === st.ident) === i);
+  const cand = [...rd.states, ...s.states, ...sd.states].filter((st) => !rootNames.includes(st.ident));
+  return structuredClone([
+    { node, states: [...r.states, ...uniq(cand.filter((st) => reach.includes(st.ident)))], transitions: [...r.transitions, ...taken] },
+    { node, states: uniq(cand.filter((st) => !reach.includes(st.ident))), transitions: rest },
+  ]);
 }
 
 export class World {
@@ -122,7 +147,8 @@ export class World {
 
   // DMML.MachineFacts.decodeMachine over the live facts. Values come newest
   // first, as dmml-hs's index holds them; a single field takes the first.
-  decode(node, facts = this.facts) {
+  decode(node, facts = this.facts, dormant = false) {
+    const [HS, HT] = dormant ? ["hasDormantState", "hasDormantTransition"] : ["hasState", "hasTransition"];
     const many = (s, p) => [...(facts.get(key(s, p)) || [])].reverse();
     const nodes = (s, p) => many(s, p).filter((v) => v.node !== undefined).map((v) => v.node);
     const one = (s, p, field) => {
@@ -136,13 +162,13 @@ export class World {
       const kind = one(en, "effectValueKind", "str"), text = one(en, "effectValueText", "str");
       return kind === "term" ? termFrom(text) : kind === "string" ? { kind: "str", value: text } : kind === "number" ? { kind: "number", value: text } : { kind: "boolean", value: text === "true" };
     };
-    const stateNodes = nodes(node, "hasState");
-    if (stateNodes.length === 0) throw new DecodeError(`missing ${node} . hasState`);
+    const stateNodes = nodes(node, HS);
+    if (stateNodes.length === 0) throw new DecodeError(`missing ${node} . ${HS}`);
     const lastSeg = (n) => n.split("/").pop();
     return {
       node,
       states: stateNodes.map((sn) => ({ ident: one(sn, "stateName", "str") })),
-      transitions: nodes(node, "hasTransition").map((tn) => {
+      transitions: nodes(node, HT).map((tn) => {
         const from = nodes(tn, "fromState")[0], to = nodes(tn, "toState")[0];
         return {
           ident: one(tn, "transitionName", "str"),
@@ -175,6 +201,15 @@ export class World {
     }
     for (const [n, m] of this.machines) out.set(n, m);
     return out;
+  }
+
+  // A machine's dormant genes (DMML.MachineFacts.decodeDormantFromSnapshot):
+  // none for a locked machine or a graft that took whole.
+  dormant(node, facts = this.facts) {
+    try { return this.decode(node, facts, true); } catch (e) {
+      if (e instanceof DecodeError) return { node, states: [], transitions: [] };
+      throw e;
+    }
   }
 
   values(s, p) {
@@ -280,7 +315,7 @@ export class World {
     if (!guards.every((g) => this.#guard(this.facts, g, ctx))) return { fired: false, reason: "blocked" };
     if (t.effects.filter((e) => e.kind === "graft").length > 1) return { fired: false, reason: "graft-twice" };
     try {
-      const retracts = [], asserts = [], spawned = [];
+      const retracts = [], asserts = [], spawned = [], sleeping = [];
       for (const e of t.effects) {
         if (e.kind === "assert") {
           const s = this.#resolve(e.subject, ctx);
@@ -318,7 +353,9 @@ export class World {
             { subj: name, pred: "rootstock", val: { node: a } }, { subj: name, pred: "scion", val: { node: b } });
           const st = this.values(a, "state");
           if (st.length === 1) asserts.push({ subj: name, pred: "state", val: st[0] });
-          spawned.push(graftUnion(name, ra, rb, scionWord, String(n)));
+          const [live, dormant] = graftUnion(name, [ra, this.dormant(a)], [rb, this.dormant(b)], scionWord, String(n));
+          spawned.push(live);
+          if (dormant.states.length || dormant.transitions.length) sleeping.push(dormant);
         } else {
           throw new Refusal("unsupported", `effect kind ${e.kind}`);
         }
@@ -335,6 +372,7 @@ export class World {
       // As fire-transition renders it: the facts commit, then each spawned
       // or grafted machine's encoded facts, one by one.
       for (const s of spawned) for (const [fs, fp, fv] of encodeMachine(s)) this.#add(after, fs, fp, fv);
+      for (const d of sleeping) for (const [fs, fp, fv] of encodeMachine(d, true)) this.#add(after, fs, fp, fv);
       this.facts = after;
       return { fired: true, retracts, asserts, spawned: spawned.map((s) => s.node) };
     } catch (err) {

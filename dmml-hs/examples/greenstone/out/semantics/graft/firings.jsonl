@@ -10,10 +10,18 @@
 {"machine": "hawkFox/1", "transition": "callFox", "params": {}, "fired": false, "reason": "not-declared"}
 {"machine": "breeder/one", "transition": "breed", "params": {"a": "beast/hawk", "b": "beast/fox"}, "fired": true}
 {"machine": "breeder/one", "transition": "breed", "params": {"a": "hawkFox/1", "b": "beast/owl"}, "fired": true}
-{"machine": "hawkFoxOwl/3", "transition": "hunt", "params": {}, "fired": false, "reason": "blocked"}
+{"machine": "hawkFoxOwl/3", "transition": "hunt", "params": {}, "fired": false, "reason": "not-declared"}
 {"machine": "hawkFoxOwl/3", "transition": "sneak", "params": {}, "fired": true}
 {"machine": "breeder/one", "transition": "breed", "params": {"a": "beast/hawk", "b": "beast/hawk"}, "fired": true}
 {"machine": "breeder/one", "transition": "breed", "params": {"a": "beast/fox", "b": "beast/owl"}, "fired": false, "reason": "graft-name-taken"}
 {"machine": "breeder/one", "transition": "breed", "params": {"a": "beast/owl", "b": "beast/fox"}, "fired": true}
-{"machine": "owlFox/5", "transition": "sneak", "params": {}, "fired": false, "reason": "blocked"}
+{"machine": "owlFox/5", "transition": "sneak", "params": {}, "fired": false, "reason": "not-declared"}
+{"machine": "breeder/one", "transition": "breed", "params": {"a": "hawkFoxOwl/3", "b": "beast/jay"}, "fired": true}
+{"machine": "hawkFoxOwlJay/6", "transition": "settleFox", "params": {}, "fired": true}
+{"machine": "hawkFoxOwlJay/6", "transition": "alight", "params": {}, "fired": true}
+{"machine": "hawkFoxOwlJay/6", "transition": "hunt", "params": {}, "fired": true}
+{"machine": "breeder/one", "transition": "breed", "params": {"a": "beast/jay", "b": "hawkFoxOwl/3"}, "fired": true}
+{"machine": "jayHawkFoxOwl/7", "transition": "hunt", "params": {}, "fired": false, "reason": "blocked"}
+{"machine": "jayHawkFoxOwl/7", "transition": "alight", "params": {}, "fired": true}
+{"machine": "jayHawkFoxOwl/7", "transition": "hunt", "params": {}, "fired": true}
 {"machine": "breeder/one", "transition": "breedTwice", "params": {"a": "beast/hawk", "b": "beast/fox"}, "fired": false, "reason": "graft-twice"}

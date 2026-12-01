@@ -69,7 +69,7 @@ import Data.Text (Text)
 import qualified Data.Text as T
 
 import DMML.Ast
-import DMML.MachineFacts (DecodeError, decodeMachineFromSnapshot, encodeMachine)
+import DMML.MachineFacts (DecodeError, decodeDormantFromSnapshot, decodeMachineFromSnapshot, encodeDormant, encodeMachine)
 import DMML.Guard (EvalContext (..), mayFire, resolveTerm)
 import DMML.Materialize (WorldSnapshot (..), applyCommit, currentValueWithProvenance)
 import DMML.Retroconsistency (BrokenGuard (..), GateResult (..), gateConsistentTree)
@@ -130,6 +130,11 @@ data ResolvedEffect
     -- itself; always spawn onto a freshly-minted node, never a reused
     -- one.
     ResolvedSpawn MachineStmt
+  | -- | A graft's dormant genes: the states and transitions it carried that
+    -- didn't take, held on the child's node (see
+    -- 'DMML.MachineFacts.encodeDormant'). Like a spawn, it asserts no
+    -- ordinary fact for the gate; it renders as the same one-fact commits.
+    ResolvedDormant MachineStmt
   deriving (Eq, Show)
 
 data FireError
@@ -254,6 +259,7 @@ fireTransition machines machine ident ctx snap =
       pure effects
   where
     isFactEffect ResolvedSpawn {} = False
+    isFactEffect ResolvedDormant {} = False
     isFactEffect _ = True
 
 -- | Phase 2 of "machines and facts, unified": fires a transition on a
@@ -393,7 +399,9 @@ resolveOneEffect machines ctx snap eff@(EffectGraft rootTerm scionTerm) = do
       seed = case currentValueWithProvenance (rootText, "state") snap of
         [(_, _, v)] -> [assertF childText "state" v]
         _ -> []
-      child = graftUnion (NodeRef (T.splitOn "/" childText)) scionWord n rootstock scion
+      childNode = NodeRef (T.splitOn "/" childText)
+      dormantOf t = decodeDormantFromSnapshot (NodeRef (T.splitOn "/" t)) snap
+      (child, dormant) = graftUnion childNode scionWord n (rootstock, dormantOf rootText) (scion, dormantOf scionText)
   pure $
     [ poolRetract
     , assertF graftPool "next" (ValueLiteral (LitNumber (T.pack (show (n + 1)))))
@@ -402,6 +410,7 @@ resolveOneEffect machines ctx snap eff@(EffectGraft rootTerm scionTerm) = do
     ]
       ++ seed
       ++ [ResolvedSpawn child]
+      ++ [ResolvedDormant dormant | not (null (machineStates dormant) && null (machineTransitions dormant))]
   where
     graftParent t = case Map.lookup t machines of
       Just m -> Right m
@@ -439,33 +448,52 @@ upperFirst :: Text -> Text
 upperFirst w = maybe w (\(c, r) -> T.cons (toUpper c) r) (T.uncons w)
 
 -- | Graft as union (Jason, 2026-12-01: "A hawk can't sneak and a fox can't
--- fly, but a hawk-fox can sneak and fly"). The rootstock gives the life:
--- its states and transitions come first, and the child starts in its
--- state. The scion adds its own: states it doesn't share, and every
--- transition. States with the same name are one state, which is what lets
--- both parents' moves reach each other. A scion transition with the same
--- name as a rootstock one is dropped when it's the same move (equal machine
--- facts), and otherwise renamed by lineage: the name plus the scion's word,
--- plus the pool number until it's free. Scion transitions are taken in name
--- order, so the result never depends on how a parent was stored.
-graftUnion :: NodeRef -> Text -> Integer -> MachineStmt -> MachineStmt -> MachineStmt
-graftUnion child scionWord n r s =
-  MachineStmt
-    { machineNode = child
-    , machineStates = machineStates r ++ [st | st <- machineStates s, stateIdent st `notElem` map stateIdent (machineStates r)]
-    , machineTransitions = machineTransitions r ++ go (map transitionIdent (machineTransitions r ++ machineTransitions s)) (sortOn transitionIdent (machineTransitions s))
-    , machineSpan = machineSpan r
-    }
+-- fly, but a hawk-fox can sneak and fly"), with straight dormancy (same day:
+-- "Let's take straight dormancy, no need for chance. Lets us do
+-- prophecies"). Returns the child's live machine and its dormant genes.
+--
+-- * The rootstock gives the life: its live states and transitions always
+--   take, and the child starts in its state.
+-- * Everything else is a candidate: the rootstock's dormant genes, then the
+--   scion's live and dormant ones. A scion transition named like one of the
+--   rootstock's (live or dormant) is dropped when it's the same move (equal
+--   machine facts), and otherwise renamed by lineage: the name plus the
+--   scion's word, plus the pool number until it's free. Scion transitions
+--   are taken in name order, so nothing depends on how a parent was stored.
+-- * A candidate takes when the child can reach it: it has no @from@, or its
+--   @from@ is a state the rootstock has or a taken transition leads to,
+--   repeated until nothing new takes. Same-named states are one state, which
+--   is how two parents' moves reach each other. What never connects stays
+--   dormant, carried on the child for a later graft to wake. Nothing is
+--   random, so what will wake, and what would wake it, can be foretold.
+graftUnion :: NodeRef -> Text -> Integer -> (MachineStmt, ([StateDecl], [TransitionDecl])) -> (MachineStmt, ([StateDecl], [TransitionDecl])) -> (MachineStmt, MachineStmt)
+graftUnion child scionWord n (r, (rDormStates, rDormTs)) (s, (sDormStates, sDormTs)) =
+  ( MachineStmt child (rootStates ++ uniqStates [st | st <- candStates, stateIdent st `elem` reach]) (machineTransitions r ++ taken) (machineSpan r)
+  , MachineStmt child (uniqStates [st | st <- candStates, stateIdent st `notElem` reach]) dormant (machineSpan r)
+  )
   where
+    rootStates = machineStates r
+    rootNames = map stateIdent rootStates
+    rootTs = machineTransitions r ++ rDormTs
+    candStates = [st | st <- rDormStates ++ machineStates s ++ sDormStates, stateIdent st `notElem` rootNames]
+    uniqStates = foldl (\acc st -> if stateIdent st `elem` map stateIdent acc then acc else acc ++ [st]) []
+    scionTs = go (map transitionIdent (rootTs ++ machineTransitions s ++ sDormTs)) (sortOn transitionIdent (machineTransitions s ++ sDormTs))
+    (reach, taken, dormant) = grow rootNames [] (rDormTs ++ scionTs)
+    grow cl got rest =
+      let ok t = maybe True (`elem` cl) (transitionFrom t)
+          now = filter ok rest
+       in if null now
+            then (cl, got, rest)
+            else grow (cl ++ [to | t <- now, Just to <- [transitionTo t], to `notElem` cl]) (got ++ now) (filter (not . ok) rest)
     go _ [] = []
-    go taken (t : ts) = case [x | x <- machineTransitions r, transitionIdent x == transitionIdent t] of
-      [] -> t : go taken ts
+    go names (t : ts) = case [x | x <- rootTs, transitionIdent x == transitionIdent t] of
+      [] -> t : go names ts
       (twin : _)
-        | sameMove twin t -> go taken ts
+        | sameMove twin t -> go names ts
         | otherwise ->
-            let i = fresh taken (transitionIdent t <> upperFirst scionWord)
-             in t {transitionIdent = i} : go (i : taken) ts
-    fresh taken c = if c `elem` taken then fresh taken (c <> T.pack (show n)) else c
+            let i = fresh names (transitionIdent t <> upperFirst scionWord)
+             in t {transitionIdent = i} : go (i : names) ts
+    fresh names c = if c `elem` names then fresh names (c <> T.pack (show n)) else c
     sameMove a b = canon a == canon b
     canon t = sort (map show (encodeMachine (MachineStmt (NodeRef ["x"]) [] [t {transitionIdent = "x"}] (Span "x"))))
 
@@ -547,9 +575,11 @@ renderFiredCommits :: Text -> [ResolvedEffect] -> [Text]
 renderFiredCommits verb effects =
   [primary | not (null [() | ResolvedAssert {} <- effects]) || not (null [() | ResolvedRetract {} <- effects])]
     ++ [renderFactAsCommit verb f | ResolvedSpawn m <- effects, f <- encodeMachine m]
+    ++ [renderFactAsCommit verb f | ResolvedDormant m <- effects, f <- encodeDormant m]
   where
     primary = renderFiredCommit verb [e | e <- effects, not (isSpawn e)]
     isSpawn ResolvedSpawn {} = True
+    isSpawn ResolvedDormant {} = True
     isSpawn _ = False
 
 renderFactAsCommit :: Text -> FactStmt -> Text
