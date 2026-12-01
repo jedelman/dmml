@@ -1,0 +1,4 @@
+{"machine": "nest/one", "transition": "lay", "params": {"egg": "egg/one"}, "fired": true}
+{"machine": "fox/one", "transition": "crack", "params": {"egg": "egg/two"}, "fired": true}
+{"machine": "fox/one", "transition": "crack", "params": {"egg": "egg/one"}, "fired": false, "reason": "consistency"}
+{"machine": "egg/one", "transition": "hatch", "params": {}, "fired": true}

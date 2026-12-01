@@ -362,18 +362,19 @@ pSpawnLine = do
   template <- pNodeRefTok
   pure (EffectSpawn newNode template)
 
--- | @graft <term> from <term>@ -- added alongside 'DMML.Ast.EffectGraft'
--- for runtime machine copying. Unlike 'pSpawnLine', the source is a full
--- 'pPatternTerm' (self\/@$param@\/a literal node), resolved at fire time,
--- not a fixed authored node reference -- that runtime resolution is the
--- whole point of a graft over a spawn.
+-- | @graft <term> with <term>@: the rootstock, then the scion, each a full
+-- 'pPatternTerm' (self\/@$param@\/a literal node) resolved at fire time.
+-- Graft is a function on machines: it makes a new machine, the union of
+-- both, named for its lineage (see 'DMML.Ast.EffectGraft'). Until
+-- 2026-12-01 this was @graft <target> from <source>@, a copy onto a named
+-- node; that form is retired.
 pGraftLine :: Parser Effect
 pGraftLine = do
   _ <- symbol "graft"
-  target <- pPatternTerm
-  _ <- symbol "from"
-  source <- pPatternTerm
-  pure (EffectGraft target source)
+  rootstock <- pPatternTerm
+  _ <- symbol "with"
+  scion <- pPatternTerm
+  pure (EffectGraft rootstock scion)
 
 pEffectLine :: Parser Effect
 pEffectLine =

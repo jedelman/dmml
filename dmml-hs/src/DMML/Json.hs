@@ -268,11 +268,9 @@ data EffectInput
     -- is always a fixed, already-known machine kind, never itself
     -- resolved from @self@\/@$param@ at fire time.
     EffectSpawnInput PatternTermInput Text
-  | -- | @{"kind": "graft", "newNode": PatternTermInput, "source": PatternTermInput}@
-    -- -- added alongside 'DMML.Ast.EffectGraft'. Unlike a spawn's fixed
-    -- @template@ string, @source@ is a full 'PatternTermInput' resolved
-    -- at fire time -- the runtime copy that is a graft's whole reason to
-    -- exist.
+  | -- | @{"kind": "graft", "rootstock": PatternTermInput, "scion": PatternTermInput}@
+    -- -- 'DMML.Ast.EffectGraft': both parents resolved at fire time, the
+    -- child a new machine named from the graft pool.
     EffectGraftInput PatternTermInput PatternTermInput
   deriving (Eq, Show)
 
@@ -287,7 +285,7 @@ instance FromJSON EffectInput where
       ("retract", Nothing) ->
         EffectRetractGeneralInput <$> o .: "subject" <*> o .:? "hops" .!= [] <*> o .: "predicate" <*> o .:? "value"
       ("spawn", _) -> EffectSpawnInput <$> o .: "newNode" <*> o .: "template"
-      ("graft", _) -> EffectGraftInput <$> o .: "newNode" <*> o .: "source"
+      ("graft", _) -> EffectGraftInput <$> o .: "rootstock" <*> o .: "scion"
       (other, _) -> fail ("unknown EffectInput kind " <> show other)
 
 data TransitionInput = TransitionInput

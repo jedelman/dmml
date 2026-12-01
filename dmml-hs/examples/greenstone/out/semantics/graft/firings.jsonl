@@ -1,0 +1,19 @@
+{"machine": "breeder/one", "transition": "breed", "params": {"a": "beast/hawk", "b": "beast/nothing"}, "fired": false, "reason": "graft-parent"}
+{"machine": "breeder/one", "transition": "breed", "params": {"a": "beast/hawk", "b": "beast/fox"}, "fired": true}
+{"machine": "hawkFox/1", "transition": "fly", "params": {}, "fired": true}
+{"machine": "hawkFox/1", "transition": "sneak", "params": {}, "fired": false, "reason": "blocked"}
+{"machine": "hawkFox/1", "transition": "settle", "params": {}, "fired": true}
+{"machine": "hawkFox/1", "transition": "sneak", "params": {}, "fired": true}
+{"machine": "hawkFox/1", "transition": "settle", "params": {}, "fired": false, "reason": "blocked"}
+{"machine": "hawkFox/1", "transition": "settleFox", "params": {}, "fired": true}
+{"machine": "hawkFox/1", "transition": "call", "params": {}, "fired": true}
+{"machine": "hawkFox/1", "transition": "callFox", "params": {}, "fired": false, "reason": "not-declared"}
+{"machine": "breeder/one", "transition": "breed", "params": {"a": "beast/hawk", "b": "beast/fox"}, "fired": true}
+{"machine": "breeder/one", "transition": "breed", "params": {"a": "hawkFox/1", "b": "beast/owl"}, "fired": true}
+{"machine": "hawkFoxOwl/3", "transition": "hunt", "params": {}, "fired": false, "reason": "blocked"}
+{"machine": "hawkFoxOwl/3", "transition": "sneak", "params": {}, "fired": true}
+{"machine": "breeder/one", "transition": "breed", "params": {"a": "beast/hawk", "b": "beast/hawk"}, "fired": true}
+{"machine": "breeder/one", "transition": "breed", "params": {"a": "beast/fox", "b": "beast/owl"}, "fired": false, "reason": "graft-name-taken"}
+{"machine": "breeder/one", "transition": "breed", "params": {"a": "beast/owl", "b": "beast/fox"}, "fired": true}
+{"machine": "owlFox/5", "transition": "sneak", "params": {}, "fired": false, "reason": "blocked"}
+{"machine": "breeder/one", "transition": "breedTwice", "params": {"a": "beast/hawk", "b": "beast/fox"}, "fired": false, "reason": "graft-twice"}

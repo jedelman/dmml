@@ -25,9 +25,15 @@
 -- @app/RetroGate.hs@ already classifies a mixed file list; the firing
 -- machine itself is always included too.
 --
--- Usage: fire-transition <machine.dmml> <transition> <verb>
+-- Usage: fire-transition <machine.dmml | machine/node> <transition> <verb>
 --          [--world <file.dmml>]... [--machine <file.dmml>]...
 --          [--param <name>=<value>]...
+--
+-- UPDATED 2026-11-30: the first argument may be a machine NODE instead of
+-- a file, for a machine that lives in the world as facts (a prior spawn or
+-- graft): it is decoded from the world snapshot, the way
+-- 'DMML.Fire.fireTransitionFromFacts' does. Every fact-native machine in
+-- the world also joins the known machine set the gate checks.
 module Main (main) where
 
 import qualified Data.ByteString as BS
@@ -41,6 +47,8 @@ import System.Exit (exitFailure)
 import Text.Megaparsec (errorBundlePretty)
 
 import DMML.Ast (MachineStmt, NodeRef (..), machineNode)
+import DMML.MachineFacts (decodeMachineFromSnapshot, machineNodesInSnapshot)
+import System.Directory (doesFileExist)
 import DMML.Fire (FireError (..), ResolvedEffect (..), fireTransition, renderFiredCommits, renderFiredMachine)
 import DMML.Guard (EvalContext (..))
 import DMML.LocalIdentity (localFileRef)
@@ -95,14 +103,33 @@ main = do
 
 run :: Args -> IO ()
 run args = do
-  machineSrc <- TIO.readFile (argMachineFile args)
-  case parseMachineSurface machineSrc of
-    Left err -> putStrLn (argMachineFile args <> ":\n" <> errorBundlePretty err) >> exitFailure
+  identified <- mapM parseWorldFile (argWorldFiles args)
+  extraMachines <- mapM parseKnownMachineFile (argMachineFiles args)
+  let snap = applyIdentifiedCommits "world" identified
+      -- Every machine that lives in the world as facts (a prior spawn or
+      -- graft) is a known machine too: it can be fired, and the gate
+      -- checks its guards. Added 2026-11-30, when the Greenstone engine
+      -- found fact-native machines could only be fired through whatever
+      -- Surface file a caller happened to keep, which for a node grafted
+      -- twice is not the union its facts hold.
+      factNative = [m | n <- machineNodesInSnapshot snap, Right m <- [decodeMachineFromSnapshot n snap]]
+  isFile <- doesFileExist (argMachineFile args)
+  machineOrErr <-
+    if isFile
+      then do
+        machineSrc <- TIO.readFile (argMachineFile args)
+        pure (either (\err -> Left (argMachineFile args <> ":\n" <> errorBundlePretty err)) Right (parseMachineSurface machineSrc))
+      else
+        pure
+          ( either
+              (\err -> Left ("fire-transition: refused -- the acting machine's structure could not be decoded from the snapshot's live facts: " <> show err))
+              Right
+              (decodeMachineFromSnapshot (NodeRef (T.splitOn "/" (T.pack (argMachineFile args)))) snap)
+          )
+  case machineOrErr of
+    Left err -> putStrLn err >> exitFailure
     Right machine -> do
-      identified <- mapM parseWorldFile (argWorldFiles args)
-      extraMachines <- mapM parseKnownMachineFile (argMachineFiles args)
-      let snap = applyIdentifiedCommits "world" identified
-          machines = Map.fromList [(nodeRefText (machineNode m), m) | m <- machine : extraMachines]
+      let machines = Map.fromList [(nodeRefText (machineNode m), m) | m <- factNative ++ extraMachines ++ [machine]]
           selfNode = nodeRefText (machineNode machine)
           ctx = EvalContext {ctxSelfNode = selfNode, ctxParams = Map.fromList (argParams args)}
       case fireTransition machines machine (argTransition args) ctx snap of
@@ -159,6 +186,14 @@ describeError (FireSpawnTemplateNotFound eff templateRef) =
     <> ")"
 describeError (FireMachineDecodeError err) =
   "the acting machine's structure could not be decoded from the snapshot's live facts: " <> show err
+describeError (FireGraftParentNotFound eff parent) =
+  "a graft's parent is not a known machine: " <> T.unpack parent <> " (" <> show eff <> ")"
+describeError (FireGraftPoolInvalid eff) =
+  "the graft pool (pool/graft next) does not hold a whole number: " <> show eff
+describeError (FireGraftNameTaken eff name) =
+  "a graft's child name is already in use: " <> T.unpack name <> " (" <> show eff <> ")"
+describeError FireGraftMoreThanOne =
+  "more than one graft in one firing: each graft draws from the pool once"
 describeError (FireWouldBreakConsistency broken) =
   "firing would break the following currently-held guard(s) elsewhere in the known machine set:\n"
     <> unlines

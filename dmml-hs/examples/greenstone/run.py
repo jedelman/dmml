@@ -190,16 +190,20 @@ class Walk:
         return MACHINES + list(self.spawned.values())
 
     def find(self, mnode):
-        for f in self.machine_files():
+        """A locked machine fires from its file; a spawned one from the
+        world's facts, by node (fire-transition decodes it)."""
+        for f in MACHINES:
             if machine_node(f) == mnode:
                 return f
+        if mnode in self.spawned:
+            return mnode
         sys.exit(f"no machine {mnode}")
 
     def fire(self, mnode, transition, params, label):
         cmd = [FIRE, self.find(mnode), transition, label.split("-")[0]]
         for c in self.commits():
             cmd += ["--world", c]
-        for m in self.machine_files():
+        for m in MACHINES:
             cmd += ["--machine", m]
         for k, v in params.items():
             cmd += ["--param", f"{k}={v}"]
@@ -225,8 +229,7 @@ class Walk:
                 fh.write(machine_text)
             self.spawned[spawned] = path
             self.say(f"    {spawned} spawned ({len(blocks) - 1} commits of machine facts)")
-        template = machine_node(self.find(mnode))
-        self.fired.add((template if not template.startswith("acorn/") else "template/oak", transition))
+        self.fired.add((mnode if not mnode.startswith("acorn/") else "template/oak", transition))
         return True
 
     def say(self, line):
@@ -490,6 +493,8 @@ def main():
     print(r.stdout.rstrip() + r.stderr.rstrip())
     if r.returncode != 0:
         never.append(("engine/dmml.mjs", "conformance"))
+    print("\n== The world inspector (out/inspector/)")
+    print(run([sys.executable, os.path.join(HERE, "engine", "inspector.py")]).stdout.rstrip())
     shutil.rmtree(build)
     sys.exit(1 if never else 0)
 

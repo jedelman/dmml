@@ -88,7 +88,7 @@ effectJson (EffectRetract s hops p mv) =
         ++ maybe [] (\v -> ["value" .= effectValueJson v]) mv
     )
 effectJson (EffectSpawn n t) = object ["kind" .= ("spawn" :: Text), "newNode" .= termJson n, "template" .= nodeText t]
-effectJson (EffectGraft n s) = object ["kind" .= ("graft" :: Text), "newNode" .= termJson n, "source" .= termJson s]
+effectJson (EffectGraft r s) = object ["kind" .= ("graft" :: Text), "rootstock" .= termJson r, "scion" .= termJson s]
 
 guardJson :: GuardClause -> A.Value
 guardJson g =
