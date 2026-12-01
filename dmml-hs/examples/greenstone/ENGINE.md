@@ -179,16 +179,22 @@ fact held twice.
 
 ## Open
 
-- **Graft's edges (for Jason).**
-  - Two grafted sources that share a transition name merge silently, the newest
-    winning field by field. Keep that, or refuse the overlap?
-  - Graft from a locked machine is refused: its source must be facts, as
-    `EffectGraft`'s doc has said since 2026-09-18. Spawn copies from the locked
-    set. Keep graft facts-only, or let it read the locked set too?
-  - A graft makes a machine that wasn't in the deployed set. That sits against
-    "no one writes new ones in game" and against verifying the world before it
-    ships. Greenstone doesn't graft. If a game does, the deploy checks would
-    need to cover what grafts can produce.
+- **Graft, redesigned (Jason, 2026-12-01).** His answers to the three
+  questions:
+  - "Grafted machines should be named by their lineage, pulling tokens from a
+    shared pool, in a way that's guaranteed to be unique. Numbers are ok."
+  - "Graft should combine machines, not just make copies? It's a function."
+  - On grafts against pre-ship checks: "the game is scripted, no need for
+    graft!" Greenstone doesn't graft. This is DMML core work, off Greenstone's
+    path.
+
+  The proposal: `graft(A, B)` makes a new machine and leaves its parents alone.
+  It reads its parents as values, so the locked set is fine as a source. It's
+  named for its parents plus a number drawn from a pool fact the graft
+  consumes. Uniqueness then rests on DMML's own rule that a fact is consumed
+  once. Open: what combining does to state. Union means one life with both
+  parents' moves. Product means both lives running in one body. Also open:
+  the n+1 is DMML's first arithmetic in an effect.
 
 - **The planner in JavaScript:** routes, the knowing cascade, ambient machines.
   Conformance should run from intents, not just firings, so the browser can
