@@ -261,7 +261,7 @@ the architecture, how it's held honest, findings and what's open. In short:
   machines live in its world as facts, as they do in dmml-hs.
 - **`engine/semantics.py`** runs 13 cases, one core DMML rule each, with dmml-hs
   as the oracle.
-- **`engine/conformance.mjs`** replays every firing of every trail (2,208) and
+- **`engine/conformance.mjs`** replays every firing of every trail (2,206) and
   every semantics case in the JavaScript runtime. It requires the same outcome,
   the same refusal reason, and the same world at the end, machine facts
   included.
@@ -319,7 +319,7 @@ walk log, DMML's end-state snapshot and the depth report. Each spawned acorn
 also writes 54 commits of machine facts. Those are left out of `out/` to keep
 it readable, but they're in the snapshot.
 
-The run makes 2,208 `fire-transition` calls and takes about two minutes.
+The run makes 2,206 `fire-transition` calls and takes about two minutes.
 
 **Results:**
 - **spine:**

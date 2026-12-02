@@ -75,7 +75,7 @@ dropped every transition's `to`): the export refused and wrote nothing.
   which places the page can reach at each of 16 beats, what has burnt and where
   the crews stand. DMML must agree at each beat. All 16 match.
 - **Against dmml-hs, firing by firing.** `run.py` records every firing it asks
-  dmml-hs for: 2,208 across five trails, 596 fired and 1,612 refused. The
+  dmml-hs for: 2,206 across five trails, 594 fired and 1,612 refused. The
   JavaScript runtime replays them from the deployed world. It must reach the
   same outcome each time and the same world at the end. It does: zero
   mismatches.
@@ -427,6 +427,22 @@ fighting: "That's the core of it: an evolving game world, not a perfect script."
       stories.
     - **Only 1 seed in 40,000** satisfies every hand-written trail at once. The next harness should check the rules
       across many seeds, not one seed against hand-picked trails.
+
+20. **The canon path swaps the Rat King and Ninefold; soft locks first (2026-12-02).** Jason: "Yep, swap Rat King and
+    Ninefold in the canon path but if the player feels bold and wants to take on Ninefold early we shouldn't stop
+    them! Generally we should prefer soft locks."
+    - **The order.** The explorer's gain order puts the Rat King sixth: his culvert opens freely from the Carr, and his
+      piece makes three for the rope. Ninefold is tenth.
+    - **Nothing about the world changed, only the order of the canon path.** The barrow halls still open with the
+      pole and the lantern from beat 4, and the mattock now arrives late.
+    - **The spine trail follows,** giving the Rat King's piece before the rope. The hoard trail is rebuilt from the
+      spine the same way as before.
+    - **The reference shifted:** the coracle comes at beat 6, so Heronsholme, the pollard and the Springhead open four
+      beats sooner.
+    - **On seed 25067** every rule still fires. The Rat King's crew is already gone when he falls: all of them left
+      at Ash with the sibling Hollowhorn's feast made grieve.
+    - **Sabotage via defectors and a scout/spy playthrough** are in the design as Jason's words and a proposal: a beast
+      that leans Common while still in a crew, firing transitions there. Not built.
 
 ## Open
 

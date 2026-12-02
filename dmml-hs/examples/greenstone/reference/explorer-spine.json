@@ -1,5 +1,5 @@
 {
- "source": "spine(GS) from the Greenstone world map artifact (claude-memory drafts/greenstone/world-map.html, v12: nine captains as axes, life paths, world seed 25067), run under node on 2026-12-02",
+ "source": "spine(GS) from the Greenstone world map artifact (claude-memory drafts/greenstone/world-map.html, v13: the Rat King before Ninefold on the canon path, world seed 25067), run under node on 2026-12-02",
  "steps": [
   {
    "beat": 0,
@@ -443,12 +443,12 @@
   },
   {
    "beat": 6,
-   "note": "Ninefold falls in the barrow halls",
+   "note": "The Rat King unties",
    "items": [
     "billhook",
     "book",
+    "coracle",
     "lantern",
-    "mattock",
     "pole"
    ],
    "phase": 1,
@@ -465,6 +465,7 @@
     "fields",
     "glow",
     "hedge",
+    "heron",
     "hill",
     "hillfoot",
     "holloway",
@@ -472,18 +473,21 @@
     "library",
     "mill",
     "mistwood",
+    "pollard",
     "ridge",
     "rookery",
+    "springhead",
     "stacks",
     "underhedge"
    ],
    "burnt": [
     "ashbridge",
     "burning",
+    "carr",
     "lammas"
    ],
    "crews": {
-    "edge": "ashbridge",
+    "edge": "culvert",
     "hill": "hill",
     "mill": "mill",
     "culvert": "culvert",
@@ -521,7 +525,9 @@
     "pollard3": "pollard"
    },
    "roadBurnt": false,
-   "burns": []
+   "burns": [
+    "the fire crew burns the Carr (reeds): the culvert stopped paying when the Rat King fell"
+   ]
   },
   {
    "beat": 7,
@@ -529,8 +535,8 @@
    "items": [
     "billhook",
     "book",
+    "coracle",
     "lantern",
-    "mattock",
     "pole",
     "rope"
    ],
@@ -549,6 +555,7 @@
     "fields",
     "glow",
     "hedge",
+    "heron",
     "hill",
     "hillfoot",
     "holloway",
@@ -556,8 +563,10 @@
     "library",
     "mill",
     "mistwood",
+    "pollard",
     "ridge",
     "rookery",
+    "springhead",
     "stacks",
     "tower",
     "underhedge"
@@ -565,10 +574,11 @@
    "burnt": [
     "ashbridge",
     "burning",
+    "carr",
     "lammas"
    ],
    "crews": {
-    "edge": "ashbridge",
+    "edge": "culvert",
     "hill": "hill",
     "mill": "mill",
     "culvert": "culvert",
@@ -615,8 +625,8 @@
     "billhook",
     "book",
     "call",
+    "coracle",
     "lantern",
-    "mattock",
     "pole",
     "rope"
    ],
@@ -635,6 +645,7 @@
     "fields",
     "glow",
     "hedge",
+    "heron",
     "hill",
     "hillfoot",
     "holloway",
@@ -653,10 +664,11 @@
    "burnt": [
     "ashbridge",
     "burning",
+    "carr",
     "lammas"
    ],
    "crews": {
-    "edge": "ashbridge",
+    "edge": "culvert",
     "hill": "hill",
     "mill": "mill",
     "culvert": "culvert",
@@ -703,8 +715,8 @@
     "billhook",
     "book",
     "call",
+    "coracle",
     "lantern",
-    "mattock",
     "pole",
     "rope"
    ],
@@ -723,6 +735,7 @@
     "fields",
     "glow",
     "hedge",
+    "heron",
     "hill",
     "hillfoot",
     "holloway",
@@ -741,10 +754,11 @@
    "burnt": [
     "ashbridge",
     "burning",
+    "carr",
     "lammas"
    ],
    "crews": {
-    "edge": "ashbridge",
+    "edge": "culvert",
     "hill": "hill",
     "mill": "mill",
     "culvert": "culvert",
@@ -786,7 +800,7 @@
   },
   {
    "beat": 10,
-   "note": "The Rat King unties",
+   "note": "Ninefold falls in the barrow halls",
    "items": [
     "billhook",
     "book",
@@ -873,9 +887,7 @@
     "pollard3": "pollard"
    },
    "roadBurnt": false,
-   "burns": [
-    "the fire crew burns the Carr (reeds): the culvert stopped paying when the Rat King fell"
-   ]
+   "burns": []
   },
   {
    "beat": 11,
