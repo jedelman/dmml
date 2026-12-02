@@ -136,14 +136,14 @@
 {"machine": "fire/burning", "transition": "toAsh", "params": {}, "fired": false}
 {"machine": "fire/burning", "transition": "toEmbers", "params": {}, "fired": false}
 {"machine": "fire/burning", "transition": "toRedSky", "params": {}, "fired": false}
-{"machine": "custom/telling", "transition": "tell", "params": {"teller": "npc/tamsin", "listener": "member/mill2", "place": "place/library", "thing": "fact/tamsinhearths", "told": "know/tamsin/fact/tamsinhearths", "heard": "know/mill2/fact/tamsinhearths"}, "fired": true}
+{"machine": "custom/telling", "transition": "tell", "params": {"teller": "npc/tamsin", "listener": "member/mill3", "place": "place/library", "thing": "fact/tamsinhearths", "told": "know/tamsin/fact/tamsinhearths", "heard": "know/mill3/fact/tamsinhearths"}, "fired": true}
 {"machine": "fire/burning", "transition": "toAsh", "params": {}, "fired": false}
 {"machine": "fire/burning", "transition": "toEmbers", "params": {}, "fired": false}
 {"machine": "fire/burning", "transition": "toRedSky", "params": {}, "fired": false}
 {"machine": "custom/allegiance", "transition": "eat", "params": {"member": "member/mill1", "food": "food/stew1"}, "fired": true}
 {"machine": "custom/allegiance", "transition": "starve", "params": {"member": "member/mill2"}, "fired": true}
+{"machine": "custom/allegiance", "transition": "desert", "params": {"member": "member/mill2", "crew": "crew/hill"}, "fired": true}
 {"machine": "custom/allegiance", "transition": "starve", "params": {"member": "member/mill3"}, "fired": true}
-{"machine": "custom/allegiance", "transition": "desert", "params": {"member": "member/mill3", "crew": "crew/hill"}, "fired": true}
 {"machine": "fire/burning", "transition": "toAsh", "params": {}, "fired": false}
 {"machine": "fire/burning", "transition": "toEmbers", "params": {}, "fired": false}
 {"machine": "fire/burning", "transition": "toRedSky", "params": {}, "fired": false}

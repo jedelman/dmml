@@ -46,9 +46,9 @@
     page offers food/broth to crew/hill; member/hill2 (motive/plunder) robs it and stays
   home, and a night at the Library
     page goes to place/library (3 ways)
-    tamsin tells mill2 fact/tamsinhearths
+    tamsin tells mill3 fact/tamsinhearths
     member/mill1 eats food/stew1 at the Library's table
-    member/mill2 goes hungry, but stays: it was told something at the Library and belongs
-    member/mill3 goes hungry, grabs what it can and vanishes in the night, back to Tally's
+    member/mill2 goes hungry, grabs what it can and vanishes in the night, back to Tally's
+    member/mill3 goes hungry, but stays: it was told something at the Library and belongs
   sweep: DMML refused all 152 revelations the runner thought couldn't fire
   0 commits of spawned machine facts are in the walk but not copied here (see snapshot.txt)
