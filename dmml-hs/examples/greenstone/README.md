@@ -312,7 +312,37 @@ Then it walks each trail:
    because DMML has no OR).
 6. It fails if any `reach` beat differs from the explorer.
 7. It runs `engine/semantics.py`, then `engine/conformance.mjs`, which needs
-   node, then builds `out/inspector/`.
+   node, then the canonical half of `engine/harness.mjs` (below), then builds
+   `out/inspector/`.
+
+## Many seeds
+
+`engine/planner.mjs` is this runner's planning ported to JavaScript on
+`engine/dmml.mjs`: routes, Tally's turn, the crises, the moves. It's the
+planner the game needs, and the harness holds it to `run.py`.
+
+```
+node engine/harness.mjs --seeds 1500 --quiet 150
+```
+
+- **Canonical:** every trail on the deployed world, walked by the JavaScript
+  planner. Its firing log must equal `run.py`'s, firing for firing, with the
+  sweep included. The generator's facts for the world seed must also equal
+  `world/70-seeded.dmml`.
+- **Population:** for each seed, the explorer's own generator
+  (`reference/explorer.mjs`, extracted verbatim from the map) seeds a world,
+  every trail is walked, and the explorer's spine for that seed is the
+  reference. In every world:
+  - no trail gets stuck
+  - all 16 beats agree with the explorer
+  - every beast ends in exactly one place: a crew, a pole, or eaten
+
+  Across the population every transition must fire somewhere. The run stops
+  once `--quiet` seeds in a row add no new transition and no new kind of
+  life path: the population's fixed point.
+
+The trails name no beast (Tamsin `welcome`s the newest at the table), so the
+same trails walk in any seeded world.
 
 `out/<trail>/` keeps the walked and fired commits, the spawned machines, the
 walk log, DMML's end-state snapshot and the depth report. Each spawned acorn

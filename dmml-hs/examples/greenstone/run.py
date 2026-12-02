@@ -511,6 +511,17 @@ class Walk:
                 sys.exit(f"{teller} could not tell {listener} {thing}")
             self.knows.add((listener, thing))
             self.say(f"    {short(teller)} tells {short(listener)} {thing}")
+        elif verb == "welcome":
+            # The newest defector at the Library's table who holds no knowing is told something: belonging.
+            teller, thing = args[0], args[1]
+            facts = self.snap()
+            holders = {v[0] for (s, p), v in facts.items() if p == "holder"}
+            fresh = sorted(s for (s, p), v in facts.items() if p == "leans" and v == ["pole/common"] and facts.get((s, "at")) == ["place/library"] and s not in holders)
+            if not fresh:
+                self.say(f"    {short(node(teller))} finds nobeast at the table to welcome")
+            else:
+                self.act(f"tell {teller} {fresh[-1]} {thing}")
+            return
         elif verb == "go":
             who, goal = node(args[0]), args[1]
             facts = self.snap()
@@ -745,6 +756,11 @@ def main():
     print(r.stdout.rstrip() + r.stderr.rstrip())
     if r.returncode != 0:
         never.append(("engine/dmml.mjs", "conformance"))
+    print("\n== The JavaScript planner, held to this runner (engine/harness.mjs, canonical half)")
+    r = run(["node", os.path.join(HERE, "engine", "harness.mjs"), "--seeds", "0"], cwd=HERE, check=False)
+    print(r.stdout.rstrip() + r.stderr.rstrip())
+    if r.returncode != 0:
+        never.append(("engine/planner.mjs", "canonical"))
     print("\n== The world inspector (out/inspector/)")
     print(run([sys.executable, os.path.join(HERE, "engine", "inspector.py")]).stdout.rstrip())
     shutil.rmtree(build)

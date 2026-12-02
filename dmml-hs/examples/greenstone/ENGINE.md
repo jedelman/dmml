@@ -444,6 +444,29 @@ fighting: "That's the core of it: an evolving game world, not a perfect script."
     - **Sabotage via defectors and a scout/spy playthrough** are in the design as Jason's words and a proposal: a beast
       that leans Common while still in a crew, firing transitions there. Not built.
 
+21. **The planner moves to JavaScript, and the harness checks the rules across many worlds (2026-12-02).** Jason: "What
+    would change for the many-seed harness? Is this just a fixed point across the population? Seems like we might be
+    ready to build!"
+    - **The planner.** `engine/planner.mjs` is run.py's planning ported to JavaScript on `engine/dmml.mjs`: routes,
+      seals, Tally's turn, the crises, the feasts, the moves, the revelations and the sweep.
+      - On the canonical world it reproduces run.py's firing logs exactly: all five trails, firing for firing, with
+        the sweep included.
+      - run.py now runs this comparison every time, as it runs conformance for the runtime.
+      - So one planner serves the trails, the harness and, next, the game.
+    - **The explorer, vendored.** `reference/explorer.mjs` is the map's rules and generator, extracted verbatim, so the
+      reference can be computed for any seed. Its generator's facts for seed 25067 equal `world/70-seeded.dmml`.
+    - **Fixed points, at two scales:**
+      - Within a world, the crises already run to a fixed point at every beat.
+      - Across worlds, the checks split. Universal ones hold in every world: no trail stuck, all 16 beats agree with
+        the explorer, every beast in exactly one place. Existential ones hold somewhere: every rule fires in some
+        world.
+      - The stopping rule is the population's fixed point: keep sampling until the set of behaviours seen (rules fired,
+        kinds of life-path line) stops growing for `--quiet` seeds.
+    - **The trails name no beast.** The parley trail's one named beast became Tamsin's `welcome` of the newest at the
+      table, so every trail walks in any seeded world. On seed 25067 that changes who stays and who deserts, not
+      whether.
+    - **The population run:** the first run (up to 1,500 seeds, stopping after 150 quiet ones) was in progress when this was committed; its result follows in the next commit.
+
 ## Open
 
 - **Skill across, and the Burning.** With the Buzzard beaten by skill alone, the foot of Tithe Hill also leads to the
@@ -454,8 +477,8 @@ fighting: "That's the core of it: an evolving game world, not a perfect script."
   opens a way).
 - **The runner's snapshot reading** drops multi-valued facts to "?". It's fine while the runner reads only
   single-valued facts, but it's a trap (finding 16).
-- **Many seeds.** Check every rule across many generated worlds, each with generated trails, instead of hand-picking
-  one seed (finding 19).
+- **Many seeds: built** (finding 21). Next for it: policies as trails (a pacifist, a fighter, a hoarder, a spy) run
+  across the population, and a faster snapshot so it can run thousands.
 - **Villagers as the same beasts:** give the Library's folk constitutions, so the same crises move them, toward
   Tally or home.
 - **The multipolar world, next** (design.md): every captain's retinue as a seeded crew; captains turned into

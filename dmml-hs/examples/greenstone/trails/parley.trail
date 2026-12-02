@@ -6,8 +6,10 @@
 # three meals lure three hungry members to the Library's table; the bully can't
 # be intimidated with Gnaw standing there. On Tithe Hill, with Chatterjack away,
 # the bully is faced down and sent home, and a meal offered there is robbed.
-# Back at the Library there's one bowl for three defectors: one eats, the one
-# Tamsin told about her hearths stays hungry, and the third goes back to Tally's.
+# Back at the Library Tamsin welcomes the newest at the table with talk of her
+# hearths. There's one bowl for three defectors: one eats, one goes back to
+# Tally's, and the one she welcomed stays hungry because it belongs. Nothing here
+# names a beast, so the trail walks in any seeded world.
 leg the Library, and Tamsin's pot
 take page food/pasty
 take page food/crumble
@@ -39,5 +41,5 @@ intimidate page crew/hill
 lure page crew/hill food/broth
 leg home, and a night at the Library
 go page place/library
-tell tamsin member/mill2 fact/tamsinhearths
+welcome tamsin fact/tamsinhearths
 rest page
