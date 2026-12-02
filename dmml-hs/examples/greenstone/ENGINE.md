@@ -465,7 +465,15 @@ fighting: "That's the core of it: an evolving game world, not a perfect script."
     - **The trails name no beast.** The parley trail's one named beast became Tamsin's `welcome` of the newest at the
       table, so every trail walks in any seeded world. On seed 25067 that changes who stays and who deserts, not
       whether.
-    - **The population run:** the first run (up to 1,500 seeds, stopping after 150 quiet ones) was in progress when this was committed; its result follows in the next commit.
+    - **The first population run saturated after 242 seeds (16 minutes, about 4 seconds a world for five trails).**
+      - Behaviour last grew at seed 92, then 150 seeds added nothing.
+      - 106 transitions fired, every one in at least one world, with 21 kinds of life-path line.
+      - Every one of the 242 worlds passed every universal check: no trail stuck, all 16 beats agreeing with the
+        explorer, every beast in exactly one place.
+      - The rarest rules are the life paths: grief at a sibling eaten first fired at seed 81 (kin first) and seed 92
+        (kin second), conformity's cascade at seed 8, intimidation and desertion at seed 4.
+      - Hand-picked trails needed the one seed in 40,000 that satisfied them all. The population finds every rule
+        within 92.
 
 ## Open
 
