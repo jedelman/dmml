@@ -103,9 +103,13 @@ or falls; which transition to try), never facts:
   is untied. Ash comes late, Tally answers four foremen at once, and the fire
   crew ends up west of the gorge, so at Red sky it burns the Long Hedge and the
   North Fields. On the spine the siege burns nothing. Same rules, another fire.
-- **parley** carries two of Tamsin's meals up Tithe Hill to the hill crew. On
-  world seed 70 the bully robs the first, and a hungry member takes the second
-  and leaves for the Library's table.
+- **parley** (world seed 286) watches before it acts. At the mill it lures
+  three hungry members of Gnaw's crew to the Library's table with Tamsin's
+  meals; intimidating his bully is refused while Gnaw stands there. On Tithe
+  Hill, with Chatterjack away, it faces down his bully and is robbed by a
+  plunderer. At the Library there's one bowl for three defectors: one eats,
+  one stays hungry because Tamsin told it something and it belongs, and one
+  goes back to Tally's.
 - **fall** is the social one.
   - Wick sees the page fall to Gnaw at the mill for lack of a parry, and the
     satchel drops an acorn.
@@ -198,13 +202,19 @@ edge, embers burn the east hedge road, and red sky opens the Granary.
     into the Library.
   Fuel and the two crews are in `world/65-fire.dmml`.
 - `custom/allegiance`: the crews' members, seeded (`world/70-seeded.dmml`,
-  written by the explorer's generator from world seed 70). Each leans toward
-  the Common, Home/Tribe or Tally (Jason, 2026-12-02). Crises move them,
-  deterministically: a boss beaten (dominance follows you), a crew burning a
-  member's own people's place (kin go home). Offering food at the crew's place
-  gets you robbed (dominance, wages) or brings a hungry member to the table.
+  written by the explorer's generator from world seed 286). Captains are axes
+  (Jason, 2026-12-02): Gnaw hunger, Chatterjack plunder, the Rat King
+  conformity, Old Smoke revenge. The horde joins whichever captain it is most
+  compatible with, so there are four crews, all taking Tally's jobs. Each
+  member leans toward the Common, Home/Tribe or Tally.
+  - Crises: a boss beaten (dominance follows you), a crew burning a member's
+    own people's place (kin go home), a crewmate gone (conformity follows).
+  - Moves: watch (knowing of a member), lure (food, to the table; a robber in
+    the crew takes it first), intimidate (a dominance member whose boss is
+    away), rob.
+  - The larder (seeded): at a rest each defector eats or starves, and a
+    starving one who was never told anything at the Library deserts.
   A crew acts only while someone still leans Tally.
-- `world/hedgefolk` and `world/carrfolk`: the rope and the coracle.
 
 **The check against the explorer.** The world map's explorer
 (`reference/explorer-spine.json`, produced by its own `spine()` run under
@@ -249,7 +259,7 @@ the architecture, how it's held honest, findings and what's open. In short:
   machines live in its world as facts, as they do in dmml-hs.
 - **`engine/semantics.py`** runs 13 cases, one core DMML rule each, with dmml-hs
   as the oracle.
-- **`engine/conformance.mjs`** replays every firing of every trail (2,120) and
+- **`engine/conformance.mjs`** replays every firing of every trail (2,184) and
   every semantics case in the JavaScript runtime. It requires the same outcome,
   the same refusal reason, and the same world at the end, machine facts
   included.
@@ -295,7 +305,8 @@ Then it walks each trail:
 4. It runs `check-citations`, `render-snapshot` and the depth check on the end
    state.
 5. It fails if any machine's transition never fired on any trail. A seal opens
-   once, from either end, so one of its two transitions is enough.
+   once, from either end, so one of its two transitions is enough; likewise a
+   transition and its `Back` twin.
 6. It fails if any `reach` beat differs from the explorer.
 7. It runs `engine/semantics.py`, then `engine/conformance.mjs`, which needs
    node, then builds `out/inspector/`.
@@ -305,7 +316,7 @@ walk log, DMML's end-state snapshot and the depth report. Each spawned acorn
 also writes 54 commits of machine facts. Those are left out of `out/` to keep
 it readable, but they're in the snapshot.
 
-The run makes 2,120 `fire-transition` calls and takes about two minutes.
+The run makes 2,184 `fire-transition` calls and takes about two minutes.
 
 **Results:**
 - **spine:**

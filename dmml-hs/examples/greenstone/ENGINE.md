@@ -75,7 +75,7 @@ dropped every transition's `to`): the export refused and wrote nothing.
   which places the page can reach at each of 16 beats, what has burnt and where
   the crews stand. DMML must agree at each beat. All 16 match.
 - **Against dmml-hs, firing by firing.** `run.py` records every firing it asks
-  dmml-hs for: 2,120 across five trails, 542 fired and 1,578 refused. The
+  dmml-hs for: 2,184 across five trails, 572 fired and 1,612 refused. The
   JavaScript runtime replays them from the deployed world. It must reach the
   same outcome each time and the same world at the end. It does: zero
   mismatches.
@@ -362,6 +362,39 @@ fighting: "That's the core of it: an evolving game world, not a perfect script."
     - **Across 3,000 seeds on the spine's one order of play,** the fire takes 2 shapes, but the crews end in 54
       different allegiance profiles and the ledger tells 93 different stories. Attitudes vary the social world far
       more than the fire, until the page acts socially (parley) or there are more crews. That's the next lever.
+
+18. **Captains are axes, and the crews gather by compatibility (2026-12-02).** Jason: "we could make the captains
+    themselves axes and give them some fixed personality traits: Gnaw could be hunger oriented, Chatterjack could be
+    plunder oriented, the Rat King could be conformity oriented, Old Smoke could be revenge oriented, hardest to
+    turn"; "Timing should be baked into the member's current attitude"; "the more defectors take shelter at the
+    library the more you have to keep them fed".
+    - **The horde.** The explorer's generator makes a horde of 12 to 16 from the seed. Each member weighs six axes:
+      the four captains' axes, plus dominance and kin. It joins the captain whose axis it weighs most, and its
+      motive is its strongest axis.
+      - The captains' traits are facts (`captain/gnaw anchors motive/hunger`).
+      - There are four crews now: Old Smoke's fire crew, Chatterjack's hill crew, Gnaw's mill crew and the Rat
+        King's culvert crew. All of them take Tally's jobs.
+    - **New in `custom/allegiance`:**
+      - `followCrowd`: conformity leaves once any crewmate has; every departure records `leftCrew`. On the spine,
+        the Rat King's bully follows the page and his two conformists go with it: "untied, they come home".
+      - `watch`: the page's knowing of a member, needed before `lure` or `intimidate`.
+      - `intimidate`: a watched dominance member whose boss isn't there. `not $boss at $place` is a negated guard on
+        parameters, so the gate exempts it. DMML refuses it at the mill, with Gnaw standing there.
+      - `eat`, `starve`, `desert`: the Library's larder (seeded) feeds the defectors at a rest. A starving defector
+        who holds no knowing goes back to Tally's (`not told holder $member`). Being told something at the table is
+        belonging.
+    - **The runner's rule for a lure:** an unsated robber in the crew takes the food first. Splitting the crew comes
+      before feeding it.
+    - **A transition and its Back twin** (the same rule from the other end of a way) now count as one for the
+      every-transition check, the way a seal's two ends already did.
+    - **World seed 286,** chosen because on it every transition fires on some trail.
+      - On the spine, Old Smoke's two revenge members don't turn when he falls.
+      - His carr-born kin member goes home when the fire crew burns the Carr.
+      - Gnaw's hungry crew outlives him and burns the Long Hedge and the North Fields at Red sky.
+      - In `parley.trail` the page feeds three of them away at the mill, faces down Chatterjack's bully while he's
+        at the granary, is robbed on the hill, and finds one bowl in the larder for three defectors.
+    - **Across 3,000 seeds on the spine's one order of play:** 3 fire shapes, 2,369 allegiance profiles and 845
+      ledger stories. With two crews the counts were 2, 54 and 93.
 
 ## Open
 

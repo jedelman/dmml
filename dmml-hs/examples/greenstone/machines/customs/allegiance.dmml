@@ -12,6 +12,7 @@ machine custom/allegiance
     retract $member `memberOf` $crew
     retract $member `leans` pole/tally
     assert $member `leans` pole/common
+    assert $member `leftCrew` $crew
     assert $member `follows` $who
     assert $member `loyalty` loyalty/low
 
@@ -27,12 +28,34 @@ machine custom/allegiance
     retract $member `leans` pole/tally
     assert $member `leans` pole/home
     assert $member `at` $place
+    assert $member `leftCrew` $crew
 
-  transition takeBribe(member, crew, motive, who, food, place)
+  transition followCrowd(member, crew, motive, other)
+    guard $member `memberOf` $crew
+    guard $member `leans` pole/tally
+    guard $member `motive` $motive
+    guard $motive `followsCrowd` status/yes
+    guard $other `leftCrew` $crew
+    retract $member `memberOf` $crew
+    retract $member `leans` pole/tally
+    assert $member `leans` pole/common
+    assert $member `at` place/library
+    assert $member `leftCrew` $crew
+
+  transition watch(who, member, crew, place, seen)
+    guard $crew `at` $place
+    guard $who `at` $place
+    guard $member `memberOf` $crew
+    assert $seen `holder` $who
+    assert $seen `of` $member
+
+  transition lure(who, member, crew, motive, food, place, seen)
     guard $member `memberOf` $crew
     guard $member `leans` pole/tally
     guard $member `motive` $motive
     guard $motive `takesBribes` status/yes
+    guard $seen `holder` $who
+    guard $seen `of` $member
     guard $crew `at` $place
     guard $who `at` $place
     guard $food `heldBy` $who
@@ -43,8 +66,28 @@ machine custom/allegiance
     retract $member `leans` pole/tally
     assert $member `leans` pole/common
     assert $member `at` place/library
+    assert $member `leftCrew` $crew
 
-  transition rob(member, crew, motive, who, food, place)
+  transition intimidate(who, member, crew, motive, boss, place, seen, people, home)
+    guard $member `memberOf` $crew
+    guard $member `leans` pole/tally
+    guard $member `motive` $motive
+    guard $motive `intimidated` status/yes
+    guard $seen `holder` $who
+    guard $seen `of` $member
+    guard $crew `bossedBy` $boss
+    guard not $boss `at` $place
+    guard $crew `at` $place
+    guard $who `at` $place
+    guard $member `kin` $people
+    guard $home `homeOf` $people
+    retract $member `memberOf` $crew
+    retract $member `leans` pole/tally
+    assert $member `leans` pole/home
+    assert $member `at` $home
+    assert $member `leftCrew` $crew
+
+  transition rob(who, member, crew, motive, food, place)
     guard $member `memberOf` $crew
     guard $member `leans` pole/tally
     guard $member `motive` $motive
@@ -57,3 +100,28 @@ machine custom/allegiance
     retract $food `heldBy` $who
     assert $food `heldBy` $member
     assert $member `sated` status/yes
+
+  transition eat(member, food)
+    guard $member `at` place/library
+    guard $member `leans` pole/common
+    guard $food `at` place/library
+    guard $food `isFood` status/yes
+    retract $food `at` place/library
+    assert $food `eatenBy` $member
+
+  transition starve(member)
+    guard $member `at` place/library
+    guard $member `leans` pole/common
+    guard not $member `starving` status/yes
+    assert $member `starving` status/yes
+
+  transition desert(member, crew)
+    guard $member `at` place/library
+    guard $member `leans` pole/common
+    guard $member `starving` status/yes
+    guard not told `holder` $member
+    guard $crew `bossedBy` captain/chatterjack
+    retract $member `at` place/library
+    retract $member `leans` pole/common
+    assert $member `leans` pole/tally
+    assert $member `memberOf` $crew

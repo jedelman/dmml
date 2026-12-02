@@ -23,9 +23,13 @@ burnt and where the crews stand, as well as where the page can go.
 The crews' members come from the world's seed (world/70-seeded.dmml, written by
 the explorer's own generator). After every intent, and after each job of
 Tally's turn, the runner tries the crises (custom/allegiance) for every member,
-in order: a boss beaten, a crew burning a member's own people's place. A crew
-acts only while a member still leans Tally. "parley" offers food to a crew:
-anyone who robs takes it first, then anyone hungry.
+in order, to a fixpoint: a boss beaten, a crew burning a member's own people's
+place, a crewmate gone. A crew acts only while a member still leans Tally.
+"watch" gives the page knowing of each member of a crew; "lure" offers food
+(an unsated robber in the crew takes it first, else the first watched hungry
+member); "intimidate" works on a watched member whose boss is away; "rest"
+feeds the defectors at the Library from its larder, and a starving one who
+hasn't been told anything there goes back to Tally's.
 
 After every intent, each beast tries to put together what it knows: for every
 revelation transition, if that beast holds every knowing the transition asks
@@ -69,7 +73,7 @@ SHORT = {"page": "player/page", "rue": "npc/rue", "tamsin": "npc/tamsin", "wend"
 REFERENCE = json.load(open(os.path.join(HERE, "reference", "explorer-spine.json")))
 EXPLORER_PLACES = set().union(*[set(s["reachable"]) for s in REFERENCE["steps"]])
 HOLDERS = ["player/page", "npc/rue", "npc/tamsin", "npc/wend", "npc/wick"]
-CREWS = ["crew/edge", "crew/hill"]
+CREWS = ["crew/edge", "crew/hill", "crew/mill", "crew/culvert"]
 
 
 def run(cmd, cwd=None, check=True):
@@ -285,30 +289,37 @@ class Walk:
         self.tally()
 
     def crises(self):
-        """Deterministic crises, member by member: a boss beaten, a member's people's place burnt by its own crew."""
-        facts = self.snap()
-        for m in sorted(s for (s, p), v in facts.items() if p == "memberOf"):
-            crew = (facts.get((m, "memberOf")) or [None])[0]
-            if not crew or facts.get((m, "leans")) != ["pole/tally"]:
-                continue
-            motive = facts[(m, "motive")][0]
-            prop = lambda pr: facts.get((motive, pr)) == ["status/yes"]
-            boss = facts[(crew, "bossedBy")][0]
-            who = (facts.get((boss, "beatenBy")) or [None])[0]
-            if prop("followsStrength") and who:
-                if not self.fire("custom/allegiance", "followStrength", {"member": m, "crew": crew, "motive": motive, "boss": boss, "who": who}, f"follow-{m.split('/')[1]}"):
-                    sys.exit(f"{m} should have followed {who}")
-                self.say(f"    {m} ({motive}) leaves {crew} and follows {who}: {boss} has fallen")
-                facts = self.snap()
-                continue
-            if prop("goesHome"):
+        """Deterministic crises, member by member, to a fixpoint: a boss beaten, a member's people's place
+        burnt by its own crew, a crewmate gone."""
+        while True:
+            facts = self.snap()
+            fired = False
+            for m in sorted(s for (s, p), v in facts.items() if p == "memberOf"):
+                crew = (facts.get((m, "memberOf")) or [None])[0]
+                if not crew or facts.get((m, "leans")) != ["pole/tally"]:
+                    continue
+                motive = facts[(m, "motive")][0]
+                prop = lambda pr: facts.get((motive, pr)) == ["status/yes"]
+                boss = facts[(crew, "bossedBy")][0]
+                who = (facts.get((boss, "beatenBy")) or [None])[0]
                 people = facts[(m, "kin")][0]
                 homes = sorted(s for (s, p), v in facts.items() if p == "homeOf" and v == [people] and facts.get((s, "burntBy")) == [crew])
-                if homes:
-                    if not self.fire("custom/allegiance", "goHome", {"member": m, "crew": crew, "motive": motive, "people": people, "place": homes[0]}, f"home-{m.split('/')[1]}"):
-                        sys.exit(f"{m} should have gone home")
-                    self.say(f"    {m} ({motive}) leaves {crew} and goes home to {homes[0]}: its own crew burnt it")
-                    facts = self.snap()
+                gone = sorted(s for (s, p), v in facts.items() if p == "leftCrew" and v == [crew])
+                if prop("followsStrength") and who:
+                    t, ps, what = "followStrength", {"boss": boss, "who": who}, f"follows {who}: {boss} has fallen"
+                elif prop("goesHome") and homes:
+                    t, ps, what = "goHome", {"people": people, "place": homes[0]}, f"goes home to {homes[0]}: its own crew burnt it"
+                elif prop("followsCrowd") and gone:
+                    t, ps, what = "followCrowd", {"other": gone[0]}, f"leaves too, for the Library: {gone[0]} has gone"
+                else:
+                    continue
+                if not self.fire("custom/allegiance", t, {"member": m, "crew": crew, "motive": motive, **ps}, f"{t}-{m.split('/')[1]}"):
+                    sys.exit(f"{m} should have fired {t}")
+                self.say(f"    {m} ({motive}) leaves {crew} and {what}")
+                fired = True
+                facts = self.snap()
+            if not fired:
+                return
 
     def willing(self, facts, crew):
         return any(v == [crew] and facts.get((s, "leans")) == ["pole/tally"] for (s, p), v in facts.items() if p == "memberOf")
@@ -506,29 +517,66 @@ class Walk:
                     break
             else:
                 sys.exit(f"{who} could not bring {piece} home")
-        elif verb == "parley":
-            who, crew, food = node(args[0]), args[1], args[2]
+        elif verb in ("watch", "lure", "intimidate"):
+            who, crew = node(args[0]), args[1]
             facts = self.snap()
             place = self.at(who, facts)
-            members = sorted(s for (s, p), v in facts.items() if p == "memberOf" and v == [crew] and facts.get((s, "leans")) == ["pole/tally"])
-            taken = None
-            for kind, prop in (("rob", "robs"), ("takeBribe", "takesBribes")):
+            members = sorted(s for (s, p), v in facts.items() if p == "memberOf" and v == [crew])
+            seen = lambda m: know(who, m)
+            watched = lambda m: facts.get((seen(m), "of")) == [m]
+            motive = lambda m: facts[(m, "motive")][0]
+            prop = lambda m, pr: facts.get((motive(m), pr)) == ["status/yes"]
+            loyal = [m for m in members if facts.get((m, "leans")) == ["pole/tally"]]
+            if verb == "watch":
                 for m in members:
-                    motive = facts[(m, "motive")][0]
-                    if facts.get((motive, prop)) != ["status/yes"] or (kind == "rob" and facts.get((m, "sated")) == ["status/yes"]):
-                        continue
-                    if not self.fire("custom/allegiance", kind, {"member": m, "crew": crew, "motive": motive, "who": who, "food": food, "place": place}, f"{kind}-{m.split('/')[1]}"):
-                        sys.exit(f"{m} should have taken {food}")
-                    taken = (kind, m, motive)
-                    break
-                if taken:
-                    break
-            if not taken:
-                self.say(f"    {short(who)} offers {food} to {crew}, and nobeast takes it")
-            elif taken[0] == "rob":
-                self.say(f"    {short(who)} offers {food} to {crew}; {taken[1]} ({taken[2]}) robs it and stays")
+                    if not self.fire("custom/allegiance", "watch", {"who": who, "member": m, "crew": crew, "place": place, "seen": seen(m)}, f"watch-{m.split('/')[1]}"):
+                        sys.exit(f"{who} could not watch {m}")
+                    self.say(f"    {short(who)} watches {m}: it {facts[(m, 'tell')][0]}")
+            elif verb == "lure":
+                food = args[2]
+                robber = next((m for m in loyal if prop(m, "robs") and facts.get((m, "sated")) != ["status/yes"]), None)
+                hungry = next((m for m in loyal if prop(m, "takesBribes") and watched(m)), None)
+                if robber:
+                    if not self.fire("custom/allegiance", "rob", {"who": who, "member": robber, "crew": crew, "motive": motive(robber), "food": food, "place": place}, f"rob-{robber.split('/')[1]}"):
+                        sys.exit(f"{robber} should have robbed {who}")
+                    self.say(f"    {short(who)} offers {food} to {crew}; {robber} ({motive(robber)}) robs it and stays")
+                elif hungry:
+                    if not self.fire("custom/allegiance", "lure", {"who": who, "member": hungry, "crew": crew, "motive": motive(hungry), "food": food, "place": place, "seen": seen(hungry)}, f"lure-{hungry.split('/')[1]}"):
+                        sys.exit(f"{hungry} should have taken {food}")
+                    self.say(f"    {short(who)} offers {food} to {hungry} ({motive(hungry)}), who eats, leaves {crew} and goes to the Library's table")
+                else:
+                    self.say(f"    {short(who)} offers {food} to {crew}, and nobeast it has watched will take it")
             else:
-                self.say(f"    {short(who)} offers {food} to {crew}; {taken[1]} ({taken[2]}) eats, leaves the crew and goes to the Library's table")
+                target = next((m for m in loyal if prop(m, "intimidated") and watched(m)), None)
+                if not target:
+                    self.say(f"    {short(who)} finds nobeast in {crew} to intimidate")
+                else:
+                    people = facts[(target, "kin")][0]
+                    home = sorted(s for (s, p), v in facts.items() if p == "homeOf" and v == [people])[0]
+                    boss = facts[(crew, "bossedBy")][0]
+                    ok = self.fire("custom/allegiance", "intimidate", {"who": who, "member": target, "crew": crew, "motive": motive(target), "boss": boss,
+                                                                       "place": place, "seen": seen(target), "people": people, "home": home}, f"intimidate-{target.split('/')[1]}")
+                    self.say(f"    {short(who)} squares up to {target} ({motive(target)}): " +
+                             (f"it leaves {crew} and goes home to {home}" if ok else f"refused, {boss} is right here"))
+        elif verb == "rest":
+            facts = self.snap()
+            for m in sorted(s for (s, p), v in facts.items() if p == "leans" and v == ["pole/common"] and facts.get((s, "at")) == ["place/library"]):
+                facts = self.snap()
+                food = next((f for f in sorted(s for (s, p), v in facts.items() if p == "isFood") if facts.get((f, "at")) == ["place/library"]), None)
+                if food:
+                    if not self.fire("custom/allegiance", "eat", {"member": m, "food": food}, f"eat-{m.split('/')[1]}"):
+                        sys.exit(f"{m} could not eat {food}")
+                    self.say(f"    {m} eats {food} at the Library's table")
+                    continue
+                if not self.fire("custom/allegiance", "starve", {"member": m}, f"starve-{m.split('/')[1]}"):
+                    sys.exit(f"{m} could not starve")
+                belongs = any(v == [m] for (s, p), v in self.snap().items() if p == "holder")
+                if belongs:
+                    self.say(f"    {m} goes hungry, but stays: it was told something at the Library and belongs")
+                elif self.fire("custom/allegiance", "desert", {"member": m, "crew": "crew/hill"}, f"desert-{m.split('/')[1]}"):
+                    self.say(f"    {m} goes hungry, grabs what it can and vanishes in the night, back to Tally's")
+                else:
+                    sys.exit(f"{m} should have deserted")
         elif verb == "fall":
             who, foe, lacked, event = node(args[0]), node(args[1]), args[2], args[3]
             place = self.at(who)
@@ -643,8 +691,11 @@ def main():
     print("\n== Every transition, across all trails")
     # A seal's two transitions are alternatives (cut from either end), and
     # it opens once: one of them firing is the whole of what can happen.
+    # A transition and its Back twin are the same rule read from the other end
+    # of a way, like a seal's two ends: one of them firing covers both.
+    covered = lambda mn, t: (mn, t) in fired or (mn, t[:-4] if t.endswith("Back") else t + "Back") in fired
     never = [(machine_node(m), t) for m in MACHINES if "/ways/" not in m
-             for t, _, _ in transitions(m) if (machine_node(m), t) not in fired]
+             for t, _, _ in transitions(m) if not covered(machine_node(m), t)]
     never += [(machine_node(m), "cut or dig, from either end") for m in MACHINES if "/ways/" in m
               if not any((machine_node(m), t) in fired for t, _, _ in transitions(m))]
     for mnode, t in never:

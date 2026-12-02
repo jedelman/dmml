@@ -26,6 +26,11 @@ commit mints
   declare relation isFood
   declare relation eatenBy
   declare relation sated
+  declare relation leftCrew
+  declare relation followsCrowd
+  declare relation intimidated
+  declare relation starving
+  declare relation anchors
   declare relation fuel
   declare relation burnt
   declare relation burntBy

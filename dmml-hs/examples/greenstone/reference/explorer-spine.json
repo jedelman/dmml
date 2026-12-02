@@ -1,5 +1,5 @@
 {
- "source": "spine(GS) from the Greenstone world map artifact (claude-memory drafts/greenstone/world-map.html, v10: seeded crews, world seed 70), run under node on 2026-12-02",
+ "source": "spine(GS) from the Greenstone world map artifact (claude-memory drafts/greenstone/world-map.html, v11: captains are axes, world seed 286), run under node on 2026-12-02",
  "steps": [
   {
    "beat": 0,
@@ -26,17 +26,27 @@
    ],
    "crews": {
     "edge": "burning",
-    "hill": "hill"
+    "hill": "hill",
+    "mill": "mill",
+    "culvert": "culvert"
    },
    "members": {
+    "culvert1": "culvert",
+    "culvert2": "culvert",
+    "culvert3": "culvert",
     "edge1": "edge",
     "edge2": "edge",
     "edge3": "edge",
-    "edge4": "edge",
     "hill1": "hill",
     "hill2": "hill",
     "hill3": "hill",
-    "hill4": "hill"
+    "hill4": "hill",
+    "hill5": "hill",
+    "mill1": "mill",
+    "mill2": "mill",
+    "mill3": "mill",
+    "mill4": "mill",
+    "mill5": "mill"
    },
    "roadBurnt": false,
    "burns": []
@@ -69,17 +79,27 @@
    ],
    "crews": {
     "edge": "burning",
-    "hill": "hill"
+    "hill": "hill",
+    "mill": "mill",
+    "culvert": "culvert"
    },
    "members": {
+    "culvert1": "culvert",
+    "culvert2": "culvert",
+    "culvert3": "culvert",
     "edge1": "edge",
     "edge2": "edge",
     "edge3": "edge",
-    "edge4": "edge",
     "hill1": "hill",
     "hill2": "hill",
     "hill3": "hill",
-    "hill4": "hill"
+    "hill4": "hill",
+    "hill5": "hill",
+    "mill1": "mill",
+    "mill2": "mill",
+    "mill3": "mill",
+    "mill4": "mill",
+    "mill5": "mill"
    },
    "roadBurnt": false,
    "burns": []
@@ -115,20 +135,32 @@
    ],
    "crews": {
     "edge": "burning",
-    "hill": "hill"
+    "hill": "hill",
+    "mill": "mill",
+    "culvert": "culvert"
    },
    "members": {
+    "culvert1": "culvert",
+    "culvert2": "culvert",
+    "culvert3": "culvert",
     "edge1": "edge",
     "edge2": "edge",
     "edge3": "edge",
-    "edge4": "edge",
     "hill1": "hill",
     "hill2": "hill",
     "hill3": "hill",
-    "hill4": "hill"
+    "hill4": "hill",
+    "hill5": "hill",
+    "mill1": "common",
+    "mill2": "mill",
+    "mill3": "mill",
+    "mill4": "mill",
+    "mill5": "mill"
    },
    "roadBurnt": false,
-   "burns": []
+   "burns": [
+    "mill1 of the mill crew (dominance) follows you now its boss has fallen"
+   ]
   },
   {
    "beat": 3,
@@ -163,17 +195,27 @@
    ],
    "crews": {
     "edge": "burning",
-    "hill": "hill"
+    "hill": "hill",
+    "mill": "mill",
+    "culvert": "culvert"
    },
    "members": {
+    "culvert1": "culvert",
+    "culvert2": "culvert",
+    "culvert3": "culvert",
     "edge1": "edge",
     "edge2": "edge",
     "edge3": "edge",
-    "edge4": "edge",
     "hill1": "hill",
     "hill2": "hill",
     "hill3": "hill",
-    "hill4": "hill"
+    "hill4": "hill",
+    "hill5": "hill",
+    "mill1": "common",
+    "mill2": "mill",
+    "mill3": "mill",
+    "mill4": "mill",
+    "mill5": "mill"
    },
    "roadBurnt": false,
    "burns": []
@@ -213,17 +255,27 @@
    ],
    "crews": {
     "edge": "burning",
-    "hill": "hill"
+    "hill": "hill",
+    "mill": "mill",
+    "culvert": "culvert"
    },
    "members": {
+    "culvert1": "culvert",
+    "culvert2": "culvert",
+    "culvert3": "culvert",
     "edge1": "edge",
     "edge2": "edge",
     "edge3": "edge",
-    "edge4": "edge",
     "hill1": "hill",
     "hill2": "hill",
     "hill3": "hill",
-    "hill4": "hill"
+    "hill4": "hill",
+    "hill5": "hill",
+    "mill1": "common",
+    "mill2": "mill",
+    "mill3": "mill",
+    "mill4": "mill",
+    "mill5": "mill"
    },
    "roadBurnt": false,
    "burns": []
@@ -269,24 +321,33 @@
     "lammas"
    ],
    "crews": {
-    "edge": "mill",
-    "hill": "hill"
+    "edge": "ashbridge",
+    "hill": "hill",
+    "mill": "mill",
+    "culvert": "culvert"
    },
    "members": {
+    "culvert1": "culvert",
+    "culvert2": "culvert",
+    "culvert3": "culvert",
     "edge1": "edge",
     "edge2": "edge",
-    "edge3": "home",
-    "edge4": "edge",
+    "edge3": "edge",
     "hill1": "hill",
     "hill2": "hill",
     "hill3": "hill",
-    "hill4": "hill"
+    "hill4": "hill",
+    "hill5": "hill",
+    "mill1": "common",
+    "mill2": "mill",
+    "mill3": "mill",
+    "mill4": "mill",
+    "mill5": "mill"
    },
    "roadBurnt": false,
    "burns": [
-    "the fire crew burns the ash bridge (the ash trunk): the ash bridge stopped paying when the Buzzard fell",
-    "the fire crew burns Lammas Field (grass): the mill stopped paying when Gnaw fell",
-    "edge3 of the fire crew goes home: its own crew burnt Lammas Field"
+    "the mill crew burns Lammas Field (grass): the mill stopped paying when Gnaw fell",
+    "the fire crew burns the ash bridge (the ash trunk): the ash bridge stopped paying when the Buzzard fell"
    ]
   },
   {
@@ -331,18 +392,28 @@
     "lammas"
    ],
    "crews": {
-    "edge": "mill",
-    "hill": "hill"
+    "edge": "ashbridge",
+    "hill": "hill",
+    "mill": "mill",
+    "culvert": "culvert"
    },
    "members": {
+    "culvert1": "culvert",
+    "culvert2": "culvert",
+    "culvert3": "culvert",
     "edge1": "edge",
     "edge2": "edge",
-    "edge3": "home",
-    "edge4": "edge",
+    "edge3": "edge",
     "hill1": "hill",
     "hill2": "hill",
     "hill3": "hill",
-    "hill4": "hill"
+    "hill4": "hill",
+    "hill5": "hill",
+    "mill1": "common",
+    "mill2": "mill",
+    "mill3": "mill",
+    "mill4": "mill",
+    "mill5": "mill"
    },
    "roadBurnt": false,
    "burns": []
@@ -392,18 +463,28 @@
     "lammas"
    ],
    "crews": {
-    "edge": "mill",
-    "hill": "hill"
+    "edge": "ashbridge",
+    "hill": "hill",
+    "mill": "mill",
+    "culvert": "culvert"
    },
    "members": {
+    "culvert1": "culvert",
+    "culvert2": "culvert",
+    "culvert3": "culvert",
     "edge1": "edge",
     "edge2": "edge",
-    "edge3": "home",
-    "edge4": "edge",
+    "edge3": "edge",
     "hill1": "hill",
     "hill2": "hill",
     "hill3": "hill",
-    "hill4": "hill"
+    "hill4": "hill",
+    "hill5": "hill",
+    "mill1": "common",
+    "mill2": "mill",
+    "mill3": "mill",
+    "mill4": "mill",
+    "mill5": "mill"
    },
    "roadBurnt": false,
    "burns": []
@@ -456,18 +537,28 @@
     "lammas"
    ],
    "crews": {
-    "edge": "mill",
-    "hill": "hill"
+    "edge": "ashbridge",
+    "hill": "hill",
+    "mill": "mill",
+    "culvert": "culvert"
    },
    "members": {
+    "culvert1": "culvert",
+    "culvert2": "culvert",
+    "culvert3": "culvert",
     "edge1": "edge",
     "edge2": "edge",
-    "edge3": "home",
-    "edge4": "edge",
+    "edge3": "edge",
     "hill1": "hill",
     "hill2": "hill",
     "hill3": "hill",
-    "hill4": "hill"
+    "hill4": "hill",
+    "hill5": "hill",
+    "mill1": "common",
+    "mill2": "mill",
+    "mill3": "mill",
+    "mill4": "mill",
+    "mill5": "mill"
    },
    "roadBurnt": false,
    "burns": []
@@ -520,23 +611,31 @@
     "lammas"
    ],
    "crews": {
-    "edge": "mill",
-    "hill": "hill"
+    "edge": "ashbridge",
+    "hill": "hill",
+    "mill": "mill",
+    "culvert": "culvert"
    },
    "members": {
+    "culvert1": "culvert",
+    "culvert2": "culvert",
+    "culvert3": "culvert",
     "edge1": "edge",
     "edge2": "edge",
-    "edge3": "home",
-    "edge4": "edge",
+    "edge3": "edge",
     "hill1": "hill",
     "hill2": "hill",
     "hill3": "hill",
-    "hill4": "common"
+    "hill4": "hill",
+    "hill5": "hill",
+    "mill1": "common",
+    "mill2": "mill",
+    "mill3": "mill",
+    "mill4": "mill",
+    "mill5": "mill"
    },
    "roadBurnt": false,
-   "burns": [
-    "hill4 of the hill crew (dominance) follows you now its boss has fallen"
-   ]
+   "burns": []
   },
   {
    "beat": 10,
@@ -590,21 +689,35 @@
    ],
    "crews": {
     "edge": "culvert",
-    "hill": "hill"
+    "hill": "hill",
+    "mill": "mill",
+    "culvert": "culvert"
    },
    "members": {
-    "edge1": "edge",
+    "culvert1": "common",
+    "culvert2": "common",
+    "culvert3": "common",
+    "edge1": "home",
     "edge2": "edge",
-    "edge3": "home",
-    "edge4": "edge",
+    "edge3": "edge",
     "hill1": "hill",
     "hill2": "hill",
     "hill3": "hill",
-    "hill4": "common"
+    "hill4": "hill",
+    "hill5": "hill",
+    "mill1": "common",
+    "mill2": "mill",
+    "mill3": "mill",
+    "mill4": "mill",
+    "mill5": "mill"
    },
    "roadBurnt": false,
    "burns": [
-    "the fire crew burns the Carr (reeds): the culvert stopped paying when the Rat King fell"
+    "culvert2 of the culvert crew (dominance) follows you now its boss has fallen",
+    "culvert3 of the culvert crew (conformity) leaves too, now one of its crew has gone",
+    "culvert1 of the culvert crew (conformity) leaves too, now one of its crew has gone",
+    "the fire crew burns the Carr (reeds): the culvert stopped paying when the Rat King fell",
+    "edge1 of the fire crew (kin) goes home: its own crew burnt the Carr"
    ]
   },
   {
@@ -659,17 +772,27 @@
    ],
    "crews": {
     "edge": "culvert",
-    "hill": "hill"
+    "hill": "hill",
+    "mill": "mill",
+    "culvert": "culvert"
    },
    "members": {
-    "edge1": "edge",
+    "culvert1": "common",
+    "culvert2": "common",
+    "culvert3": "common",
+    "edge1": "home",
     "edge2": "edge",
-    "edge3": "home",
-    "edge4": "edge",
+    "edge3": "edge",
     "hill1": "hill",
     "hill2": "hill",
     "hill3": "hill",
-    "hill4": "common"
+    "hill4": "hill",
+    "hill5": "hill",
+    "mill1": "common",
+    "mill2": "mill",
+    "mill3": "mill",
+    "mill4": "mill",
+    "mill5": "mill"
    },
    "roadBurnt": false,
    "burns": []
@@ -726,17 +849,27 @@
    ],
    "crews": {
     "edge": "culvert",
-    "hill": "hill"
+    "hill": "hill",
+    "mill": "mill",
+    "culvert": "culvert"
    },
    "members": {
-    "edge1": "edge",
+    "culvert1": "common",
+    "culvert2": "common",
+    "culvert3": "common",
+    "edge1": "home",
     "edge2": "edge",
-    "edge3": "home",
-    "edge4": "edge",
+    "edge3": "edge",
     "hill1": "hill",
     "hill2": "hill",
     "hill3": "hill",
-    "hill4": "common"
+    "hill4": "hill",
+    "hill5": "hill",
+    "mill1": "common",
+    "mill2": "mill",
+    "mill3": "mill",
+    "mill4": "mill",
+    "mill5": "mill"
    },
    "roadBurnt": false,
    "burns": []
@@ -793,17 +926,27 @@
    ],
    "crews": {
     "edge": "carr",
-    "hill": "hill"
+    "hill": "hill",
+    "mill": "mill",
+    "culvert": "culvert"
    },
    "members": {
-    "edge1": "edge",
+    "culvert1": "common",
+    "culvert2": "common",
+    "culvert3": "common",
+    "edge1": "home",
     "edge2": "edge",
-    "edge3": "home",
-    "edge4": "edge",
+    "edge3": "edge",
     "hill1": "hill",
     "hill2": "hill",
     "hill3": "hill",
-    "hill4": "common"
+    "hill4": "hill",
+    "hill5": "hill",
+    "mill1": "common",
+    "mill2": "mill",
+    "mill3": "mill",
+    "mill4": "mill",
+    "mill5": "mill"
    },
    "roadBurnt": true,
    "burns": [
@@ -859,26 +1002,40 @@
     "ashbridge",
     "burning",
     "carr",
+    "fields",
+    "hedge",
     "hillfoot",
     "lammas"
    ],
    "crews": {
     "edge": "burning",
-    "hill": "hill"
+    "hill": "hill",
+    "mill": "fields",
+    "culvert": "culvert"
    },
    "members": {
-    "edge1": "edge",
+    "culvert1": "common",
+    "culvert2": "common",
+    "culvert3": "common",
+    "edge1": "home",
     "edge2": "edge",
-    "edge3": "home",
-    "edge4": "edge",
+    "edge3": "edge",
     "hill1": "hill",
     "hill2": "hill",
     "hill3": "hill",
-    "hill4": "common"
+    "hill4": "hill",
+    "hill5": "hill",
+    "mill1": "common",
+    "mill2": "mill",
+    "mill3": "mill",
+    "mill4": "mill",
+    "mill5": "mill"
    },
    "roadBurnt": true,
    "burns": [
-    "the fire crew burns the foot of Tithe Hill (grass): the fire’s edge stopped paying when Old Smoke fell"
+    "the fire crew burns the foot of Tithe Hill (grass): the fire’s edge stopped paying when Old Smoke fell",
+    "the mill crew burns the Long Hedge (hedge): it stands at the Library’s gate",
+    "the mill crew burns the North Fields (grass): it stands at the Library’s gate"
    ]
   },
   {
@@ -930,22 +1087,34 @@
     "ashbridge",
     "burning",
     "carr",
+    "fields",
+    "hedge",
     "hillfoot",
     "lammas"
    ],
    "crews": {
     "edge": "burning",
-    "hill": "hill"
+    "hill": "hill",
+    "mill": "fields",
+    "culvert": "culvert"
    },
    "members": {
-    "edge1": "edge",
+    "culvert1": "common",
+    "culvert2": "common",
+    "culvert3": "common",
+    "edge1": "home",
     "edge2": "edge",
-    "edge3": "home",
-    "edge4": "edge",
+    "edge3": "edge",
     "hill1": "hill",
     "hill2": "hill",
     "hill3": "hill",
-    "hill4": "common"
+    "hill4": "hill",
+    "hill5": "hill",
+    "mill1": "common",
+    "mill2": "mill",
+    "mill3": "mill",
+    "mill4": "mill",
+    "mill5": "mill"
    },
    "roadBurnt": true,
    "burns": []

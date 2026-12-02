@@ -1,11 +1,31 @@
 commit actors
+  captain/chatterjack :: a kind/beast
+  captain/chatterjack . name = "Chatterjack"
+  captain/chatterjack `at` place/granary
+  captain/chatterjack `source` source/design
+  captain/gnaw `anchors` motive/hunger
+  captain/chatterjack `anchors` motive/plunder
+  captain/ratking `anchors` motive/conformity
+  captain/oldsmoke `anchors` motive/revenge
+  crew/mill :: a kind/crew
+  crew/mill . name = "the mill crew"
+  crew/mill `at` place/mill
+  crew/mill `source` source/proposed
+  crew/culvert :: a kind/crew
+  crew/culvert . name = "the culvert crew"
+  crew/culvert `at` place/culvert
+  crew/culvert `source` source/proposed
   crew/edge `bossedBy` captain/oldsmoke
-  crew/hill `bossedBy` captain/hollowhorn
+  crew/hill `bossedBy` captain/chatterjack
+  crew/mill `bossedBy` captain/gnaw
+  crew/culvert `bossedBy` captain/ratking
   motive/dominance `followsStrength` status/yes
-  motive/dominance `robs` status/yes
+  motive/dominance `intimidated` status/yes
   motive/hunger `takesBribes` status/yes
-  motive/wages `robs` status/yes
+  motive/plunder `robs` status/yes
+  motive/conformity `followsCrowd` status/yes
   motive/kin `goesHome` status/yes
+  motive/revenge . name = "revenge, the hardest to turn"
   place/hedge `homeOf` people/hedge
   place/lammas `homeOf` people/hedge
   place/carr `homeOf` people/carr
@@ -28,3 +48,13 @@ commit actors
   food/broth `at` place/library
   food/broth `isFood` status/yes
   food/broth `source` source/proposed
+  food/crumble :: a kind/food
+  food/crumble . name = "a crumble from Tamsin's pot"
+  food/crumble `at` place/library
+  food/crumble `isFood` status/yes
+  food/crumble `source` source/proposed
+  food/cordial :: a kind/food
+  food/cordial . name = "a flask of cordial from Tamsin's pot"
+  food/cordial `at` place/library
+  food/cordial `isFood` status/yes
+  food/cordial `source` source/proposed
