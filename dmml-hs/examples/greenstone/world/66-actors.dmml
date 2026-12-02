@@ -1,0 +1,30 @@
+commit actors
+  crew/edge `bossedBy` captain/oldsmoke
+  crew/hill `bossedBy` captain/hollowhorn
+  motive/dominance `followsStrength` status/yes
+  motive/dominance `robs` status/yes
+  motive/hunger `takesBribes` status/yes
+  motive/wages `robs` status/yes
+  motive/kin `goesHome` status/yes
+  place/hedge `homeOf` people/hedge
+  place/lammas `homeOf` people/hedge
+  place/carr `homeOf` people/carr
+  place/heron `homeOf` people/carr
+  place/pollard `homeOf` people/carr
+  place/fields `homeOf` people/hares
+  place/barrows `homeOf` people/delvers
+  place/coppice `homeOf` people/sleepers
+  place/mistwood `homeOf` people/sleepers
+  pole/common . name = "the Common"
+  pole/home . name = "Home and Tribe"
+  pole/tally . name = "Tally"
+  food/pasty :: a kind/food
+  food/pasty . name = "a pasty from Tamsin's pot"
+  food/pasty `at` place/library
+  food/pasty `isFood` status/yes
+  food/pasty `source` source/proposed
+  food/broth :: a kind/food
+  food/broth . name = "a flask of broth from Tamsin's pot"
+  food/broth `at` place/library
+  food/broth `isFood` status/yes
+  food/broth `source` source/proposed

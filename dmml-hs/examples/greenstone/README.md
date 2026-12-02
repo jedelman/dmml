@@ -103,6 +103,9 @@ or falls; which transition to try), never facts:
   is untied. Ash comes late, Tally answers four foremen at once, and the fire
   crew ends up west of the gorge, so at Red sky it burns the Long Hedge and the
   North Fields. On the spine the siege burns nothing. Same rules, another fire.
+- **parley** carries two of Tamsin's meals up Tithe Hill to the hill crew. On
+  world seed 70 the bully robs the first, and a hungry member takes the second
+  and leaves for the Library's table.
 - **fall** is the social one.
   - Wick sees the page fall to Gnaw at the mill for lack of a parry, and the
     satchel drops an acorn.
@@ -194,6 +197,13 @@ edge, embers burn the east hedge road, and red sky opens the Granary.
   - `prowl`: the crews walk by road only, never a gap the commons cut and never
     into the Library.
   Fuel and the two crews are in `world/65-fire.dmml`.
+- `custom/allegiance`: the crews' members, seeded (`world/70-seeded.dmml`,
+  written by the explorer's generator from world seed 70). Each leans toward
+  the Common, Home/Tribe or Tally (Jason, 2026-12-02). Crises move them,
+  deterministically: a boss beaten (dominance follows you), a crew burning a
+  member's own people's place (kin go home). Offering food at the crew's place
+  gets you robbed (dominance, wages) or brings a hungry member to the table.
+  A crew acts only while someone still leans Tally.
 - `world/hedgefolk` and `world/carrfolk`: the rope and the coracle.
 
 **The check against the explorer.** The world map's explorer
@@ -201,8 +211,8 @@ edge, embers burn the east hedge road, and red sky opens the Granary.
 node) lists which places the page can reach at each of its 16 beats. The spine
 trail walks the same beats in DMML. At each `reach` intent, the runner reads
 DMML's snapshot and requires the same set of places, the same burnt places,
-the same crew positions and the same state of the east hedge road. All 16 beats
-match.
+the same crew positions, the same state of the east hedge road and the same
+allegiance for every crew member. All 16 beats match.
 
 **Open design questions** this surfaced, for Jason:
 - **The culvert opens to the Carr with no requirement,** and the Carr is open
@@ -239,7 +249,7 @@ the architecture, how it's held honest, findings and what's open. In short:
   machines live in its world as facts, as they do in dmml-hs.
 - **`engine/semantics.py`** runs 13 cases, one core DMML rule each, with dmml-hs
   as the oracle.
-- **`engine/conformance.mjs`** replays every firing of every trail (1,878) and
+- **`engine/conformance.mjs`** replays every firing of every trail (2,120) and
   every semantics case in the JavaScript runtime. It requires the same outcome,
   the same refusal reason, and the same world at the end, machine facts
   included.
@@ -279,8 +289,8 @@ Then it walks each trail:
    The runner reads the guards to know which revelations to try. DMML evaluates
    every one it fires; if DMML refuses one the runner expected, the run stops.
 3. At the end of each trail, DMML is asked about every revelation the runner
-   thinks still can't fire, and must refuse each one. 527 such refusals were
-   confirmed across the four trails, so the runner's reading and DMML's can't
+   thinks still can't fire, and must refuse each one. 679 such refusals were
+   confirmed across the five trails, so the runner's reading and DMML's can't
    silently drift apart.
 4. It runs `check-citations`, `render-snapshot` and the depth check on the end
    state.
@@ -295,7 +305,7 @@ walk log, DMML's end-state snapshot and the depth report. Each spawned acorn
 also writes 54 commits of machine facts. Those are left out of `out/` to keep
 it readable, but they're in the snapshot.
 
-The run makes 1,878 `fire-transition` calls and takes about two minutes.
+The run makes 2,120 `fire-transition` calls and takes about two minutes.
 
 **Results:**
 - **spine:**

@@ -10,6 +10,22 @@ commit mints
   declare relation of
   declare relation from
   declare relation tells
+  declare relation memberOf
+  declare relation leans
+  declare relation motive
+  declare relation kin
+  declare relation bossedBy
+  declare relation beatenBy
+  declare relation follows
+  declare relation loyalty
+  declare relation followsStrength
+  declare relation goesHome
+  declare relation takesBribes
+  declare relation robs
+  declare relation homeOf
+  declare relation isFood
+  declare relation eatenBy
+  declare relation sated
   declare relation fuel
   declare relation burnt
   declare relation burntBy
@@ -47,6 +63,9 @@ commit mints
   declare attribute row
   declare attribute layer
   declare attribute text
+  declare attribute seed
+  declare attribute seededBy
+  declare attribute tell
   declare attribute name
   declare attribute said
 

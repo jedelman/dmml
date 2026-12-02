@@ -20,6 +20,13 @@ every step and every burn, and its guards are the reasons (custom/burning).
 The world map's explorer runs the same rule, and "reach N" compares what has
 burnt and where the crews stand, as well as where the page can go.
 
+The crews' members come from the world's seed (world/70-seeded.dmml, written by
+the explorer's own generator). After every intent, and after each job of
+Tally's turn, the runner tries the crises (custom/allegiance) for every member,
+in order: a boss beaten, a crew burning a member's own people's place. A crew
+acts only while a member still leans Tally. "parley" offers food to a crew:
+anyone who robs takes it first, then anyone hungry.
+
 After every intent, each beast tries to put together what it knows: for every
 revelation transition, if that beast holds every knowing the transition asks
 for, the runner fires it through fire-transition, and DMML decides. The runner
@@ -274,7 +281,37 @@ class Walk:
         for t in ("toAsh", "toEmbers", "toRedSky"):
             if self.fire("fire/burning", t, {}, f"{t}-burning"):
                 self.say(f"    the Burning turns: {t[2:]}")
+        self.crises()
         self.tally()
+
+    def crises(self):
+        """Deterministic crises, member by member: a boss beaten, a member's people's place burnt by its own crew."""
+        facts = self.snap()
+        for m in sorted(s for (s, p), v in facts.items() if p == "memberOf"):
+            crew = (facts.get((m, "memberOf")) or [None])[0]
+            if not crew or facts.get((m, "leans")) != ["pole/tally"]:
+                continue
+            motive = facts[(m, "motive")][0]
+            prop = lambda pr: facts.get((motive, pr)) == ["status/yes"]
+            boss = facts[(crew, "bossedBy")][0]
+            who = (facts.get((boss, "beatenBy")) or [None])[0]
+            if prop("followsStrength") and who:
+                if not self.fire("custom/allegiance", "followStrength", {"member": m, "crew": crew, "motive": motive, "boss": boss, "who": who}, f"follow-{m.split('/')[1]}"):
+                    sys.exit(f"{m} should have followed {who}")
+                self.say(f"    {m} ({motive}) leaves {crew} and follows {who}: {boss} has fallen")
+                facts = self.snap()
+                continue
+            if prop("goesHome"):
+                people = facts[(m, "kin")][0]
+                homes = sorted(s for (s, p), v in facts.items() if p == "homeOf" and v == [people] and facts.get((s, "burntBy")) == [crew])
+                if homes:
+                    if not self.fire("custom/allegiance", "goHome", {"member": m, "crew": crew, "motive": motive, "people": people, "place": homes[0]}, f"home-{m.split('/')[1]}"):
+                        sys.exit(f"{m} should have gone home")
+                    self.say(f"    {m} ({motive}) leaves {crew} and goes home to {homes[0]}: its own crew burnt it")
+                    facts = self.snap()
+
+    def willing(self, facts, crew):
+        return any(v == [crew] and facts.get((s, "leans")) == ["pole/tally"] for (s, p), v in facts.items() if p == "memberOf")
 
     def road(self, facts, way):
         """A way the crews can use: free, passable, and not a gap the commons cut."""
@@ -326,6 +363,8 @@ class Walk:
                 jobs += [("siege", [q], (q, w)) for q, w, _ in self.roads_from(facts, "place/library") if facts.get((q, "fuel"))]
             best = None
             for ci, crew in enumerate(CREWS):
+                if not self.willing(facts, crew):
+                    continue
                 dist, prev = self.crew_reach(facts, self.at(crew, facts))
                 for ji, (kind, ends, what) in enumerate(jobs):
                     for ti, t in enumerate(ends):
@@ -361,6 +400,7 @@ class Walk:
             else:
                 q, w = what
                 self.burn("besiege", crew, {"place": q, "way": w, "fuel": facts[(q, "fuel")][0]}, f"burns {q} at the Library's gate")
+            self.crises()
         sys.exit("the crews never settled")
 
     def think(self):
@@ -466,6 +506,29 @@ class Walk:
                     break
             else:
                 sys.exit(f"{who} could not bring {piece} home")
+        elif verb == "parley":
+            who, crew, food = node(args[0]), args[1], args[2]
+            facts = self.snap()
+            place = self.at(who, facts)
+            members = sorted(s for (s, p), v in facts.items() if p == "memberOf" and v == [crew] and facts.get((s, "leans")) == ["pole/tally"])
+            taken = None
+            for kind, prop in (("rob", "robs"), ("takeBribe", "takesBribes")):
+                for m in members:
+                    motive = facts[(m, "motive")][0]
+                    if facts.get((motive, prop)) != ["status/yes"] or (kind == "rob" and facts.get((m, "sated")) == ["status/yes"]):
+                        continue
+                    if not self.fire("custom/allegiance", kind, {"member": m, "crew": crew, "motive": motive, "who": who, "food": food, "place": place}, f"{kind}-{m.split('/')[1]}"):
+                        sys.exit(f"{m} should have taken {food}")
+                    taken = (kind, m, motive)
+                    break
+                if taken:
+                    break
+            if not taken:
+                self.say(f"    {short(who)} offers {food} to {crew}, and nobeast takes it")
+            elif taken[0] == "rob":
+                self.say(f"    {short(who)} offers {food} to {crew}; {taken[1]} ({taken[2]}) robs it and stays")
+            else:
+                self.say(f"    {short(who)} offers {food} to {crew}; {taken[1]} ({taken[2]}) eats, leaves the crew and goes to the Library's table")
         elif verb == "fall":
             who, foe, lacked, event = node(args[0]), node(args[1]), args[2], args[3]
             place = self.at(who)
@@ -482,13 +545,15 @@ class Walk:
             note = step["note"]
             burnt = sorted(s.split("/")[1] for (s, p), v in facts.items() if p == "burnt" and v == ["status/yes"] and s.startswith("place/"))
             crews = {c.split("/")[1]: self.at(c, facts).split("/")[1] for c in CREWS}
+            members = {s.split("/")[1]: (facts.get((s, "memberOf")) or facts[(s, "leans")])[0].split("/")[1]
+                       for (s, p), v in facts.items() if p == "motive" and s.startswith("member/")}
             road = facts.get(("way/hedge/carr", "burnt")) == ["status/yes"]
-            fire_ok = burnt == step["burnt"] and crews == step["crews"] and road == step["roadBurnt"]
+            fire_ok = burnt == step["burnt"] and crews == step["crews"] and road == step["roadBurnt"] and members == step["members"]
             if mine == ref and fire_ok:
                 self.say(f"    reach {k} ({note}): {len(mine)} places, {len(burnt)} burnt, crews at {crews['edge']} and {crews['hill']}, same as the explorer")
             else:
                 self.say(f"    reach {k} ({note}): DIFFERS from the explorer. only DMML: {sorted(mine - ref)}; only explorer: {sorted(ref - mine)}; "
-                         f"burnt {burnt} vs {step['burnt']}; crews {crews} vs {step['crews']}; road burnt {road} vs {step['roadBurnt']}")
+                         f"burnt {burnt} vs {step['burnt']}; crews {crews} vs {step['crews']}; road burnt {road} vs {step['roadBurnt']}; members {members} vs {step['members']}")
             self.reached.append((k, mine == ref and fire_ok))
             return
         elif verb in ("fire", "refuse"):

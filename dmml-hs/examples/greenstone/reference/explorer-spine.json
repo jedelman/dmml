@@ -1,5 +1,5 @@
 {
- "source": "spine(GS) from the Greenstone world map artifact (claude-memory drafts/greenstone/world-map.html, v9: Tally's crews set the fires), run under node on 2026-12-01",
+ "source": "spine(GS) from the Greenstone world map artifact (claude-memory drafts/greenstone/world-map.html, v10: seeded crews, world seed 70), run under node on 2026-12-02",
  "steps": [
   {
    "beat": 0,
@@ -27,6 +27,16 @@
    "crews": {
     "edge": "burning",
     "hill": "hill"
+   },
+   "members": {
+    "edge1": "edge",
+    "edge2": "edge",
+    "edge3": "edge",
+    "edge4": "edge",
+    "hill1": "hill",
+    "hill2": "hill",
+    "hill3": "hill",
+    "hill4": "hill"
    },
    "roadBurnt": false,
    "burns": []
@@ -60,6 +70,16 @@
    "crews": {
     "edge": "burning",
     "hill": "hill"
+   },
+   "members": {
+    "edge1": "edge",
+    "edge2": "edge",
+    "edge3": "edge",
+    "edge4": "edge",
+    "hill1": "hill",
+    "hill2": "hill",
+    "hill3": "hill",
+    "hill4": "hill"
    },
    "roadBurnt": false,
    "burns": []
@@ -96,6 +116,16 @@
    "crews": {
     "edge": "burning",
     "hill": "hill"
+   },
+   "members": {
+    "edge1": "edge",
+    "edge2": "edge",
+    "edge3": "edge",
+    "edge4": "edge",
+    "hill1": "hill",
+    "hill2": "hill",
+    "hill3": "hill",
+    "hill4": "hill"
    },
    "roadBurnt": false,
    "burns": []
@@ -134,6 +164,16 @@
    "crews": {
     "edge": "burning",
     "hill": "hill"
+   },
+   "members": {
+    "edge1": "edge",
+    "edge2": "edge",
+    "edge3": "edge",
+    "edge4": "edge",
+    "hill1": "hill",
+    "hill2": "hill",
+    "hill3": "hill",
+    "hill4": "hill"
    },
    "roadBurnt": false,
    "burns": []
@@ -174,6 +214,16 @@
    "crews": {
     "edge": "burning",
     "hill": "hill"
+   },
+   "members": {
+    "edge1": "edge",
+    "edge2": "edge",
+    "edge3": "edge",
+    "edge4": "edge",
+    "hill1": "hill",
+    "hill2": "hill",
+    "hill3": "hill",
+    "hill4": "hill"
    },
    "roadBurnt": false,
    "burns": []
@@ -222,10 +272,21 @@
     "edge": "mill",
     "hill": "hill"
    },
+   "members": {
+    "edge1": "edge",
+    "edge2": "edge",
+    "edge3": "home",
+    "edge4": "edge",
+    "hill1": "hill",
+    "hill2": "hill",
+    "hill3": "hill",
+    "hill4": "hill"
+   },
    "roadBurnt": false,
    "burns": [
     "the fire crew burns the ash bridge (the ash trunk): the ash bridge stopped paying when the Buzzard fell",
-    "the fire crew burns Lammas Field (grass): the mill stopped paying when Gnaw fell"
+    "the fire crew burns Lammas Field (grass): the mill stopped paying when Gnaw fell",
+    "edge3 of the fire crew goes home: its own crew burnt Lammas Field"
    ]
   },
   {
@@ -272,6 +333,16 @@
    "crews": {
     "edge": "mill",
     "hill": "hill"
+   },
+   "members": {
+    "edge1": "edge",
+    "edge2": "edge",
+    "edge3": "home",
+    "edge4": "edge",
+    "hill1": "hill",
+    "hill2": "hill",
+    "hill3": "hill",
+    "hill4": "hill"
    },
    "roadBurnt": false,
    "burns": []
@@ -323,6 +394,16 @@
    "crews": {
     "edge": "mill",
     "hill": "hill"
+   },
+   "members": {
+    "edge1": "edge",
+    "edge2": "edge",
+    "edge3": "home",
+    "edge4": "edge",
+    "hill1": "hill",
+    "hill2": "hill",
+    "hill3": "hill",
+    "hill4": "hill"
    },
    "roadBurnt": false,
    "burns": []
@@ -378,6 +459,16 @@
     "edge": "mill",
     "hill": "hill"
    },
+   "members": {
+    "edge1": "edge",
+    "edge2": "edge",
+    "edge3": "home",
+    "edge4": "edge",
+    "hill1": "hill",
+    "hill2": "hill",
+    "hill3": "hill",
+    "hill4": "hill"
+   },
    "roadBurnt": false,
    "burns": []
   },
@@ -432,8 +523,20 @@
     "edge": "mill",
     "hill": "hill"
    },
+   "members": {
+    "edge1": "edge",
+    "edge2": "edge",
+    "edge3": "home",
+    "edge4": "edge",
+    "hill1": "hill",
+    "hill2": "hill",
+    "hill3": "hill",
+    "hill4": "common"
+   },
    "roadBurnt": false,
-   "burns": []
+   "burns": [
+    "hill4 of the hill crew (dominance) follows you now its boss has fallen"
+   ]
   },
   {
    "beat": 10,
@@ -488,6 +591,16 @@
    "crews": {
     "edge": "culvert",
     "hill": "hill"
+   },
+   "members": {
+    "edge1": "edge",
+    "edge2": "edge",
+    "edge3": "home",
+    "edge4": "edge",
+    "hill1": "hill",
+    "hill2": "hill",
+    "hill3": "hill",
+    "hill4": "common"
    },
    "roadBurnt": false,
    "burns": [
@@ -548,6 +661,16 @@
     "edge": "culvert",
     "hill": "hill"
    },
+   "members": {
+    "edge1": "edge",
+    "edge2": "edge",
+    "edge3": "home",
+    "edge4": "edge",
+    "hill1": "hill",
+    "hill2": "hill",
+    "hill3": "hill",
+    "hill4": "common"
+   },
    "roadBurnt": false,
    "burns": []
   },
@@ -605,6 +728,16 @@
     "edge": "culvert",
     "hill": "hill"
    },
+   "members": {
+    "edge1": "edge",
+    "edge2": "edge",
+    "edge3": "home",
+    "edge4": "edge",
+    "hill1": "hill",
+    "hill2": "hill",
+    "hill3": "hill",
+    "hill4": "common"
+   },
    "roadBurnt": false,
    "burns": []
   },
@@ -661,6 +794,16 @@
    "crews": {
     "edge": "carr",
     "hill": "hill"
+   },
+   "members": {
+    "edge1": "edge",
+    "edge2": "edge",
+    "edge3": "home",
+    "edge4": "edge",
+    "hill1": "hill",
+    "hill2": "hill",
+    "hill3": "hill",
+    "hill4": "common"
    },
    "roadBurnt": true,
    "burns": [
@@ -723,6 +866,16 @@
     "edge": "burning",
     "hill": "hill"
    },
+   "members": {
+    "edge1": "edge",
+    "edge2": "edge",
+    "edge3": "home",
+    "edge4": "edge",
+    "hill1": "hill",
+    "hill2": "hill",
+    "hill3": "hill",
+    "hill4": "common"
+   },
    "roadBurnt": true,
    "burns": [
     "the fire crew burns the foot of Tithe Hill (grass): the fire’s edge stopped paying when Old Smoke fell"
@@ -783,6 +936,16 @@
    "crews": {
     "edge": "burning",
     "hill": "hill"
+   },
+   "members": {
+    "edge1": "edge",
+    "edge2": "edge",
+    "edge3": "home",
+    "edge4": "edge",
+    "hill1": "hill",
+    "hill2": "hill",
+    "hill3": "hill",
+    "hill4": "common"
    },
    "roadBurnt": true,
    "burns": []

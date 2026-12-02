@@ -10,6 +10,7 @@ machine captain/hollowhorn
     retract standing
     assert beaten
     assert self `beaten` status/yes
+    assert self `beatenBy` $who
     assert $place `arrears` status/yes
     retract piece/hollowhorn `heldBy` self
     assert piece/hollowhorn `at` $place

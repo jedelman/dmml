@@ -75,7 +75,7 @@ dropped every transition's `to`): the export refused and wrote nothing.
   which places the page can reach at each of 16 beats, what has burnt and where
   the crews stand. DMML must agree at each beat. All 16 match.
 - **Against dmml-hs, firing by firing.** `run.py` records every firing it asks
-  dmml-hs for: 1,878 across four trails, 503 fired and 1,375 refused. The
+  dmml-hs for: 2,120 across five trails, 542 fired and 1,578 refused. The
   JavaScript runtime replays them from the deployed world. It must reach the
   same outcome each time and the same world at the end. It does: zero
   mismatches.
@@ -335,6 +335,34 @@ fighting: "That's the core of it: an evolving game world, not a perfect script."
       On the spine, the siege burns nothing. Without the hoard, `besiege` would never fire, and the runner counts a
       transition no trail fires as dead content.
 
+17. **Seeded actors, and the multipolar world (2026-12-02).** Jason: "seed a random graph of NPCs so that the
+    player isn't just memorizing a map of attitutdes"; "Crises should alter attitudes deterministically, but the
+    seeded attitudes can be random. Each world should have a stored random seed for reproducibility"; "Runtime
+    randomness belongs to combat"; "The multipolarity shakes out as Common<->Home/Tribe<->Tally".
+    - **The seed is a fact.** `world/70-seeded.dmml` is written by the world map explorer's own `generate(seed)`
+      (prose side, like the reference). It records `world/greenstone . seed`, and each crew member gets a motive
+      (dominance, hunger, wages, kin), a people and a pole (`leans pole/tally`).
+    - **Which motives move which way is data:** `motive/dominance followsStrength`, `motive/hunger takesBribes`,
+      `motive/wages robs`, `motive/kin goesHome` (`world/66-actors.dmml`). A seed could vary these too.
+    - **`custom/allegiance`.** One transition per crisis or move, guarded by the experience:
+      - `followStrength`: the crew's boss is `beatenBy` you, which every captain's `beaten` now records.
+      - `goHome`: your own crew burnt your people's place.
+      - `takeBribe`: food offered where you stand. The member leaves the crew for the Library's table.
+      - `rob`: the food is taken, once. `not $member sated` is a negated guard on a parameter, which the gate
+        exempts.
+      - The crises are deterministic. The runner tries them member by member after every intent and after each
+        of Tally's jobs, and the explorer does the same.
+    - **Crews act only while someone still leans Tally,** so defections change the fire. `reach N` now also
+      compares every member's allegiance against the explorer.
+    - **The world seed is 70,** chosen because on it every transition fires on some trail. On 155, Old Smoke's
+      bullies desert before Red sky, so the hoard's siege never comes and `besiege` would go unfired.
+    - **`trails/parley.trail`:** the first meal offered to the hill crew is robbed by its bully, and the second
+      is taken by a hungry member, who goes to the table. The spine beats Hollowhorn first, and the bully follows
+      the page out of the crew. That's a crew split.
+    - **Across 3,000 seeds on the spine's one order of play,** the fire takes 2 shapes, but the crews end in 54
+      different allegiance profiles and the ledger tells 93 different stories. Attitudes vary the social world far
+      more than the fire, until the page acts socially (parley) or there are more crews. That's the next lever.
+
 ## Open
 
 - **Skill across, and the Burning.** With the Buzzard beaten by skill alone, the foot of Tithe Hill also leads to the
@@ -345,6 +373,10 @@ fighting: "That's the core of it: an evolving game world, not a perfect script."
   opens a way).
 - **The runner's snapshot reading** drops multi-valued facts to "?". It's fine while the runner reads only
   single-valued facts, but it's a trap (finding 16).
+- **The multipolar world, next** (design.md): every captain's retinue as a seeded crew; captains turned into
+  companions; beaten and spared; loyalty that can fail; commoners defecting toward Tally or home; social sparring
+  with the five verbs; seeding stands of trees and the crews' inner dynamics; a harness that runs the checks on
+  many seeds.
 - **Crews in the game.** The 3D slice runs the deployed machines but not yet Tally's turn. It needs the crews' pick in
   JavaScript, which is part of the planner.
 - **The game's log back through dmml-hs.** Conformance runs dmml-hs's firings through the JS runtime. The reverse

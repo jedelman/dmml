@@ -1,0 +1,59 @@
+machine custom/allegiance
+  states
+    kept
+
+  transition followStrength(member, crew, motive, boss, who)
+    guard $member `memberOf` $crew
+    guard $member `leans` pole/tally
+    guard $member `motive` $motive
+    guard $motive `followsStrength` status/yes
+    guard $crew `bossedBy` $boss
+    guard $boss `beatenBy` $who
+    retract $member `memberOf` $crew
+    retract $member `leans` pole/tally
+    assert $member `leans` pole/common
+    assert $member `follows` $who
+    assert $member `loyalty` loyalty/low
+
+  transition goHome(member, crew, motive, people, place)
+    guard $member `memberOf` $crew
+    guard $member `leans` pole/tally
+    guard $member `motive` $motive
+    guard $motive `goesHome` status/yes
+    guard $member `kin` $people
+    guard $place `homeOf` $people
+    guard $place `burntBy` $crew
+    retract $member `memberOf` $crew
+    retract $member `leans` pole/tally
+    assert $member `leans` pole/home
+    assert $member `at` $place
+
+  transition takeBribe(member, crew, motive, who, food, place)
+    guard $member `memberOf` $crew
+    guard $member `leans` pole/tally
+    guard $member `motive` $motive
+    guard $motive `takesBribes` status/yes
+    guard $crew `at` $place
+    guard $who `at` $place
+    guard $food `heldBy` $who
+    guard $food `isFood` status/yes
+    retract $food `heldBy` $who
+    assert $food `eatenBy` $member
+    retract $member `memberOf` $crew
+    retract $member `leans` pole/tally
+    assert $member `leans` pole/common
+    assert $member `at` place/library
+
+  transition rob(member, crew, motive, who, food, place)
+    guard $member `memberOf` $crew
+    guard $member `leans` pole/tally
+    guard $member `motive` $motive
+    guard $motive `robs` status/yes
+    guard not $member `sated` status/yes
+    guard $crew `at` $place
+    guard $who `at` $place
+    guard $food `heldBy` $who
+    guard $food `isFood` status/yes
+    retract $food `heldBy` $who
+    assert $food `heldBy` $member
+    assert $member `sated` status/yes

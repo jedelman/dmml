@@ -1,0 +1,51 @@
+commit seeded
+  world/greenstone . seed = "70"
+  world/greenstone . seededBy = "the world map explorer's generate(seed), v10, run under node on 2026-12-02"
+  member/edge1 :: a kind/beast
+  member/edge1 `memberOf` crew/edge
+  member/edge1 `motive` motive/hunger
+  member/edge1 `kin` people/carr
+  member/edge1 `leans` pole/tally
+  member/edge1 . tell = "thin and grumbling, with an eye on your satchel"
+  member/edge2 :: a kind/beast
+  member/edge2 `memberOf` crew/edge
+  member/edge2 `motive` motive/hunger
+  member/edge2 `kin` people/sleepers
+  member/edge2 `leans` pole/tally
+  member/edge2 . tell = "thin and grumbling, with an eye on your satchel"
+  member/edge3 :: a kind/beast
+  member/edge3 `memberOf` crew/edge
+  member/edge3 `motive` motive/kin
+  member/edge3 `kin` people/hedge
+  member/edge3 `leans` pole/tally
+  member/edge3 . tell = "talks of home and looks toward the hedge"
+  member/edge4 :: a kind/beast
+  member/edge4 `memberOf` crew/edge
+  member/edge4 `motive` motive/wages
+  member/edge4 `kin` people/hares
+  member/edge4 `leans` pole/tally
+  member/edge4 . tell = "counts tokens under its breath"
+  member/hill1 :: a kind/beast
+  member/hill1 `memberOf` crew/hill
+  member/hill1 `motive` motive/kin
+  member/hill1 `kin` people/sleepers
+  member/hill1 `leans` pole/tally
+  member/hill1 . tell = "talks of home and looks toward the coppice"
+  member/hill2 :: a kind/beast
+  member/hill2 `memberOf` crew/hill
+  member/hill2 `motive` motive/hunger
+  member/hill2 `kin` people/hedge
+  member/hill2 `leans` pole/tally
+  member/hill2 . tell = "thin and grumbling, with an eye on your satchel"
+  member/hill3 :: a kind/beast
+  member/hill3 `memberOf` crew/hill
+  member/hill3 `motive` motive/hunger
+  member/hill3 `kin` people/hares
+  member/hill3 `leans` pole/tally
+  member/hill3 . tell = "thin and grumbling, with an eye on your satchel"
+  member/hill4 :: a kind/beast
+  member/hill4 `memberOf` crew/hill
+  member/hill4 `motive` motive/dominance
+  member/hill4 `kin` people/delvers
+  member/hill4 `leans` pole/tally
+  member/hill4 . tell = "shoves the smaller ones aside and watches the boss"

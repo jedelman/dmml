@@ -1,0 +1,28 @@
+# The parley: the page carries two of Tamsin's meals up Tithe Hill to the hill
+# crew. On world seed 70 the hill crew is a bully, two hungry beasts and one
+# who longs for the coppice. The first meal offered is robbed by the bully; the
+# second is taken by a hungry one, who leaves the crew for the Library's table.
+# Crew splits are the play: beat Hollowhorn first and the bully follows you out
+# (the spine does), and nobeast is left to rob you.
+leg the Library, and Tamsin's pot
+take page food/pasty
+take page food/broth
+leg a lantern, a billhook, a book, a pole
+go page place/glow
+take page tool/lantern
+go page place/mill
+defeat page gnaw
+take page tool/billhook
+go page place/stacks
+see page book/mistwood
+go page place/lammas
+go page place/coppice
+take page tool/pole
+leg the Buzzard, and up Tithe Hill to the hill crew
+go page place/ashbridge
+defeat page buzzard
+go page place/hill
+leg a pasty offered to the hill crew
+parley page crew/hill food/pasty
+leg a flask of broth offered to the hill crew
+parley page crew/hill food/broth
