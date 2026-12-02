@@ -1,0 +1,6 @@
+commit watch
+  declare relation holder
+  declare relation of
+  know/page/member/hill4 `holder` player/page
+  know/page/member/hill4 `of` member/hill4
+

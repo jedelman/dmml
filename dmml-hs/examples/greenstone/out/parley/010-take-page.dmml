@@ -2,6 +2,6 @@ commit take
   declare relation heldBy
   food/pasty `heldBy` player/page
   consumes
-    fact local:008-world-actors.dmml#fnv1a64:79e5820e2fb05df1
+    fact local:008-world-actors.dmml#fnv1a64:caff3635cb9afe16
       food/pasty . at = place/library
 

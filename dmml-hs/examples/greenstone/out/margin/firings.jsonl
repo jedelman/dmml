@@ -33,6 +33,7 @@
 {"machine": "fire/burning", "transition": "toAsh", "params": {}, "fired": false}
 {"machine": "fire/burning", "transition": "toEmbers", "params": {}, "fired": false}
 {"machine": "fire/burning", "transition": "toRedSky", "params": {}, "fired": false}
+{"machine": "custom/allegiance", "transition": "followStrength", "params": {"member": "member/mill1", "crew": "crew/mill", "motive": "motive/dominance", "boss": "captain/gnaw", "who": "player/page"}, "fired": true}
 {"machine": "custom/taking", "transition": "take", "params": {"who": "player/page", "place": "place/mill", "thing": "tool/billhook"}, "fired": true}
 {"machine": "fire/burning", "transition": "toAsh", "params": {}, "fired": false}
 {"machine": "fire/burning", "transition": "toEmbers", "params": {}, "fired": false}

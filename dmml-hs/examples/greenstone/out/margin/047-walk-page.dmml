@@ -1,7 +1,0 @@
-commit walk
-  declare relation at
-  player/page `at` place/mistwood
-  consumes
-    fact local:045-walk-page.dmml#fnv1a64:99eb31a2ba0b9701
-      player/page . at = place/fields
-

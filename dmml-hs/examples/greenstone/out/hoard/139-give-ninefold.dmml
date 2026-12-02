@@ -6,8 +6,8 @@ commit give
   mercy/bell `state` n3
   mercy/bell `reachedThree` status/yes
   consumes
-    fact local:089-take-page.dmml#fnv1a64:c6f50263a2c96cf8
+    fact local:090-take-page.dmml#fnv1a64:3083e49830f342f9
       piece/ninefold . heldBy = player/page
-    fact local:120-give-buzzard.dmml#fnv1a64:b328c7b1cd3f66aa
+    fact local:124-give-buzzard.dmml#fnv1a64:d27557e4d7113917
       mercy/bell . state
 

@@ -1,0 +1,15 @@
+commit followStrength
+  declare relation leans
+  declare relation leftCrew
+  declare relation follows
+  declare relation loyalty
+  member/culvert2 `leans` pole/common
+  member/culvert2 `leftCrew` crew/culvert
+  member/culvert2 `follows` player/page
+  member/culvert2 `loyalty` loyalty/low
+  consumes
+    fact local:009-world-seeded.dmml#fnv1a64:649149d28304f492
+      member/culvert2 . memberOf = crew/culvert
+    fact local:009-world-seeded.dmml#fnv1a64:649149d28304f492
+      member/culvert2 . leans = pole/tally
+

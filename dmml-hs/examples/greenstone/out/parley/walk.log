@@ -1,13 +1,26 @@
   the Library, and Tamsin's pot
     page takes food/pasty
+    page takes food/crumble
+    page takes food/cordial
     page takes food/broth
-  a lantern, a billhook, a book, a pole
-    page goes to place/glow (4 ways)
-    page takes tool/lantern
-    page goes to place/mill (5 ways)
+  the mill crew, watched and fed
+    page goes to place/mill
+    page watches member/mill1: it shoves the smaller ones aside and watches the boss
+    page watches member/mill2: it grumbles, thin, with an eye on your satchel
+    page watches member/mill3: it grumbles, thin, with an eye on your satchel
+    page watches member/mill4: it grumbles, thin, with an eye on your satchel
+    page watches member/mill5: it grumbles, thin, with an eye on your satchel
+    page squares up to member/mill1 (motive/dominance): refused, captain/gnaw is right here
+    page offers food/pasty to member/mill2 (motive/hunger), who eats, leaves crew/mill and goes to the Library's table
+    page offers food/crumble to member/mill3 (motive/hunger), who eats, leaves crew/mill and goes to the Library's table
+    page offers food/cordial to member/mill4 (motive/hunger), who eats, leaves crew/mill and goes to the Library's table
+  Gnaw, a book and a pole
     page beats captain/gnaw
+    member/mill1 (motive/dominance) leaves crew/mill and follows player/page: captain/gnaw has fallen
     page takes tool/billhook
-    page goes to place/stacks (2 ways)
+    page goes to place/glow (5 ways)
+    page takes tool/lantern
+    page goes to place/stacks (5 ways)
     page sees book/mistwood
     page puts together path/mistwood (learn)
     page goes to place/lammas (3 ways)
@@ -19,9 +32,18 @@
     page goes to place/ashbridge (4 ways)
     page beats captain/buzzard
     page goes to place/hill (2 ways)
-  a pasty offered to the hill crew
-    page offers food/pasty to crew/hill; member/hill4 (motive/dominance) robs it and stays
-  a flask of broth offered to the hill crew
-    page offers food/broth to crew/hill; member/hill2 (motive/hunger) eats, leaves the crew and goes to the Library's table
+    page watches member/hill1: it weighs everything you carry
+    page watches member/hill2: it weighs everything you carry
+    page watches member/hill3: it talks of home and looks toward the barrows
+    page watches member/hill4: it weighs everything you carry
+    page watches member/hill5: it shoves the smaller ones aside and watches the boss
+    page squares up to member/hill5 (motive/dominance): it leaves crew/hill and goes home to place/carr
+    page offers food/broth to crew/hill; member/hill1 (motive/plunder) robs it and stays
+  home, and a night at the Library
+    page goes to place/library (3 ways)
+    tamsin tells mill3 fact/tamsinhearths
+    member/mill2 eats food/stew1 at the Library's table
+    member/mill3 goes hungry, but stays: it was told something at the Library and belongs
+    member/mill4 goes hungry, grabs what it can and vanishes in the night, back to Tally's
   sweep: DMML refused all 152 revelations the runner thought couldn't fire
   0 commits of spawned machine facts are in the walk but not copied here (see snapshot.txt)

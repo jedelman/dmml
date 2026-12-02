@@ -1,7 +1,7 @@
 commit take
   declare relation heldBy
-  food/broth `heldBy` player/page
+  food/crumble `heldBy` player/page
   consumes
-    fact local:008-world-actors.dmml#fnv1a64:79e5820e2fb05df1
-      food/broth . at = place/library
+    fact local:008-world-actors.dmml#fnv1a64:caff3635cb9afe16
+      food/crumble . at = place/library
 

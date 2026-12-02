@@ -1,0 +1,7 @@
+commit walk
+  declare relation at
+  player/page `at` place/burning
+  consumes
+    fact local:172-walk-page.dmml#fnv1a64:30db05539b41cc9f
+      player/page . at = place/carr
+

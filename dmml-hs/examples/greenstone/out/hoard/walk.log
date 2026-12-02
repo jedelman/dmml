@@ -17,6 +17,7 @@
   Gnaw at the mill
     page goes to place/mill (5 ways)
     page beats captain/gnaw
+    member/mill1 (motive/dominance) leaves crew/mill and follows player/page: captain/gnaw has fallen
     page takes tool/billhook
     page takes piece/gnaw
   a book in the stacks
@@ -86,6 +87,9 @@
   the Rat King in the culvert
     page goes to place/culvert
     page beats captain/ratking
+    member/culvert2 (motive/dominance) leaves crew/culvert and follows player/page: captain/ratking has fallen
+    member/culvert3 (motive/conformity) leaves crew/culvert and leaves too, for the Library: member/culvert2 has gone
+    member/culvert1 (motive/conformity) leaves crew/culvert and leaves too, for the Library: member/culvert2 has gone
     page takes piece/ratking
     page goes to place/carr
     folk/carr weave fires
@@ -94,16 +98,15 @@
     page brings piece/gnaw home: Mercy has 1 of 8
     page brings piece/buzzard home: Mercy has 2 of 8
     the Burning turns: Ash
+    crew/mill answerRound: burns place/lammas (fuel/grass): place/mill stopped paying
+    crew/mill settle: place/mill is settled
     crew/edge goes to place/ashbridge (2 roads)
     crew/edge answer: burns place/ashbridge (fuel/ashtrunk): it stopped paying
     crew/edge settle: place/ashbridge is settled
     crew/edge goes to place/culvert (4 roads)
     crew/edge answerRound: burns place/carr (fuel/reeds): place/culvert stopped paying
     crew/edge settle: place/culvert is settled
-    crew/edge goes to place/mill (4 roads)
-    crew/edge answerRound: burns place/lammas (fuel/grass): place/mill stopped paying
-    crew/edge settle: place/mill is settled
-    member/edge3 (motive/kin) leaves crew/edge and goes home to place/lammas: its own crew burnt it
+    member/edge1 (motive/kin) leaves crew/edge and goes home to place/carr: its own crew burnt it
     page brings piece/ninefold home: Mercy has 3 of 8
   the hedge folk plait a rope
     folk/hedge plait fires
@@ -113,7 +116,6 @@
   Hollowhorn in the barn loft
     page goes to place/barnloft (5 ways)
     page beats captain/hollowhorn
-    member/hill4 (motive/dominance) leaves crew/hill and follows player/page: captain/hollowhorn has fallen
     page takes piece/hollowhorn
   Stillwater on Heronsholme
     page goes to place/heron (7 ways)
@@ -127,11 +129,14 @@
     page goes to place/springhead
     page sees sign/springhead
     the Burning turns: Embers
-    crew/edge goes to place/hedge (2 roads)
-    crew/edge deny: burns way/hedge/carr: Tally learned of the water
+    crew/edge goes to place/carr (1 roads)
+    crew/edge denyBack: burns way/hedge/carr: Tally learned of the water
   Old Smoke at the fire's edge, and the eighth piece home
     page goes to place/burning (3 ways)
     page beats captain/oldsmoke
+    crew/edge goes to place/burning (1 roads)
+    crew/edge answerRoundBack: burns place/hillfoot (fuel/grass): place/burning stopped paying
+    crew/edge settle: place/burning is settled
     page takes piece/oldsmoke
     page goes to place/lammas (5 ways)
     page sees detail/tamsinpot
@@ -150,9 +155,10 @@
     page brings piece/brackwater home: Mercy has 7 of 8
     page brings piece/oldsmoke home: Mercy has 8 of 8
     the Burning turns: RedSky
-    crew/edge besiege: burns place/hedge at the Library's gate
-    crew/edge goes to place/fields (1 roads)
-    crew/edge besiege: burns place/fields at the Library's gate
+    crew/mill goes to place/hedge (2 roads)
+    crew/mill besiege: burns place/hedge at the Library's gate
+    crew/mill goes to place/fields (1 roads)
+    crew/mill besiege: burns place/fields at the Library's gate
     page sees book/calendar
     page sees detail/emptyautumn
     page puts together fact/supperfeast (learn)

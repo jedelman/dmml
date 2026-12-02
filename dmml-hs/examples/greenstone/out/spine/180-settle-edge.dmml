@@ -1,5 +1,0 @@
-commit settle
-  consumes
-    fact local:177-beat-oldsmoke.dmml#fnv1a64:40a25dfd4532ed8c
-      place/burning . arrears = status/yes
-

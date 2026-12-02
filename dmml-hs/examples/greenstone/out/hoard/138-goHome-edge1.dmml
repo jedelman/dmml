@@ -1,0 +1,13 @@
+commit goHome
+  declare relation leans
+  declare relation at
+  declare relation leftCrew
+  member/edge1 `leans` pole/home
+  member/edge1 `at` place/carr
+  member/edge1 `leftCrew` crew/edge
+  consumes
+    fact local:009-world-seeded.dmml#fnv1a64:649149d28304f492
+      member/edge1 . memberOf = crew/edge
+    fact local:009-world-seeded.dmml#fnv1a64:649149d28304f492
+      member/edge1 . leans = pole/tally
+
