@@ -16,7 +16,16 @@
 // Usage (from examples/greenstone): node engine/harness.mjs [--seeds 400] [--quiet 100] [--from 1]
 import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { join } from "node:path";
-import { Walk, Stop, HERE, LOCKED } from "./planner.mjs";
+import { dirname } from "node:path";
+import { fileURLToPath } from "node:url";
+import { Walk, Stop } from "./planner.mjs";
+
+const HERE = dirname(dirname(fileURLToPath(import.meta.url)));
+// Every locked machine, from its file, for the coverage count (a seal's two ends count as one).
+const LOCKED = readdirSync(join(HERE, "machines")).sort().flatMap((d) => readdirSync(join(HERE, "machines", d)).filter((f) => f.endsWith(".dmml")).sort().map((f) => {
+  const text = readFileSync(join(HERE, "machines", d, f), "utf8");
+  return { node: text.split("\n")[0].split(/\s+/)[1], file: join("machines", d, f), transitions: [...text.matchAll(/^  transition (\w+)\(/gm)].map((m) => [m[1]]) };
+}));
 import { spine, GS } from "../reference/explorer.mjs";
 
 const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? Number(process.argv[i + 1]) : d; };

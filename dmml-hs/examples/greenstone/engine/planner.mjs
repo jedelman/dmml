@@ -4,12 +4,9 @@
 // firing. Its firing log must equal run.py's for the same world and trail
 // (engine/harness.mjs checks this), so the planner the game will need and the one
 // the trails are walked with are the same planner.
-import { readFileSync, readdirSync } from "node:fs";
-import { join, dirname } from "node:path";
-import { fileURLToPath } from "node:url";
 import { World } from "./dmml.mjs";
 
-export const HERE = dirname(dirname(fileURLToPath(import.meta.url)));
+// Browser-safe: everything comes from the deployed world and machines (JSON), nothing from disk.
 const SEAL_VERB = { "tool/billhook": "cut", "tool/mattock": "dig" };
 const SHORT = { page: "player/page", rue: "npc/rue", tamsin: "npc/tamsin", wend: "npc/wend", wick: "npc/wick",
   gnaw: "captain/gnaw", squirrel: "squirrel/red1", sky: "sky/greenstone", satchel: "satchel/page",
@@ -22,36 +19,37 @@ const short = (h) => h.split("/")[1];
 const know = (holder, thing) => `know/${short(holder)}/${thing}`;
 const eq = (a, b) => Array.isArray(a) && a.length === b.length && a.every((x, i) => x === b[i]);
 
-// Machine files in run.py's order (sorted paths), with each revelation's needs read
-// from its text the way run.py's transitions() reads them.
-const MACHINE_FILES = readdirSync(join(HERE, "machines")).sort().flatMap((d) =>
-  readdirSync(join(HERE, "machines", d)).filter((f) => f.endsWith(".dmml")).sort().map((f) => join("machines", d, f)));
-const machineNode = (rel) => readFileSync(join(HERE, rel), "utf8").split("\n")[0].split(/\s+/)[1];
-function transitions(rel) {
-  const out = []; let cur = null;
-  for (const line of readFileSync(join(HERE, rel), "utf8").split("\n")) {
-    let m = line.match(/^  transition (\w+)\(([^)]*)\)/);
-    if (m) { cur = [m[1], m[2].split(",").map((p) => p.trim()).filter(Boolean), {}]; out.push(cur); continue; }
-    m = line.match(/^    guard \$(\w+) `of` (\S+)/);
-    if (m && cur) cur[2][m[1]] = m[2];
-  }
-  return out;
+// The revelation machines, in deploy order (the sorted machine files): every transition takes a `known`
+// parameter. Each transition needs what its `of` guards name: {param: literal}, as run.py reads them.
+export function revelations(machines) {
+  return machines.machines.filter((m) => m.transitions.length && m.transitions.every((t) => (t.params || []).includes("known")))
+    .map((m) => ({ node: m.node, transitions: m.transitions.map((t) => [t.ident, t.params || [],
+      Object.fromEntries(t.guards.filter((g) => !g.negated && g.exists.anchor.kind === "param" && g.exists.hops.length === 1 &&
+        g.exists.hops[0].predicate === "of" && g.exists.hops[0].term.kind === "node").map((g) => [g.exists.anchor.value, g.exists.hops[0].term.value]))]) }));
 }
-const FACT_MACHINES = MACHINE_FILES.filter((f) => f.includes("/facts/")).sort().map((f) => ({ node: machineNode(f), transitions: transitions(f) }));
-export const LOCKED = MACHINE_FILES.map((f) => ({ node: machineNode(f), file: f, transitions: transitions(f) }));
-const INITIAL_KNOWS = [...readFileSync(join(HERE, "world", "50-beasts.dmml"), "utf8").matchAll(/^  know\/\w+\/(\S+) `holder` (\S+)/gm)].map((m) => `${m[2]}|${m[1]}`);
 
 class Stop extends Error {}
 
 export class Walk {
-  constructor(name, start, reference, { quiet = true } = {}) {
+  constructor(name, start, reference, { quiet = true, world = null } = {}) {
     this.name = name;
-    this.w = new World(start.world, start.machines);
+    this.w = world || new World(start.world, start.machines);
+    this.factMachines = revelations(start.machines);
     this.reference = reference;
     this.explorerPlaces = new Set(reference ? reference.steps.flatMap((s) => s.reachable) : []);
     this.quiet = quiet;
     this.log = []; this.fired = new Set(); this.firings = []; this.reached = [];
-    this.knows = new Set(INITIAL_KNOWS);
+  }
+
+  // Who knows what, read from the world itself: a knowing's holder and what it is of.
+  get knows() {
+    const out = new Set();
+    for (const [k, alts] of this.w.facts) {
+      if (!k.startsWith("know/") || !k.endsWith("\u0000holder") || alts.length !== 1) continue;
+      const s = k.slice(0, k.indexOf("\u0000")), of = this.w.facts.get(`${s}\u0000of`);
+      if (of && of.length === 1) out.add(`${alts[0].node}|${of[0].node}`);
+    }
+    return out;
   }
 
   stop(msg) { throw new Stop(msg); }
@@ -80,13 +78,13 @@ export class Walk {
     return v.length === 1 ? v[0] : null;
   }
 
-  usable(facts, who, way) {
+  usable(facts, who, way, knows = this.knows) {
     const one = (p) => (Walk.get(facts, way, p) || [null])[0];
     const held = (t) => eq(Walk.get(facts, t, "heldBy"), [who]);
     if (one("passable") !== "status/yes")
       if (!(one("state") === "sealed" && one("opensWith") && held(one("opensWith")))) return false;
     if (one("free") === "status/yes") return true;
-    if (one("needsKnowing")) return this.knows.has(`${who}|${one("needsKnowing")}`);
+    if (one("needsKnowing")) return knows.has(`${who}|${one("needsKnowing")}`);
     if (one("needs") && !held(one("needs"))) return false;
     if (one("needsAlso") && !held(one("needsAlso"))) return false;
     return Boolean(one("needs"));
@@ -97,14 +95,14 @@ export class Walk {
   route(who, goal, facts) {
     const start = this.at(who, facts);
     const prev = new Map([[start, null]]); let frontier = [start];
-    const ways = this.ways(facts);
+    const ways = this.ways(facts), knows = this.knows;
     while (frontier.length) {
       const nxt = [];
       for (const here of frontier)
         for (const w of ways) {
           const a = Walk.get(facts, w, "from")[0], b = Walk.get(facts, w, "to")[0];
           for (const [x, y] of [[a, b], [b, a]])
-            if (x === here && !prev.has(y) && this.usable(facts, who, w)) { prev.set(y, [here, w]); nxt.push(y); }
+            if (x === here && !prev.has(y) && this.usable(facts, who, w, knows)) { prev.set(y, [here, w]); nxt.push(y); }
         }
       frontier = nxt;
     }
@@ -294,14 +292,14 @@ export class Walk {
     for (;;) {
       let fired = false;
       for (const h of HOLDERS)
-        for (const f of FACT_MACHINES) {
-          if (this.knows.has(`${h}|${f.node}`)) continue;
+        for (const f of this.factMachines) {
+          const knows = this.knows;
+          if (knows.has(`${h}|${f.node}`)) continue;
           for (const [tname, , needs] of f.transitions)
-            if (Object.values(needs).every((need) => this.knows.has(`${h}|${need}`))) {
+            if (Object.values(needs).every((need) => knows.has(`${h}|${need}`))) {
               const ps = { who: h, known: know(h, f.node) };
               for (const [p, need] of Object.entries(needs)) ps[p] = know(h, need);
               if (!this.fire(f.node, tname, ps)) this.stop(`runner thought ${h} could fire ${f.node} ${tname}, DMML refused`);
-              this.knows.add(`${h}|${f.node}`);
               this.say(`    ${short(h)} puts together ${f.node} (${tname})`);
               fired = true;
               break;
@@ -313,9 +311,10 @@ export class Walk {
 
   sweep() {
     let checked = 0;
+    const knows = this.knows;
     for (const h of HOLDERS)
-      for (const f of FACT_MACHINES) {
-        if (this.knows.has(`${h}|${f.node}`)) continue;
+      for (const f of this.factMachines) {
+        if (knows.has(`${h}|${f.node}`)) continue;
         for (const [tname, , needs] of f.transitions) {
           const ps = { who: h, known: know(h, f.node) };
           for (const [p, need] of Object.entries(needs)) ps[p] = know(h, need);
@@ -334,11 +333,11 @@ export class Walk {
     if (verb === "see") {
       const who = node(args[0]), thing = args[1], place = this.at(who);
       if (!this.fire("custom/seeing", "see", { who, place, thing, seen: know(who, thing) })) this.stop(`${who} could not see ${thing} from ${place}`);
-      this.knows.add(`${who}|${thing}`); this.say(`    ${short(who)} sees ${thing}`);
+      this.say(`    ${short(who)} sees ${thing}`);
     } else if (verb === "tell") {
       const teller = node(args[0]), listener = node(args[1]), thing = args[2], place = this.at(teller);
       if (!this.fire("custom/telling", "tell", { teller, listener, place, thing, told: know(teller, thing), heard: know(listener, thing) })) this.stop(`${teller} could not tell ${listener} ${thing}`);
-      this.knows.add(`${listener}|${thing}`); this.say(`    ${short(teller)} tells ${short(listener)} ${thing}`);
+      this.say(`    ${short(teller)} tells ${short(listener)} ${thing}`);
     } else if (verb === "welcome") {
       // The newest defector at the Library's table who holds no knowing is told something: belonging.
       const teller = node(args[0]), thing = args[1];
