@@ -6,6 +6,6 @@ commit give
   consumes
     fact local:171-take-page.dmml#fnv1a64:f359c04787f71873
       piece/brackwater . heldBy = player/page
-    fact local:203-give-stillwater.dmml#fnv1a64:6d075ed37b941dbc
+    fact local:203-give-stillwater.dmml#fnv1a64:a0abf1952f667c38
       mercy/bell . state
 

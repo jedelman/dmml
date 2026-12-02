@@ -1,7 +1,0 @@
-commit prowl
-  declare relation at
-  crew/edge `at` place/burning
-  consumes
-    fact local:149-prowl-edge.dmml#fnv1a64:b0fe9a389d28c127
-      crew/edge . at = place/hillfoot
-

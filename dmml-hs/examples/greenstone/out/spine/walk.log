@@ -84,8 +84,32 @@
     crew/edge answer: burns place/ashbridge (fuel/ashtrunk): it stopped paying
     crew/edge settle: place/ashbridge is settled
     reach 5 (The Buzzard is driven off the ash bridge): 22 places, 3 burnt, crews at ashbridge and hill, same as the explorer
+  the Rat King in the culvert
+    page goes to place/culvert (3 ways)
+    page beats captain/ratking
+    crew/edge goes to place/culvert (4 roads)
+    crew/edge answerRound: burns place/carr (fuel/reeds): place/culvert stopped paying
+    crew/edge settle: place/culvert is settled
+    page takes piece/ratking
+    page goes to place/carr
+    folk/carr weave fires
+    page goes to place/library (2 ways)
+    page brings piece/ratking home: Mercy has 3 of 8
+    reach 6 (The Rat King unties): 25 places, 4 burnt, crews at culvert and hill, same as the explorer
+  the hedge folk plait a rope
+    folk/hedge plait fires
+    reach 7 (The hedge folk plait a rope): 27 places, 4 burnt, crews at culvert and hill, same as the explorer
+  the jackdaws in the tower
+    page goes to place/tower
+    page takes tool/call
+    reach 8 (The jackdaws in the tower): 27 places, 4 burnt, crews at culvert and hill, same as the explorer
+  Hollowhorn in the barn loft
+    page goes to place/barnloft (5 ways)
+    page beats captain/hollowhorn
+    page takes piece/hollowhorn
+    reach 9 (Hollowhorn falls in the barn loft): 27 places, 4 burnt, crews at culvert and hill, same as the explorer
   Ninefold in the barrow halls, and the Delvings below
-    page goes to place/barrowhalls (4 ways)
+    page goes to place/barrowhalls (6 ways)
     page beats captain/ninefold
     page takes tool/mattock
     page takes piece/ninefold
@@ -101,35 +125,11 @@
     page sees detail/goldtool
     page puts together fact/goldbronze (learn)
     page puts together fact/takenback (learn)
-    page goes to place/holloway (6 ways)
+    page goes to place/holloway (5 ways)
     page digs open way/holloway/culvert
     page digs open way/underhedge/culvert
     page goes to place/underhedge (2 ways)
-    page goes to place/library (2 ways)
-    page brings piece/ninefold home: Mercy has 3 of 8
-    reach 6 (Ninefold falls in the barrow halls): 22 places, 3 burnt, crews at ashbridge and hill, same as the explorer
-  the hedge folk plait a rope
-    folk/hedge plait fires
-    reach 7 (The hedge folk plait a rope): 24 places, 3 burnt, crews at ashbridge and hill, same as the explorer
-  the jackdaws in the tower
-    page goes to place/tower
-    page takes tool/call
-    reach 8 (The jackdaws in the tower): 26 places, 3 burnt, crews at ashbridge and hill, same as the explorer
-  Hollowhorn in the barn loft
-    page goes to place/barnloft (5 ways)
-    page beats captain/hollowhorn
-    page takes piece/hollowhorn
-    reach 9 (Hollowhorn falls in the barn loft): 26 places, 3 burnt, crews at ashbridge and hill, same as the explorer
-  the Rat King in the culvert
-    page goes to place/culvert (6 ways)
-    page beats captain/ratking
-    crew/edge goes to place/culvert (4 roads)
-    crew/edge answerRound: burns place/carr (fuel/reeds): place/culvert stopped paying
-    crew/edge settle: place/culvert is settled
-    page takes piece/ratking
-    page goes to place/carr
-    folk/carr weave fires
-    reach 10 (The Rat King unties): 27 places, 4 burnt, crews at culvert and hill, same as the explorer
+    reach 10 (Ninefold falls in the barrow halls): 27 places, 4 burnt, crews at culvert and hill, same as the explorer
   Stillwater on Heronsholme
     page goes to place/heron (4 ways)
     page beats captain/stillwater
@@ -171,7 +171,7 @@
     page puts together fact/acornseed (learn)
     page goes to place/library (2 ways)
     page brings piece/hollowhorn home: Mercy has 4 of 8
-    page brings piece/ratking home: Mercy has 5 of 8
+    page brings piece/ninefold home: Mercy has 5 of 8
     page brings piece/stillwater home: Mercy has 6 of 8
     page brings piece/brackwater home: Mercy has 7 of 8
     page brings piece/oldsmoke home: Mercy has 8 of 8

@@ -4,6 +4,6 @@ commit cast
   mercy/bell `state` cast
   mercy/bell `whole` status/yes
   consumes
-    fact local:205-give-oldsmoke.dmml#fnv1a64:cdb0ea64b378692a
+    fact local:205-give-oldsmoke.dmml#fnv1a64:2e689e252a7cd43d
       mercy/bell . state
 

@@ -66,29 +66,8 @@
     page puts together fact/fearedmice (learn)
     page sees detail/granarywell
     page goes to place/library (3 ways)
-  Ninefold in the barrow halls, and the Delvings below
-    page goes to place/barrowhalls (4 ways)
-    page beats captain/ninefold
-    page takes tool/mattock
-    page takes piece/ninefold
-    page goes to place/delvings
-    page sees detail/kilns
-    page puts together fact/delverslive (learn)
-    page sees detail/flintpicks
-    page puts together fact/flintworking (learn)
-    page sees detail/delvingslines
-    page puts together fact/deeplines (learn)
-    page sees detail/potheap
-    page puts together fact/blackiron (learn)
-    page sees detail/goldtool
-    page puts together fact/goldbronze (learn)
-    page puts together fact/takenback (learn)
-    page goes to place/holloway (6 ways)
-    page digs open way/holloway/culvert
-    page digs open way/underhedge/culvert
-    page goes to place/underhedge (2 ways)
   the Rat King in the culvert
-    page goes to place/culvert
+    page goes to place/culvert (3 ways)
     page beats captain/ratking
     page takes piece/ratking
     page goes to place/carr
@@ -110,7 +89,7 @@
     crew/edge goes to place/culvert (4 roads)
     crew/edge answerRound: burns place/carr (fuel/reeds): place/culvert stopped paying
     crew/edge settle: place/culvert is settled
-    page brings piece/ninefold home: Mercy has 3 of 8
+    page brings piece/ratking home: Mercy has 3 of 8
   the hedge folk plait a rope
     folk/hedge plait fires
   the jackdaws in the tower
@@ -120,8 +99,29 @@
     page goes to place/barnloft (5 ways)
     page beats captain/hollowhorn
     page takes piece/hollowhorn
+  Ninefold in the barrow halls, and the Delvings below
+    page goes to place/barrowhalls (6 ways)
+    page beats captain/ninefold
+    page takes tool/mattock
+    page takes piece/ninefold
+    page goes to place/delvings
+    page sees detail/kilns
+    page puts together fact/delverslive (learn)
+    page sees detail/flintpicks
+    page puts together fact/flintworking (learn)
+    page sees detail/delvingslines
+    page puts together fact/deeplines (learn)
+    page sees detail/potheap
+    page puts together fact/blackiron (learn)
+    page sees detail/goldtool
+    page puts together fact/goldbronze (learn)
+    page puts together fact/takenback (learn)
+    page goes to place/holloway (5 ways)
+    page digs open way/holloway/culvert
+    page digs open way/underhedge/culvert
+    page goes to place/underhedge (2 ways)
   Stillwater on Heronsholme
-    page goes to place/heron (7 ways)
+    page goes to place/heron (4 ways)
     page beats captain/stillwater
     crew/holme answer: burns place/heron (fuel/reeds): it stopped paying
     crew/holme settle: place/heron is settled
@@ -158,7 +158,7 @@
     page puts together fact/acornseed (learn)
     page goes to place/library (2 ways)
     page brings piece/hollowhorn home: Mercy has 4 of 8
-    page brings piece/ratking home: Mercy has 5 of 8
+    page brings piece/ninefold home: Mercy has 5 of 8
     page brings piece/stillwater home: Mercy has 6 of 8
     page brings piece/brackwater home: Mercy has 7 of 8
     page brings piece/oldsmoke home: Mercy has 8 of 8

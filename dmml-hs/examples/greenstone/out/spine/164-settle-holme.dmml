@@ -1,5 +1,0 @@
-commit settle
-  consumes
-    fact local:162-beat-stillwater.dmml#fnv1a64:cb0c9f0afaf01805
-      place/heron . arrears = status/yes
-

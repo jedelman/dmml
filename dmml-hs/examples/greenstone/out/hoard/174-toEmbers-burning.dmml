@@ -8,6 +8,6 @@ commit toEmbers
   feast/embers `due` status/yes
   way/hedge/carr `denied` status/yes
   consumes
-    fact local:125-toAsh-burning.dmml#fnv1a64:94666eaa611a5b1f
+    fact local:098-toAsh-burning.dmml#fnv1a64:94666eaa611a5b1f
       fire/burning . state
 
