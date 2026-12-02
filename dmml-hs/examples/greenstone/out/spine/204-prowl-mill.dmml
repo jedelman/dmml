@@ -1,7 +1,0 @@
-commit prowl
-  declare relation at
-  crew/mill `at` place/fields
-  consumes
-    fact local:202-prowl-mill.dmml#fnv1a64:78378a93d8a7a403
-      crew/mill . at = place/hedge
-

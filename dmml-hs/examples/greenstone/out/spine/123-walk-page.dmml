@@ -2,6 +2,6 @@ commit walk
   declare relation at
   player/page `at` place/library
   consumes
-    fact local:122-walk-page.dmml#fnv1a64:cde522b112b5f03a
-      player/page . at = place/hedge
+    fact local:122-walk-page.dmml#fnv1a64:ab7d2eabc7f263da
+      player/page . at = place/fields
 

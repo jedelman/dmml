@@ -1,7 +1,0 @@
-commit eat
-  declare relation eatenBy
-  food/stew1 `eatenBy` member/mill2
-  consumes
-    fact local:009-world-seeded.dmml#fnv1a64:649149d28304f492
-      food/stew1 . at = place/library
-

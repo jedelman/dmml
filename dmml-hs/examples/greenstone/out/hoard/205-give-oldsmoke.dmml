@@ -1,0 +1,13 @@
+commit give
+  declare relation heldBy
+  declare relation state
+  declare relation reachedEight
+  piece/oldsmoke `heldBy` npc/delve
+  mercy/bell `state` n8
+  mercy/bell `reachedEight` status/yes
+  consumes
+    fact local:184-take-page.dmml#fnv1a64:5a010478f3c2fbc3
+      piece/oldsmoke . heldBy = player/page
+    fact local:204-give-brackwater.dmml#fnv1a64:bcd68ad2992fa864
+      mercy/bell . state
+

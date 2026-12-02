@@ -1,0 +1,9 @@
+commit drift
+  declare relation memberOf
+  declare relation leftCrew
+  member/bridge2 `memberOf` crew/hill
+  member/bridge2 `leftCrew` crew/bridge
+  consumes
+    fact local:009-world-seeded.dmml#fnv1a64:59263574461b46fd
+      member/bridge2 . memberOf = crew/bridge
+

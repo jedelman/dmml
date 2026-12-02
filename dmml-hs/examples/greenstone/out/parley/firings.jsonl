@@ -23,22 +23,24 @@
 {"machine": "custom/allegiance", "transition": "watch", "params": {"who": "player/page", "member": "member/mill3", "crew": "crew/mill", "place": "place/mill", "seen": "know/page/member/mill3"}, "fired": true}
 {"machine": "custom/allegiance", "transition": "watch", "params": {"who": "player/page", "member": "member/mill4", "crew": "crew/mill", "place": "place/mill", "seen": "know/page/member/mill4"}, "fired": true}
 {"machine": "custom/allegiance", "transition": "watch", "params": {"who": "player/page", "member": "member/mill5", "crew": "crew/mill", "place": "place/mill", "seen": "know/page/member/mill5"}, "fired": true}
+{"machine": "custom/allegiance", "transition": "watch", "params": {"who": "player/page", "member": "member/mill6", "crew": "crew/mill", "place": "place/mill", "seen": "know/page/member/mill6"}, "fired": true}
+{"machine": "custom/allegiance", "transition": "watch", "params": {"who": "player/page", "member": "member/mill7", "crew": "crew/mill", "place": "place/mill", "seen": "know/page/member/mill7"}, "fired": true}
 {"machine": "fire/burning", "transition": "toAsh", "params": {}, "fired": false}
 {"machine": "fire/burning", "transition": "toEmbers", "params": {}, "fired": false}
 {"machine": "fire/burning", "transition": "toRedSky", "params": {}, "fired": false}
-{"machine": "custom/allegiance", "transition": "intimidate", "params": {"who": "player/page", "member": "member/mill1", "crew": "crew/mill", "motive": "motive/dominance", "boss": "captain/gnaw", "place": "place/mill", "seen": "know/page/member/mill1", "people": "people/delvers", "home": "place/barrows"}, "fired": false}
+{"machine": "custom/allegiance", "transition": "intimidate", "params": {"who": "player/page", "member": "member/mill4", "crew": "crew/mill", "motive": "motive/dominance", "boss": "captain/gnaw", "place": "place/mill", "seen": "know/page/member/mill4", "people": "people/carr", "home": "place/carr"}, "fired": false}
 {"machine": "fire/burning", "transition": "toAsh", "params": {}, "fired": false}
 {"machine": "fire/burning", "transition": "toEmbers", "params": {}, "fired": false}
 {"machine": "fire/burning", "transition": "toRedSky", "params": {}, "fired": false}
-{"machine": "custom/allegiance", "transition": "lure", "params": {"who": "player/page", "member": "member/mill2", "crew": "crew/mill", "motive": "motive/hunger", "food": "food/pasty", "place": "place/mill", "seen": "know/page/member/mill2"}, "fired": true}
+{"machine": "custom/allegiance", "transition": "lure", "params": {"who": "player/page", "member": "member/mill1", "crew": "crew/mill", "motive": "motive/hunger", "food": "food/pasty", "place": "place/mill", "seen": "know/page/member/mill1"}, "fired": true}
 {"machine": "fire/burning", "transition": "toAsh", "params": {}, "fired": false}
 {"machine": "fire/burning", "transition": "toEmbers", "params": {}, "fired": false}
 {"machine": "fire/burning", "transition": "toRedSky", "params": {}, "fired": false}
-{"machine": "custom/allegiance", "transition": "lure", "params": {"who": "player/page", "member": "member/mill3", "crew": "crew/mill", "motive": "motive/hunger", "food": "food/crumble", "place": "place/mill", "seen": "know/page/member/mill3"}, "fired": true}
+{"machine": "custom/allegiance", "transition": "lure", "params": {"who": "player/page", "member": "member/mill2", "crew": "crew/mill", "motive": "motive/hunger", "food": "food/crumble", "place": "place/mill", "seen": "know/page/member/mill2"}, "fired": true}
 {"machine": "fire/burning", "transition": "toAsh", "params": {}, "fired": false}
 {"machine": "fire/burning", "transition": "toEmbers", "params": {}, "fired": false}
 {"machine": "fire/burning", "transition": "toRedSky", "params": {}, "fired": false}
-{"machine": "custom/allegiance", "transition": "lure", "params": {"who": "player/page", "member": "member/mill4", "crew": "crew/mill", "motive": "motive/hunger", "food": "food/cordial", "place": "place/mill", "seen": "know/page/member/mill4"}, "fired": true}
+{"machine": "custom/allegiance", "transition": "lure", "params": {"who": "player/page", "member": "member/mill3", "crew": "crew/mill", "motive": "motive/hunger", "food": "food/cordial", "place": "place/mill", "seen": "know/page/member/mill3"}, "fired": true}
 {"machine": "fire/burning", "transition": "toAsh", "params": {}, "fired": false}
 {"machine": "fire/burning", "transition": "toEmbers", "params": {}, "fired": false}
 {"machine": "fire/burning", "transition": "toRedSky", "params": {}, "fired": false}
@@ -46,7 +48,7 @@
 {"machine": "fire/burning", "transition": "toAsh", "params": {}, "fired": false}
 {"machine": "fire/burning", "transition": "toEmbers", "params": {}, "fired": false}
 {"machine": "fire/burning", "transition": "toRedSky", "params": {}, "fired": false}
-{"machine": "custom/allegiance", "transition": "followStrength", "params": {"member": "member/mill1", "crew": "crew/mill", "motive": "motive/dominance", "boss": "captain/gnaw", "who": "player/page"}, "fired": true}
+{"machine": "custom/allegiance", "transition": "followStrength", "params": {"member": "member/mill4", "crew": "crew/mill", "motive": "motive/dominance", "boss": "captain/gnaw", "who": "player/page"}, "fired": true}
 {"machine": "custom/taking", "transition": "take", "params": {"who": "player/page", "place": "place/mill", "thing": "tool/billhook"}, "fired": true}
 {"machine": "fire/burning", "transition": "toAsh", "params": {}, "fired": false}
 {"machine": "fire/burning", "transition": "toEmbers", "params": {}, "fired": false}
@@ -104,24 +106,27 @@
 {"machine": "fire/burning", "transition": "toAsh", "params": {}, "fired": false}
 {"machine": "fire/burning", "transition": "toEmbers", "params": {}, "fired": false}
 {"machine": "fire/burning", "transition": "toRedSky", "params": {}, "fired": false}
+{"machine": "custom/allegiance", "transition": "drift", "params": {"member": "member/bridge1", "crew": "crew/bridge", "motive": "motive/opportunism", "boss": "captain/buzzard", "who": "player/page", "to": "crew/hill"}, "fired": true}
+{"machine": "custom/allegiance", "transition": "drift", "params": {"member": "member/bridge2", "crew": "crew/bridge", "motive": "motive/opportunism", "boss": "captain/buzzard", "who": "player/page", "to": "crew/hill"}, "fired": true}
+{"machine": "custom/allegiance", "transition": "drift", "params": {"member": "member/bridge3", "crew": "crew/bridge", "motive": "motive/opportunism", "boss": "captain/buzzard", "who": "player/page", "to": "crew/hill"}, "fired": true}
 {"machine": "custom/walking", "transition": "walk", "params": {"who": "player/page", "here": "place/ashbridge", "there": "place/hillfoot", "way": "way/ashbridge/hillfoot"}, "fired": true}
 {"machine": "custom/walking", "transition": "walkWith", "params": {"who": "player/page", "here": "place/hillfoot", "there": "place/hill", "way": "way/hillfoot/hill", "tool": "tool/pole"}, "fired": true}
 {"machine": "fire/burning", "transition": "toAsh", "params": {}, "fired": false}
 {"machine": "fire/burning", "transition": "toEmbers", "params": {}, "fired": false}
 {"machine": "fire/burning", "transition": "toRedSky", "params": {}, "fired": false}
+{"machine": "custom/allegiance", "transition": "watch", "params": {"who": "player/page", "member": "member/bridge1", "crew": "crew/hill", "place": "place/hill", "seen": "know/page/member/bridge1"}, "fired": true}
+{"machine": "custom/allegiance", "transition": "watch", "params": {"who": "player/page", "member": "member/bridge2", "crew": "crew/hill", "place": "place/hill", "seen": "know/page/member/bridge2"}, "fired": true}
+{"machine": "custom/allegiance", "transition": "watch", "params": {"who": "player/page", "member": "member/bridge3", "crew": "crew/hill", "place": "place/hill", "seen": "know/page/member/bridge3"}, "fired": true}
 {"machine": "custom/allegiance", "transition": "watch", "params": {"who": "player/page", "member": "member/hill1", "crew": "crew/hill", "place": "place/hill", "seen": "know/page/member/hill1"}, "fired": true}
 {"machine": "custom/allegiance", "transition": "watch", "params": {"who": "player/page", "member": "member/hill2", "crew": "crew/hill", "place": "place/hill", "seen": "know/page/member/hill2"}, "fired": true}
-{"machine": "custom/allegiance", "transition": "watch", "params": {"who": "player/page", "member": "member/hill3", "crew": "crew/hill", "place": "place/hill", "seen": "know/page/member/hill3"}, "fired": true}
-{"machine": "custom/allegiance", "transition": "watch", "params": {"who": "player/page", "member": "member/hill4", "crew": "crew/hill", "place": "place/hill", "seen": "know/page/member/hill4"}, "fired": true}
-{"machine": "custom/allegiance", "transition": "watch", "params": {"who": "player/page", "member": "member/hill5", "crew": "crew/hill", "place": "place/hill", "seen": "know/page/member/hill5"}, "fired": true}
 {"machine": "fire/burning", "transition": "toAsh", "params": {}, "fired": false}
 {"machine": "fire/burning", "transition": "toEmbers", "params": {}, "fired": false}
 {"machine": "fire/burning", "transition": "toRedSky", "params": {}, "fired": false}
-{"machine": "custom/allegiance", "transition": "intimidate", "params": {"who": "player/page", "member": "member/hill5", "crew": "crew/hill", "motive": "motive/dominance", "boss": "captain/chatterjack", "place": "place/hill", "seen": "know/page/member/hill5", "people": "people/carr", "home": "place/carr"}, "fired": true}
+{"machine": "custom/allegiance", "transition": "intimidate", "params": {"who": "player/page", "member": "member/hill1", "crew": "crew/hill", "motive": "motive/dominance", "boss": "captain/chatterjack", "place": "place/hill", "seen": "know/page/member/hill1", "people": "people/hedge", "home": "place/hedge"}, "fired": true}
 {"machine": "fire/burning", "transition": "toAsh", "params": {}, "fired": false}
 {"machine": "fire/burning", "transition": "toEmbers", "params": {}, "fired": false}
 {"machine": "fire/burning", "transition": "toRedSky", "params": {}, "fired": false}
-{"machine": "custom/allegiance", "transition": "rob", "params": {"who": "player/page", "member": "member/hill1", "crew": "crew/hill", "motive": "motive/plunder", "food": "food/broth", "place": "place/hill"}, "fired": true}
+{"machine": "custom/allegiance", "transition": "rob", "params": {"who": "player/page", "member": "member/hill2", "crew": "crew/hill", "motive": "motive/plunder", "food": "food/broth", "place": "place/hill"}, "fired": true}
 {"machine": "fire/burning", "transition": "toAsh", "params": {}, "fired": false}
 {"machine": "fire/burning", "transition": "toEmbers", "params": {}, "fired": false}
 {"machine": "fire/burning", "transition": "toRedSky", "params": {}, "fired": false}
@@ -131,14 +136,14 @@
 {"machine": "fire/burning", "transition": "toAsh", "params": {}, "fired": false}
 {"machine": "fire/burning", "transition": "toEmbers", "params": {}, "fired": false}
 {"machine": "fire/burning", "transition": "toRedSky", "params": {}, "fired": false}
-{"machine": "custom/telling", "transition": "tell", "params": {"teller": "npc/tamsin", "listener": "member/mill3", "place": "place/library", "thing": "fact/tamsinhearths", "told": "know/tamsin/fact/tamsinhearths", "heard": "know/mill3/fact/tamsinhearths"}, "fired": true}
+{"machine": "custom/telling", "transition": "tell", "params": {"teller": "npc/tamsin", "listener": "member/mill2", "place": "place/library", "thing": "fact/tamsinhearths", "told": "know/tamsin/fact/tamsinhearths", "heard": "know/mill2/fact/tamsinhearths"}, "fired": true}
 {"machine": "fire/burning", "transition": "toAsh", "params": {}, "fired": false}
 {"machine": "fire/burning", "transition": "toEmbers", "params": {}, "fired": false}
 {"machine": "fire/burning", "transition": "toRedSky", "params": {}, "fired": false}
-{"machine": "custom/allegiance", "transition": "eat", "params": {"member": "member/mill2", "food": "food/stew1"}, "fired": true}
+{"machine": "custom/allegiance", "transition": "eat", "params": {"member": "member/mill1", "food": "food/stew1"}, "fired": true}
+{"machine": "custom/allegiance", "transition": "starve", "params": {"member": "member/mill2"}, "fired": true}
 {"machine": "custom/allegiance", "transition": "starve", "params": {"member": "member/mill3"}, "fired": true}
-{"machine": "custom/allegiance", "transition": "starve", "params": {"member": "member/mill4"}, "fired": true}
-{"machine": "custom/allegiance", "transition": "desert", "params": {"member": "member/mill4", "crew": "crew/hill"}, "fired": true}
+{"machine": "custom/allegiance", "transition": "desert", "params": {"member": "member/mill3", "crew": "crew/hill"}, "fired": true}
 {"machine": "fire/burning", "transition": "toAsh", "params": {}, "fired": false}
 {"machine": "fire/burning", "transition": "toEmbers", "params": {}, "fired": false}
 {"machine": "fire/burning", "transition": "toRedSky", "params": {}, "fired": false}

@@ -1,7 +1,7 @@
 commit take
   declare relation heldBy
-  piece/brackwater `heldBy` player/page
+  piece/stillwater `heldBy` player/page
   consumes
-    fact local:162-beat-brackwater.dmml#fnv1a64:986219cd19c74b08
-      piece/brackwater . at = place/pollard
+    fact local:160-beat-stillwater.dmml#fnv1a64:cb0c9f0afaf01805
+      piece/stillwater . at = place/heron
 

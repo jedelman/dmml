@@ -1,7 +1,0 @@
-commit take
-  declare relation heldBy
-  piece/hollowhorn `heldBy` player/page
-  consumes
-    fact local:148-beat-hollowhorn.dmml#fnv1a64:59397759ee3c3c1e
-      piece/hollowhorn . at = place/barnloft
-

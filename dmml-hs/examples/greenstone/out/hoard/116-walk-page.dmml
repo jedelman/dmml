@@ -1,0 +1,7 @@
+commit walk
+  declare relation at
+  player/page `at` place/culvert
+  consumes
+    fact local:115-walk-page.dmml#fnv1a64:196c1c4c203515c8
+      player/page . at = place/underhedge
+

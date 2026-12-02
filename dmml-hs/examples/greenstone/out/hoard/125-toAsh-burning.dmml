@@ -1,9 +1,11 @@
 commit toAsh
   declare relation state
   declare relation dared
+  declare relation due
   declare relation passable
   fire/burning `state` ash
   reason/arrears `dared` status/yes
+  feast/ash `due` status/yes
   way/carr/burning `passable` status/yes
   way/hillfoot/burning `passable` status/yes
   consumes

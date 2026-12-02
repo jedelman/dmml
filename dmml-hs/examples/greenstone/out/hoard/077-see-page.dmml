@@ -1,6 +1,6 @@
 commit see
   declare relation holder
   declare relation of
-  know/page/detail/notunnel `holder` player/page
-  know/page/detail/notunnel `of` detail/notunnel
+  know/page/detail/sackline `holder` player/page
+  know/page/detail/sackline `of` detail/sackline
 

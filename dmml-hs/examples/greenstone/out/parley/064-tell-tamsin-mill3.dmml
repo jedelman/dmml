@@ -1,8 +1,0 @@
-commit tell
-  declare relation holder
-  declare relation of
-  declare relation from
-  know/mill3/fact/tamsinhearths `holder` member/mill3
-  know/mill3/fact/tamsinhearths `of` fact/tamsinhearths
-  know/mill3/fact/tamsinhearths `from` npc/tamsin
-

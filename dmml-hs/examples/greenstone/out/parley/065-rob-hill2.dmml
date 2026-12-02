@@ -1,0 +1,9 @@
+commit rob
+  declare relation heldBy
+  declare relation sated
+  food/broth `heldBy` member/hill2
+  member/hill2 `sated` status/yes
+  consumes
+    fact local:013-take-page.dmml#fnv1a64:1a8b98fcd60111f5
+      food/broth . heldBy = player/page
+

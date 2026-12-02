@@ -6,7 +6,7 @@ layer  facts  answers/fact  reach/fact  regions/fact
   3        7          4.86        5.29          2.57
 
 Who knows what (facts by layer; things seen; events; told by others):
-  member/mill3      1  0  0   seen  0   events 0   told 1
+  member/mill2      1  0  0   seen  0   events 0   told 1
   npc/rue           3  0  0   seen  0   events 0   told 0
   npc/tamsin        2  0  0   seen  0   events 0   told 0
   npc/wend          1  0  0   seen  0   events 0   told 0

@@ -1,0 +1,7 @@
+commit walk
+  declare relation at
+  player/page `at` place/springhead
+  consumes
+    fact local:219-walk-page.dmml#fnv1a64:80ee8aeeef9aa5dc
+      player/page . at = place/pollard
+
