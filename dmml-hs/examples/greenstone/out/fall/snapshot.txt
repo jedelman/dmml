@@ -1,11 +1,26 @@
 Declared predicates:
+  relation also
+  relation anchors
+  relation anchorsAlso
   relation answeredBy
+  relation arrears
   relation askedBy
   relation at
   relation beaten
+  relation beatenBy
+  relation besieged
+  relation bossedBy
+  relation burnt
+  relation burntBy
+  relation burntFor
   relation by
   relation cachedBy
   attribute cell
+  relation dared
+  relation denied
+  relation drifts
+  relation due
+  relation eatenBy
   relation effectHasValue
   relation effectIndex
   relation effectKind
@@ -14,10 +29,15 @@ Declared predicates:
   relation effectValueKind
   relation effectValueText
   relation fellFrom
+  relation follows
+  relation followsCrowd
+  relation followsStrength
   relation free
   relation from
   relation fromState
+  relation fuel
   attribute glyphs
+  relation goesHome
   relation guardAnchor
   relation guardNegated
   relation hasEffect
@@ -27,15 +47,26 @@ Declared predicates:
   relation hasTransition
   relation heldBy
   relation holder
+  relation homeOf
   relation hopIndex
   relation hopPredicate
   relation hopTerm
+  relation hungers
+  relation intimidated
+  relation isFood
   relation isPiece
+  relation keptFrom
+  relation kin
   relation kind
   relation lacked
   attribute layer
+  relation leans
   relation left
+  relation leftCrew
   relation level
+  relation loyalty
+  relation memberOf
+  relation motive
   attribute name
   relation needs
   relation needsAlso
@@ -48,17 +79,27 @@ Declared predicates:
   relation reachedEight
   relation reachedThree
   relation reachedTwo
+  relation rejectedBy
+  relation robs
   attribute row
   attribute said
+  relation sated
   relation season
+  attribute seed
+  attribute seededBy
+  relation siblingOf
   relation source
   relation speaker
+  relation starving
   relation state
   relation stateName
+  relation takesBribes
+  attribute tell
   relation tells
   attribute text
   relation to
   relation toState
+  relation tough
   relation transitionName
   relation whole
 
@@ -192,39 +233,99 @@ Facts:
   book/mistwood . at = place/stacks
   book/mistwood . name = "A book of the Mistwood's paths"
   captain/brackwater . a = kind/beast
+  captain/brackwater . anchors = motive/kin
   captain/brackwater . at = place/pollard
   captain/brackwater . source = source/design
   captain/brackwater . state = standing
   captain/buzzard . a = kind/beast
+  captain/buzzard . anchors = motive/opportunism
   captain/buzzard . at = place/ashbridge
   captain/buzzard . source = source/design
   captain/buzzard . state = standing
+  captain/chatterjack . a = kind/beast
+  captain/chatterjack . anchors = motive/plunder
+  captain/chatterjack . at = place/granary
+  captain/chatterjack . name = "Chatterjack"
+  captain/chatterjack . source = source/design
   captain/gnaw . a = kind/beast
+  captain/gnaw . anchors = motive/hunger
   captain/gnaw . at = place/mill
   captain/gnaw . name = "Gnaw"
   captain/gnaw . source = source/game
   captain/gnaw . state = standing
   captain/hollowhorn . a = kind/beast
+  captain/hollowhorn . anchors = motive/dominance
+  captain/hollowhorn . anchorsAlso = motive/antisocial
   captain/hollowhorn . at = place/barnloft
+  captain/hollowhorn . hungers = status/yes
   captain/hollowhorn . source = source/design
   captain/hollowhorn . state = standing
   captain/ninefold . a = kind/beast
+  captain/ninefold . anchors = motive/dominance
   captain/ninefold . at = place/barrowhalls
   captain/ninefold . source = source/design
   captain/ninefold . state = standing
   captain/oldsmoke . a = kind/beast
+  captain/oldsmoke . anchors = motive/revenge
   captain/oldsmoke . at = place/burning
   captain/oldsmoke . source = source/design
   captain/oldsmoke . state = standing
   captain/ratking . a = kind/beast
+  captain/ratking . anchors = motive/conformity
   captain/ratking . at = place/culvert
   captain/ratking . source = source/design
   captain/ratking . state = standing
   captain/stillwater . a = kind/beast
+  captain/stillwater . anchors = motive/antisocial
   captain/stillwater . at = place/heron
   captain/stillwater . source = source/design
   captain/stillwater . state = standing
   captain/tally . at = place/granary
+  crew/bridge . a = kind/crew
+  crew/bridge . at = place/ashbridge
+  crew/bridge . bossedBy = captain/buzzard
+  crew/bridge . name = "the bridge crew"
+  crew/bridge . source = source/proposed
+  crew/culvert . a = kind/crew
+  crew/culvert . at = place/culvert
+  crew/culvert . bossedBy = captain/ratking
+  crew/culvert . name = "the culvert crew"
+  crew/culvert . source = source/proposed
+  crew/edge . a = kind/crew
+  crew/edge . at = place/burning
+  crew/edge . bossedBy = captain/oldsmoke
+  crew/edge . name = "the fire crew"
+  crew/edge . source = source/proposed
+  crew/halls . a = kind/crew
+  crew/halls . at = place/barrowhalls
+  crew/halls . bossedBy = captain/ninefold
+  crew/halls . name = "the barrow crew"
+  crew/halls . source = source/proposed
+  crew/hill . a = kind/crew
+  crew/hill . at = place/hill
+  crew/hill . bossedBy = captain/chatterjack
+  crew/hill . name = "the hill crew"
+  crew/hill . source = source/proposed
+  crew/holme . a = kind/crew
+  crew/holme . at = place/heron
+  crew/holme . bossedBy = captain/stillwater
+  crew/holme . name = "the holme crew"
+  crew/holme . source = source/proposed
+  crew/loft . a = kind/crew
+  crew/loft . at = place/barnloft
+  crew/loft . bossedBy = captain/hollowhorn
+  crew/loft . name = "the loft crew"
+  crew/loft . source = source/proposed
+  crew/mill . a = kind/crew
+  crew/mill . at = place/mill
+  crew/mill . bossedBy = captain/gnaw
+  crew/mill . name = "the mill crew"
+  crew/mill . source = source/proposed
+  crew/pollard . a = kind/crew
+  crew/pollard . at = place/pollard
+  crew/pollard . bossedBy = captain/brackwater
+  crew/pollard . name = "the pollard crew"
+  crew/pollard . source = source/proposed
   detail/chalkfigure . a = kind/detail
   detail/chalkfigure . at = place/fields
   detail/chalkfigure . layer = 0
@@ -498,6 +599,36 @@ Facts:
   fire/burning . state = haze
   folk/carr . state = weaving
   folk/hedge . state = plaiting
+  food/broth . a = kind/food
+  food/broth . at = place/library
+  food/broth . isFood = status/yes
+  food/broth . name = "a flask of broth from Tamsin's pot"
+  food/broth . source = source/proposed
+  food/cordial . a = kind/food
+  food/cordial . at = place/library
+  food/cordial . isFood = status/yes
+  food/cordial . name = "a flask of cordial from Tamsin's pot"
+  food/cordial . source = source/proposed
+  food/crumble . a = kind/food
+  food/crumble . at = place/library
+  food/crumble . isFood = status/yes
+  food/crumble . name = "a crumble from Tamsin's pot"
+  food/crumble . source = source/proposed
+  food/pasty . a = kind/food
+  food/pasty . at = place/library
+  food/pasty . isFood = status/yes
+  food/pasty . name = "a pasty from Tamsin's pot"
+  food/pasty . source = source/proposed
+  food/stew1 . a = kind/food
+  food/stew1 . at = place/library
+  food/stew1 . isFood = status/yes
+  food/stew1 . name = "a bowl of stew from the Library's larder"
+  fuel/ashtrunk . name = "the ash trunk"
+  fuel/deadelms . name = "dead elms"
+  fuel/grass . name = "grass"
+  fuel/hedge . name = "hedge"
+  fuel/reeds . name = "reeds"
+  fuel/wood . name = "wood"
   know/rue/event/fall1 . from = npc/tamsin
   know/rue/event/fall1 . holder = npc/rue
   know/rue/event/fall1 . of = event/fall1
@@ -568,8 +699,227 @@ Facts:
   line/wend4 . tells = fact/hedgeolder
   lore/greenstone . name = "Greenstone lore"
   lore/greenstone . text = "What the world knows, in layers, and who knows it. A detail asks questions; facts answer them; the deepest facts are never said, only put together. Every beast holds its own knowing; nothing holds it for everyone."
+  member/bridge1 . a = kind/beast
+  member/bridge1 . also = motive/kin
+  member/bridge1 . kin = people/hares
+  member/bridge1 . leans = pole/tally
+  member/bridge1 . memberOf = crew/bridge
+  member/bridge1 . motive = motive/opportunism
+  member/bridge1 . siblingOf = member/mill3
+  member/bridge1 . tell = "drifts at the edge of things, watching for the weak"
+  member/bridge2 . a = kind/beast
+  member/bridge2 . also = motive/dominance
+  member/bridge2 . kin = people/sleepers
+  member/bridge2 . leans = pole/tally
+  member/bridge2 . memberOf = crew/bridge
+  member/bridge2 . motive = motive/opportunism
+  member/bridge2 . tell = "drifts at the edge of things, watching for the weak"
+  member/bridge2 . tough = status/yes
+  member/bridge3 . a = kind/beast
+  member/bridge3 . also = motive/conformity
+  member/bridge3 . kin = people/carr
+  member/bridge3 . leans = pole/tally
+  member/bridge3 . memberOf = crew/bridge
+  member/bridge3 . motive = motive/opportunism
+  member/bridge3 . siblingOf = member/mill4
+  member/bridge3 . tell = "drifts at the edge of things, watching for the weak"
+  member/bridge3 . tough = status/yes
+  member/culvert1 . a = kind/beast
+  member/culvert1 . also = motive/kin
+  member/culvert1 . kin = people/hares
+  member/culvert1 . leans = pole/tally
+  member/culvert1 . memberOf = crew/culvert
+  member/culvert1 . motive = motive/conformity
+  member/culvert1 . siblingOf = member/loft1
+  member/culvert1 . tell = "does what the one beside it does"
+  member/culvert1 . tough = status/yes
+  member/culvert2 . a = kind/beast
+  member/culvert2 . also = motive/antisocial
+  member/culvert2 . kin = people/hares
+  member/culvert2 . leans = pole/tally
+  member/culvert2 . memberOf = crew/culvert
+  member/culvert2 . motive = motive/conformity
+  member/culvert2 . siblingOf = member/hill2
+  member/culvert2 . tell = "does what the one beside it does"
+  member/culvert3 . a = kind/beast
+  member/culvert3 . also = motive/hunger
+  member/culvert3 . kin = people/carr
+  member/culvert3 . leans = pole/tally
+  member/culvert3 . memberOf = crew/culvert
+  member/culvert3 . motive = motive/conformity
+  member/culvert3 . siblingOf = member/pollard2
+  member/culvert3 . tell = "does what the one beside it does"
+  member/edge1 . a = kind/beast
+  member/edge1 . also = motive/kin
+  member/edge1 . kin = people/hedge
+  member/edge1 . leans = pole/tally
+  member/edge1 . memberOf = crew/edge
+  member/edge1 . motive = motive/revenge
+  member/edge1 . siblingOf = member/hill1
+  member/edge1 . tell = "stares at you and does not look away"
+  member/edge1 . tough = status/yes
+  member/hill1 . a = kind/beast
+  member/hill1 . also = motive/plunder
+  member/hill1 . kin = people/hedge
+  member/hill1 . leans = pole/tally
+  member/hill1 . memberOf = crew/hill
+  member/hill1 . motive = motive/dominance
+  member/hill1 . rejectedBy = captain/ninefold
+  member/hill1 . siblingOf = member/edge1
+  member/hill1 . tell = "shoves the smaller ones aside and watches the boss"
+  member/hill2 . a = kind/beast
+  member/hill2 . also = motive/conformity
+  member/hill2 . kin = people/hares
+  member/hill2 . leans = pole/tally
+  member/hill2 . memberOf = crew/hill
+  member/hill2 . motive = motive/plunder
+  member/hill2 . siblingOf = member/culvert2
+  member/hill2 . tell = "weighs everything you carry"
+  member/holme1 . a = kind/beast
+  member/holme1 . also = motive/conformity
+  member/holme1 . kin = people/carr
+  member/holme1 . leans = pole/tally
+  member/holme1 . memberOf = crew/holme
+  member/holme1 . motive = motive/antisocial
+  member/holme1 . tell = "sits apart and answers nobeast"
+  member/holme1 . tough = status/yes
+  member/holme2 . a = kind/beast
+  member/holme2 . also = motive/conformity
+  member/holme2 . kin = people/hares
+  member/holme2 . leans = pole/tally
+  member/holme2 . memberOf = crew/holme
+  member/holme2 . motive = motive/antisocial
+  member/holme2 . siblingOf = member/mill3
+  member/holme2 . tell = "sits apart and answers nobeast"
+  member/holme2 . tough = status/yes
+  member/holme3 . a = kind/beast
+  member/holme3 . also = motive/dominance
+  member/holme3 . kin = people/hedge
+  member/holme3 . leans = pole/tally
+  member/holme3 . memberOf = crew/holme
+  member/holme3 . motive = motive/antisocial
+  member/holme3 . tell = "sits apart and answers nobeast"
+  member/holme3 . tough = status/yes
+  member/holme4 . a = kind/beast
+  member/holme4 . also = motive/dominance
+  member/holme4 . kin = people/hares
+  member/holme4 . leans = pole/tally
+  member/holme4 . memberOf = crew/holme
+  member/holme4 . motive = motive/antisocial
+  member/holme4 . siblingOf = member/holme2
+  member/holme4 . tell = "sits apart and answers nobeast"
+  member/holme4 . tough = status/yes
+  member/holme5 . a = kind/beast
+  member/holme5 . also = motive/kin
+  member/holme5 . kin = people/hares
+  member/holme5 . leans = pole/tally
+  member/holme5 . memberOf = crew/holme
+  member/holme5 . motive = motive/antisocial
+  member/holme5 . siblingOf = member/holme4
+  member/holme5 . tell = "sits apart and answers nobeast"
+  member/loft1 . a = kind/beast
+  member/loft1 . also = motive/antisocial
+  member/loft1 . kin = people/hares
+  member/loft1 . leans = pole/tally
+  member/loft1 . memberOf = crew/loft
+  member/loft1 . motive = motive/dominance
+  member/loft1 . rejectedBy = captain/ninefold
+  member/loft1 . siblingOf = member/culvert1
+  member/loft1 . tell = "shoves the smaller ones aside and watches the boss"
+  member/mill1 . a = kind/beast
+  member/mill1 . also = motive/kin
+  member/mill1 . kin = people/carr
+  member/mill1 . leans = pole/tally
+  member/mill1 . memberOf = crew/mill
+  member/mill1 . motive = motive/hunger
+  member/mill1 . tell = "grumbles, thin, with an eye on your satchel"
+  member/mill2 . a = kind/beast
+  member/mill2 . also = motive/conformity
+  member/mill2 . kin = people/delvers
+  member/mill2 . leans = pole/tally
+  member/mill2 . memberOf = crew/mill
+  member/mill2 . motive = motive/hunger
+  member/mill2 . siblingOf = member/pollard3
+  member/mill2 . tell = "grumbles, thin, with an eye on your satchel"
+  member/mill2 . tough = status/yes
+  member/mill3 . a = kind/beast
+  member/mill3 . also = motive/opportunism
+  member/mill3 . kin = people/hares
+  member/mill3 . leans = pole/tally
+  member/mill3 . memberOf = crew/mill
+  member/mill3 . motive = motive/hunger
+  member/mill3 . siblingOf = member/bridge1
+  member/mill3 . tell = "grumbles, thin, with an eye on your satchel"
+  member/mill3 . tough = status/yes
+  member/mill4 . a = kind/beast
+  member/mill4 . also = motive/hunger
+  member/mill4 . kin = people/carr
+  member/mill4 . leans = pole/tally
+  member/mill4 . memberOf = crew/mill
+  member/mill4 . motive = motive/dominance
+  member/mill4 . rejectedBy = captain/ninefold
+  member/mill4 . siblingOf = member/bridge3
+  member/mill4 . tell = "shoves the smaller ones aside and watches the boss"
+  member/mill5 . a = kind/beast
+  member/mill5 . also = motive/antisocial
+  member/mill5 . kin = people/delvers
+  member/mill5 . leans = pole/tally
+  member/mill5 . memberOf = crew/mill
+  member/mill5 . motive = motive/hunger
+  member/mill5 . tell = "grumbles, thin, with an eye on your satchel"
+  member/mill5 . tough = status/yes
+  member/mill6 . a = kind/beast
+  member/mill6 . also = motive/dominance
+  member/mill6 . kin = people/delvers
+  member/mill6 . leans = pole/tally
+  member/mill6 . memberOf = crew/mill
+  member/mill6 . motive = motive/hunger
+  member/mill6 . tell = "grumbles, thin, with an eye on your satchel"
+  member/mill7 . a = kind/beast
+  member/mill7 . also = motive/kin
+  member/mill7 . kin = people/hares
+  member/mill7 . leans = pole/tally
+  member/mill7 . memberOf = crew/mill
+  member/mill7 . motive = motive/hunger
+  member/mill7 . siblingOf = member/holme5
+  member/mill7 . tell = "grumbles, thin, with an eye on your satchel"
+  member/mill7 . tough = status/yes
+  member/pollard1 . a = kind/beast
+  member/pollard1 . also = motive/hunger
+  member/pollard1 . kin = people/sleepers
+  member/pollard1 . leans = pole/tally
+  member/pollard1 . memberOf = crew/pollard
+  member/pollard1 . motive = motive/kin
+  member/pollard1 . tell = "talks of home and looks toward the coppice"
+  member/pollard2 . a = kind/beast
+  member/pollard2 . also = motive/dominance
+  member/pollard2 . kin = people/carr
+  member/pollard2 . leans = pole/tally
+  member/pollard2 . memberOf = crew/pollard
+  member/pollard2 . motive = motive/kin
+  member/pollard2 . siblingOf = member/culvert3
+  member/pollard2 . tell = "talks of home and looks toward the reeds"
+  member/pollard2 . tough = status/yes
+  member/pollard3 . a = kind/beast
+  member/pollard3 . also = motive/hunger
+  member/pollard3 . kin = people/delvers
+  member/pollard3 . leans = pole/tally
+  member/pollard3 . memberOf = crew/pollard
+  member/pollard3 . motive = motive/kin
+  member/pollard3 . siblingOf = member/mill2
+  member/pollard3 . tell = "talks of home and looks toward the barrows"
   mercy/bell . name = "Mercy"
   mercy/bell . state = n0
+  motive/antisocial . name = "anti-sociality: only great empathy reaches it"
+  motive/conformity . followsCrowd = status/yes
+  motive/dominance . followsStrength = status/yes
+  motive/dominance . intimidated = status/yes
+  motive/hunger . takesBribes = status/yes
+  motive/kin . goesHome = status/yes
+  motive/opportunism . drifts = status/yes
+  motive/opportunism . takesBribes = status/yes
+  motive/plunder . robs = status/yes
+  motive/revenge . name = "revenge, the hardest to turn"
   npc/delve . a = kind/beast
   npc/delve . at = place/library
   npc/delve . name = "Old Delve"
@@ -614,6 +964,7 @@ Facts:
   piece/stillwater . heldBy = captain/stillwater
   piece/stillwater . isPiece = status/yes
   place/ashbridge . a = kind/place
+  place/ashbridge . fuel = fuel/ashtrunk
   place/ashbridge . glyphs = "a"
   place/ashbridge . level = level/surface
   place/ashbridge . name = "the ash bridge"
@@ -634,22 +985,30 @@ Facts:
   place/barrowhalls . name = "the barrow halls"
   place/barrowhalls . source = source/design
   place/barrows . a = kind/place
+  place/barrows . fuel = fuel/grass
   place/barrows . glyphs = "b"
+  place/barrows . homeOf = people/delvers
   place/barrows . level = level/surface
   place/barrows . name = "the Barrows"
   place/barrows . source = source/design
   place/burning . a = kind/place
+  place/burning . burnt = status/yes
+  place/burning . burntFor = reason/clearing
   place/burning . glyphs = "B"
   place/burning . level = level/surface
   place/burning . name = "the Burning"
   place/burning . source = source/design
   place/carr . a = kind/place
+  place/carr . fuel = fuel/reeds
   place/carr . glyphs = "kn"
+  place/carr . homeOf = people/carr
   place/carr . level = level/surface
   place/carr . name = "the Carr"
   place/carr . source = source/design
   place/coppice . a = kind/place
+  place/coppice . fuel = fuel/wood
   place/coppice . glyphs = "c"
+  place/coppice . homeOf = people/sleepers
   place/coppice . level = level/surface
   place/coppice . name = "the coppice"
   place/coppice . source = source/design
@@ -664,11 +1023,14 @@ Facts:
   place/delvings . name = "the Delvings"
   place/delvings . source = source/proposed
   place/fields . a = kind/place
+  place/fields . fuel = fuel/grass
   place/fields . glyphs = "F"
+  place/fields . homeOf = people/hares
   place/fields . level = level/surface
   place/fields . name = "the North Fields"
   place/fields . source = source/design
   place/glow . a = kind/place
+  place/glow . fuel = fuel/grass
   place/glow . glyphs = "g"
   place/glow . level = level/surface
   place/glow . name = "the glow-worm meadow"
@@ -679,12 +1041,16 @@ Facts:
   place/granary . name = "the Granary"
   place/granary . source = source/design
   place/hedge . a = kind/place
+  place/hedge . fuel = fuel/hedge
   place/hedge . glyphs = "e"
+  place/hedge . homeOf = people/hedge
   place/hedge . level = level/surface
   place/hedge . name = "the Long Hedge"
   place/hedge . source = source/design
   place/heron . a = kind/place
+  place/heron . fuel = fuel/reeds
   place/heron . glyphs = "i"
+  place/heron . homeOf = people/carr
   place/heron . level = level/surface
   place/heron . name = "Heronsholme"
   place/heron . source = source/design
@@ -694,6 +1060,7 @@ Facts:
   place/hill . name = "Tithe Hill"
   place/hill . source = source/design
   place/hillfoot . a = kind/place
+  place/hillfoot . fuel = fuel/grass
   place/hillfoot . glyphs = "f"
   place/hillfoot . level = level/surface
   place/hillfoot . name = "the foot of Tithe Hill"
@@ -704,12 +1071,15 @@ Facts:
   place/holloway . name = "the Holloway"
   place/holloway . source = source/design
   place/lammas . a = kind/place
+  place/lammas . fuel = fuel/grass
   place/lammas . glyphs = "l"
+  place/lammas . homeOf = people/hedge
   place/lammas . level = level/surface
   place/lammas . name = "Lammas Field"
   place/lammas . source = source/design
   place/library . a = kind/place
   place/library . glyphs = "L"
+  place/library . keptFrom = kind/crew
   place/library . level = level/surface
   place/library . name = "Greenstone Library"
   place/library . source = source/design
@@ -719,12 +1089,16 @@ Facts:
   place/mill . name = "the mill"
   place/mill . source = source/design
   place/mistwood . a = kind/place
+  place/mistwood . fuel = fuel/wood
   place/mistwood . glyphs = "m"
+  place/mistwood . homeOf = people/sleepers
   place/mistwood . level = level/surface
   place/mistwood . name = "the Mistwood"
   place/mistwood . source = source/design
   place/pollard . a = kind/place
   place/pollard . cell = "N7"
+  place/pollard . fuel = fuel/wood
+  place/pollard . homeOf = people/carr
   place/pollard . level = level/below
   place/pollard . name = "the great pollard"
   place/pollard . source = source/design
@@ -734,6 +1108,7 @@ Facts:
   place/ridge . name = "the scar"
   place/ridge . source = source/design
   place/rookery . a = kind/place
+  place/rookery . fuel = fuel/deadelms
   place/rookery . glyphs = "r"
   place/rookery . level = level/surface
   place/rookery . name = "the Rookery"
@@ -755,6 +1130,7 @@ Facts:
   place/tower . source = source/design
   place/underhedge . a = kind/place
   place/underhedge . cell = "E6"
+  place/underhedge . fuel = fuel/hedge
   place/underhedge . level = level/below
   place/underhedge . name = "the Underhedge"
   place/underhedge . source = source/design
@@ -762,6 +1138,9 @@ Facts:
   player/page . at = place/library
   player/page . name = "the page"
   player/page . source = source/game
+  pole/common . name = "the Common"
+  pole/home . name = "Home and Tribe"
+  pole/tally . name = "Tally"
   q/autumnwhy . a = kind/question
   q/autumnwhy . answeredBy = fact/supperfeast
   q/autumnwhy . askedBy = detail/emptyautumn
@@ -1132,6 +1511,10 @@ Facts:
   q/whomadehedge . left = status/open
   q/whomadehedge . source = source/design
   q/whomadehedge . text = "Who made the hedge?"
+  reason/arrears . text = "A foreman's ground that stopped paying when he fell"
+  reason/clearing . text = "Ground the crews grubbed and burnt to sow one crop"
+  reason/denial . text = "What Tally learns the commons has found, and burns so it can't be shared"
+  reason/siege . text = "What stands at the Library's gates when the crews march on it"
   satchel/page . heldBy = player/page
   satchel/page . state = holding
   sign/springhead . at = place/springhead
@@ -1155,7 +1538,6 @@ Facts:
   way/ashbridge/hillfoot . a = kind/way
   way/ashbridge/hillfoot . free = status/yes
   way/ashbridge/hillfoot . from = place/ashbridge
-  way/ashbridge/hillfoot . passable = status/yes
   way/ashbridge/hillfoot . source = source/design
   way/ashbridge/hillfoot . to = place/hillfoot
   way/barn/barnloft . a = kind/way
@@ -1255,8 +1637,8 @@ Facts:
   way/hillfoot/burning . source = source/design
   way/hillfoot/burning . to = place/burning
   way/hillfoot/hill . a = kind/way
-  way/hillfoot/hill . free = status/yes
   way/hillfoot/hill . from = place/hillfoot
+  way/hillfoot/hill . needs = tool/pole
   way/hillfoot/hill . passable = status/yes
   way/hillfoot/hill . source = source/design
   way/hillfoot/hill . to = place/hill
@@ -1280,6 +1662,12 @@ Facts:
   way/lammas/mistwood . source = source/design
   way/lammas/mistwood . state = sealed
   way/lammas/mistwood . to = place/mistwood
+  way/library/ashbridge . a = kind/way
+  way/library/ashbridge . free = status/yes
+  way/library/ashbridge . from = place/library
+  way/library/ashbridge . passable = status/yes
+  way/library/ashbridge . source = source/design
+  way/library/ashbridge . to = place/ashbridge
   way/library/fields . a = kind/way
   way/library/fields . free = status/yes
   way/library/fields . from = place/library
@@ -1394,3 +1782,5 @@ Facts:
   way/underhedge/culvert . source = source/design
   way/underhedge/culvert . state = sealed
   way/underhedge/culvert . to = place/culvert
+  world/greenstone . seed = "25067"
+  world/greenstone . seededBy = "the world map explorer's generate(seed) and larder(seed), v12, run under node on 2026-12-02"

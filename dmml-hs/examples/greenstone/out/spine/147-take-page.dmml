@@ -1,7 +1,0 @@
-commit take
-  declare relation heldBy
-  piece/brackwater `heldBy` player/page
-  consumes
-    fact local:146-beat-brackwater.dmml#fnv1a64:52ca09c362c0f99a
-      piece/brackwater . at = place/pollard
-

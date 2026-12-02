@@ -1,9 +1,0 @@
-commit weave
-  declare relation state
-  declare relation heldBy
-  folk/carr `state` woven
-  tool/coracle `heldBy` player/page
-  consumes
-    fact local:006-world-design.dmml#fnv1a64:d4fb83842f8b427e
-      folk/carr . state
-

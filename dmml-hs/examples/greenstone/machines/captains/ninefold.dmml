@@ -10,6 +10,8 @@ machine captain/ninefold
     retract standing
     assert beaten
     assert self `beaten` status/yes
+    assert self `beatenBy` $who
+    assert $place `arrears` status/yes
     retract piece/ninefold `heldBy` self
     assert piece/ninefold `at` $place
     retract tool/mattock `heldBy` self

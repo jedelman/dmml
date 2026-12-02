@@ -10,5 +10,7 @@ machine captain/brackwater
     retract standing
     assert beaten
     assert self `beaten` status/yes
+    assert self `beatenBy` $who
+    assert $place `arrears` status/yes
     retract piece/brackwater `heldBy` self
     assert piece/brackwater `at` $place

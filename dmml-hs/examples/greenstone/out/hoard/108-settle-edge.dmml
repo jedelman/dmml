@@ -1,0 +1,5 @@
+commit settle
+  consumes
+    fact local:064-beat-buzzard.dmml#fnv1a64:e2aaf9a1d41b6971
+      place/ashbridge . arrears = status/yes
+

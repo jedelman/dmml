@@ -1,6 +1,6 @@
 commit see
   declare relation holder
   declare relation of
-  know/page/detail/tallytoken `holder` player/page
-  know/page/detail/tallytoken `of` detail/tallytoken
+  know/page/detail/tollgate `holder` player/page
+  know/page/detail/tollgate `of` detail/tollgate
 

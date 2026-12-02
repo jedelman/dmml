@@ -1,9 +1,0 @@
-commit open
-  declare relation state
-  declare relation passable
-  way/lammas/mistwood `state` open
-  way/lammas/mistwood `passable` status/yes
-  consumes
-    fact local:006-world-design.dmml#fnv1a64:d4fb83842f8b427e
-      way/lammas/mistwood . state
-

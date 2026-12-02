@@ -1,0 +1,121 @@
+# The hoard: the spine's own road, but the page keeps Mercy's pieces until the
+# Rat King is untied. Ash comes late and Tally answers several foremen in one
+# turn, so the crews' rounds, who stays loyal and what burns all differ from
+# the spine's. Same rules, another world.
+leg the Library
+see page detail/tamsinlid
+tell rue page fact/mercybroken
+tell rue page fact/mercysupper
+tell rue page fact/grubbing
+tell tamsin page fact/tamsinhearths
+tell wend page fact/hedgeolder
+leg glow-worms in the barrow meadow
+go page place/fields
+see page detail/hareforms
+see page detail/chalkfigure
+see page detail/mapfill
+go page place/glow
+take page tool/lantern
+leg Gnaw at the mill
+go page place/mill
+defeat page gnaw
+take page tool/billhook
+take page piece/gnaw
+leg a book in the stacks
+go page place/stacks
+see page book/mistwood
+leg the hedge, and a pole from the coppice
+go page place/lammas
+open page way/lammas/mistwood
+go page place/hedge
+see page detail/hedgedoors
+see page detail/stumps
+see page detail/sling
+see page detail/squirrelcache
+see page detail/hedgeoaks
+open page way/hedge/underhedge
+go page place/fields
+open page way/fields/mistwood
+go page place/coppice
+see page detail/sleepingwood
+take page tool/pole
+leg the Buzzard on the ash bridge, and Tithe Hill
+go page place/ashbridge
+defeat page buzzard
+take page piece/buzzard
+go page place/hillfoot
+see page detail/tollgate
+go page place/hill
+see page detail/pothelm
+see page detail/tallytoken
+see page detail/sackline
+see page detail/staddlestones
+see page detail/notunnel
+see page detail/granarywell
+go page place/library
+leg the Rat King in the culvert
+go page place/culvert
+defeat page ratking
+take page piece/ratking
+go page place/carr
+fire carrfolk weave who=page
+leg home at last, with three pieces of Mercy
+go page place/library
+give page piece/gnaw
+give page piece/buzzard
+give page piece/ratking
+leg the hedge folk plait a rope
+fire hedgefolk plait who=page
+leg the jackdaws in the tower
+go page place/tower
+take page tool/call
+leg Hollowhorn in the barn loft
+go page place/barnloft
+defeat page hollowhorn
+take page piece/hollowhorn
+leg Ninefold in the barrow halls, and the Delvings below
+go page place/barrowhalls
+defeat page ninefold
+take page tool/mattock
+take page piece/ninefold
+go page place/delvings
+see page detail/kilns
+see page detail/flintpicks
+see page detail/delvingslines
+see page detail/potheap
+see page detail/goldtool
+go page place/holloway
+open page way/holloway/culvert
+go page place/underhedge
+leg Stillwater on Heronsholme
+go page place/heron
+defeat page stillwater
+take page piece/stillwater
+leg Brackwater in the great pollard
+go page place/pollard
+defeat page brackwater
+take page piece/brackwater
+leg the Springhead
+go page place/springhead
+see page sign/springhead
+leg Old Smoke at the fire's edge, and the eighth piece home
+go page place/burning
+defeat page oldsmoke
+take page piece/oldsmoke
+go page place/lammas
+see page detail/tamsinpot
+see page detail/returning
+see page detail/sapling
+see page detail/kindling
+go page place/library
+give page piece/hollowhorn
+give page piece/ninefold
+give page piece/stillwater
+give page piece/brackwater
+give page piece/oldsmoke
+see page book/calendar
+see page detail/emptyautumn
+leg Mercy cast, and the Granary
+fire bell cast
+see page detail/inscription
+go page place/granary

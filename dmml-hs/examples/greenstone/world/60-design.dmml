@@ -306,18 +306,24 @@ commit mints
   way/holloway/ashbridge `needs` tool/pole
   way/holloway/ashbridge `passable` status/yes
 
+  way/library/ashbridge :: a kind/way
+  way/library/ashbridge `from` place/library
+  way/library/ashbridge `to` place/ashbridge
+  way/library/ashbridge `source` source/design
+  way/library/ashbridge `free` status/yes
+  way/library/ashbridge `passable` status/yes
+
   way/ashbridge/hillfoot :: a kind/way
   way/ashbridge/hillfoot `from` place/ashbridge
   way/ashbridge/hillfoot `to` place/hillfoot
   way/ashbridge/hillfoot `source` source/design
   way/ashbridge/hillfoot `free` status/yes
-  way/ashbridge/hillfoot `passable` status/yes
 
   way/hillfoot/hill :: a kind/way
   way/hillfoot/hill `from` place/hillfoot
   way/hillfoot/hill `to` place/hill
   way/hillfoot/hill `source` source/design
-  way/hillfoot/hill `free` status/yes
+  way/hillfoot/hill `needs` tool/pole
   way/hillfoot/hill `passable` status/yes
 
   way/hill/barn :: a kind/way

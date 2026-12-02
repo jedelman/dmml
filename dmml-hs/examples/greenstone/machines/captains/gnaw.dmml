@@ -10,6 +10,8 @@ machine captain/gnaw
     retract standing
     assert beaten
     assert self `beaten` status/yes
+    assert self `beatenBy` $who
+    assert $place `arrears` status/yes
     retract piece/gnaw `heldBy` self
     assert piece/gnaw `at` $place
     retract tool/billhook `heldBy` self

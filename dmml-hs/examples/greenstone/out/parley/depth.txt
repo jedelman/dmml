@@ -1,0 +1,37 @@
+Greenstone lore: 28 details, 30 facts, 74 questions (3 left open), 26 revelation machines, 31 other machines
+
+layer  facts  answers/fact  reach/fact  regions/fact
+  1       10          1.20        1.20          1.20
+  2       13          1.92        2.00          1.46
+  3        7          4.86        5.29          2.57
+
+Who knows what (facts by layer; things seen; events; told by others):
+  member/mill3      1  0  0   seen  0   events 0   told 1
+  npc/rue           3  0  0   seen  0   events 0   told 0
+  npc/tamsin        2  0  0   seen  0   events 0   told 0
+  npc/wend          1  0  0   seen  0   events 0   told 0
+  player/page       0  0  0   seen  0   events 0   told 0
+
+The deep, and what leads to it:
+  fact/sharedtable       answers 6, reached from 7 details in place/hill, place/hillfoot, place/lammas, place/library
+  fact/deeplines         answers 6, reached from 6 details in place/delvings, place/fields
+  fact/hedgeunplanted    answers 7, reached from 6 details in place/hedge, place/lammas
+  fact/acornseed         answers 4, reached from 5 details in place/hedge, place/hillfoot, place/lammas
+  fact/fearedmice        answers 4, reached from 5 details in place/hedge, place/hill
+  fact/takenback         answers 2, reached from 5 details in place/delvings, place/hill
+  fact/rangforsleep      answers 5, reached from 3 details in place/coppice, place/lammas, place/library
+
+Left open on purpose:
+  q/linesunderlibrary (asked by fact/deeplines): Do the deep lines run under the Library?
+  q/whobuilt (asked by fact/fearedmice): Who raised the Library, the walls, the Granary and the culvert?
+  q/whomadehedge (asked by fact/hedgeunplanted): Who made the hedge?
+
+Sources: 12 from the game, 82 from the design record, 38 proposed here
+
+PASS  Well formed: one value per key, one asker and one answer (or left open) per question
+PASS  Two deep: every detail asks a question answered at layer 2 or deeper
+PASS  Keeps going: every layer-1 and layer-2 fact asks a question the deep answers
+PASS  Asked for: every fact answers at least one question
+PASS  Denser: questions answered per fact rise with depth; each deep fact answers two or more, from two or more askers
+PASS  Wider: the details that lead to a fact grow with depth
+PASS  Never said: deep facts are put together from two or more facts, never heard or read, and nobody starts out holding one; shallower facts come from the world, or from someone who already holds them

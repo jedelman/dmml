@@ -1,0 +1,6 @@
+commit watch
+  declare relation holder
+  declare relation of
+  know/page/member/bridge1 `holder` player/page
+  know/page/member/bridge1 `of` member/bridge1
+

@@ -1,0 +1,8 @@
+commit learn
+  declare relation holder
+  declare relation of
+  declare relation from
+  know/page/fact/kitchensstripped `holder` player/page
+  know/page/fact/kitchensstripped `of` fact/kitchensstripped
+  know/page/fact/kitchensstripped `from` fact/kitchensstripped
+

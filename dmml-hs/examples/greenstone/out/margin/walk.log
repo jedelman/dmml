@@ -7,6 +7,7 @@
     page takes tool/lantern
     page goes to place/mill (5 ways)
     page beats captain/gnaw
+    member/mill4 (motive/dominance) leaves crew/mill and follows player/page: captain/gnaw has fallen
     page takes tool/billhook
     page goes to place/stacks (2 ways)
     page sees book/mistwood
@@ -30,7 +31,12 @@
     page cuts open way/fields/mistwood
     page goes to place/coppice (3 ways)
     page takes tool/pole
-    page goes to place/hill (7 ways)
+    page goes to place/ashbridge (4 ways)
+    page beats captain/buzzard
+    member/bridge1 (motive/opportunism) leaves crew/bridge and drifts to crew/hill, where the getting is good
+    member/bridge2 (motive/opportunism) leaves crew/bridge and drifts to crew/hill, where the getting is good
+    member/bridge3 (motive/opportunism) leaves crew/bridge and drifts to crew/hill, where the getting is good
+    page goes to place/hill (2 ways)
     page sees detail/sackline
     page puts together fact/grubbing (learnByEye)
     page sees detail/pothelm
@@ -44,7 +50,7 @@
     page sees detail/tollgate
     page puts together fact/tithe (learn)
   home by the fields
-    page goes to place/lammas (5 ways)
+    page goes to place/lammas (4 ways)
     page sees detail/kindling
     page puts together fact/acornsmoney (learn)
     page puts together fact/crewsfee (learn)

@@ -1,0 +1,4 @@
+commit starve
+  declare relation starving
+  member/mill3 `starving` status/yes
+

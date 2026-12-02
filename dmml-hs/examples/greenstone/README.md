@@ -99,6 +99,17 @@ or falls; which transition to try), never facts:
 - **margin** walks the downs without stopping to look, never goes to the
   Delvings, hears little of what Rue says, and takes only the tools its road
   needs.
+- **hoard** takes the spine's road but keeps Mercy's pieces until the Rat King
+  is untied. Ash comes late, Tally answers four foremen at once, and the fire
+  crew ends up west of the gorge, so at Red sky it burns the Long Hedge and the
+  North Fields. On the spine the siege burns nothing. Same rules, another fire.
+- **parley** (world seed 25067) watches before it acts. At the mill it lures
+  three hungry members of Gnaw's crew to the Library's table with Tamsin's
+  meals; intimidating his bully is refused while Gnaw stands there. On Tithe
+  Hill, with Chatterjack away, it faces down his bully and is robbed by a
+  plunderer. At the Library there's one bowl for three defectors: one eats,
+  one stays hungry because Tamsin told it something and it belongs, and one
+  goes back to Tally's.
 - **fall** is the social one.
   - Wick sees the page fall to Gnaw at the mill for lack of a parry, and the
     satchel drops an acorn.
@@ -178,14 +189,42 @@ edge, embers burn the east hedge road, and red sky opens the Granary.
 - `world/bell`: Mercy counts her pieces home, `n0` to `n8`, then Delve casts
   her. At two, three and eight she asserts a lasting fact that the Burning and
   the hedge folk guard on, because guards can't count.
-- `world/burning`: haze, ash, embers, red sky.
-- `world/hedgefolk` and `world/carrfolk`: the rope and the coracle.
+- `world/burning`: haze, ash, embers, red sky. Each phase sets what Tally
+  dares (`reason/arrears`, `reason/denial`, `reason/siege`), not where it burns.
+- `custom/burning`: Tally's crews (Jason, 2026-12-01: "It should expand via
+  Tally's gangs ... DMML would be a great way to model what they burn - and
+  why"). One transition per reason, and the guards are the reasons:
+  - `answer`, `answerRound` and `settle`: a beaten foreman's ground stops
+    paying (`$place arrears`), and a crew burns it, or what's round it.
+  - `deny`: Tally learns of the Springhead, and a crew burns the east hedge road.
+  - `besiege`: at Red sky, what stands at the Library's gates.
+  - `prowl`: the crews walk by road only, never a gap the commons cut and never
+    into the Library.
+  Fuel and the two crews are in `world/65-fire.dmml`.
+- `custom/allegiance`: the beasts of the crews, seeded (`world/70-seeded.dmml`,
+  written by the explorer's generator from world seed 25067). All nine captains
+  are axes (Jason, 2026-12-02): Gnaw hunger, Chatterjack plunder, the Rat King
+  conformity, Old Smoke revenge, the Buzzard opportunism, Ninefold dominance
+  (only the tough), Stillwater anti-sociality, Brackwater kin, Hollowhorn a
+  blend of dominance and anti-sociality who himself hungers. Each beast's
+  constitution is its two strongest axes, a people, toughness and maybe a
+  sibling; it joins the captain it fits best. Nine crews take Tally's jobs.
+  - Crises, in order: a sibling eaten (a kin-minded beast goes home), a boss
+    beaten (dominance follows you, opportunists drift to Chatterjack's crew),
+    a crew burning a member's people's place (kin go home), a crewmate gone
+    (conformity follows). Hollowhorn eats one of his crew at each phase turn.
+  - Moves: watch, lure (a robber takes it first), intimidate (boss away;
+    reputation and equipment are designed, not built), rob.
+  - The larder (seeded): at a rest each defector eats or starves, and a
+    starving one nobody told anything at the Library deserts.
 
 **The check against the explorer.** The world map's explorer
 (`reference/explorer-spine.json`, produced by its own `spine()` run under
 node) lists which places the page can reach at each of its 16 beats. The spine
 trail walks the same beats in DMML. At each `reach` intent, the runner reads
-DMML's snapshot and requires the same set of places. All 16 beats match.
+DMML's snapshot and requires the same set of places, the same burnt places,
+the same crew positions, the same state of the east hedge road and the same
+allegiance for every crew member. All 16 beats match.
 
 **Open design questions** this surfaced, for Jason:
 - **The culvert opens to the Carr with no requirement,** and the Carr is open
@@ -196,8 +235,11 @@ DMML's snapshot and requires the same set of places. All 16 beats match.
   needs a beast holding it. The tied shortcut down from the tower is a build
   detail for later.
 - **Embers turn when the page has seen the Springhead.** The design says
-  "Tally learns you've found it"; the distributed version, where Tally's crews
-  learn it, isn't built.
+  "Tally learns you've found it". The crews now act on it (the denial burn),
+  but the knowing still doesn't travel to Tally.
+- **The crews' calls** are in the design doc under "Tally's crews set the
+  fires": a tithe road for the hill crew, which never moves; whether the ash
+  bridge burns; whether Red sky always reaches the Long Hedge.
 - **The book teaches the Mistwood path when read in the stacks.** Returning it
   to the shelf for everybeast isn't modelled yet.
 - **Where the lore's details moved:**
@@ -219,7 +261,7 @@ the architecture, how it's held honest, findings and what's open. In short:
   machines live in its world as facts, as they do in dmml-hs.
 - **`engine/semantics.py`** runs 13 cases, one core DMML rule each, with dmml-hs
   as the oracle.
-- **`engine/conformance.mjs`** replays every firing of every trail (1,206) and
+- **`engine/conformance.mjs`** replays every firing of every trail (2,206) and
   every semantics case in the JavaScript runtime. It requires the same outcome,
   the same refusal reason, and the same world at the end, machine facts
   included.
@@ -251,27 +293,63 @@ Then it walks each trail:
      beast can use now, opening a seal on the way if it holds the tool.
    - DMML evaluates every hop and every opening.
    - After each intent, the Burning turns if its phase's beat has happened.
+     Then Tally's crews take their turn: the nearest crew takes the nearest job
+     its phase dares, walks there by road and burns what the job's transition
+     allows. The runner picks the job and the road; DMML decides each step and
+     each burn.
 2. After every intent, each beast tries to put together whatever it now can.
    The runner reads the guards to know which revelations to try. DMML evaluates
    every one it fires; if DMML refuses one the runner expected, the run stops.
 3. At the end of each trail, DMML is asked about every revelation the runner
-   thinks still can't fire, and must refuse each one. 405 such refusals were
-   confirmed across the three trails, so the runner's reading and DMML's can't
+   thinks still can't fire, and must refuse each one. 679 such refusals were
+   confirmed across the five trails, so the runner's reading and DMML's can't
    silently drift apart.
 4. It runs `check-citations`, `render-snapshot` and the depth check on the end
    state.
 5. It fails if any machine's transition never fired on any trail. A seal opens
-   once, from either end, so one of its two transitions is enough.
+   once, from either end, so one of its two transitions is enough; likewise a
+   transition and its `Back` twin, or its `Also` twin (one rule split in two
+   because DMML has no OR).
 6. It fails if any `reach` beat differs from the explorer.
 7. It runs `engine/semantics.py`, then `engine/conformance.mjs`, which needs
-   node, then builds `out/inspector/`.
+   node, then the canonical half of `engine/harness.mjs` (below), then builds
+   `out/inspector/`.
+
+## Many seeds
+
+`engine/planner.mjs` is this runner's planning ported to JavaScript on
+`engine/dmml.mjs`: routes, Tally's turn, the crises, the moves. It's the
+planner the game needs, and the harness holds it to `run.py`.
+
+```
+node engine/harness.mjs --seeds 1500 --quiet 150
+```
+
+- **Canonical:** every trail on the deployed world, walked by the JavaScript
+  planner. Its firing log must equal `run.py`'s, firing for firing, with the
+  sweep included. The generator's facts for the world seed must also equal
+  `world/70-seeded.dmml`.
+- **Population:** for each seed, the explorer's own generator
+  (`reference/explorer.mjs`, extracted verbatim from the map) seeds a world,
+  every trail is walked, and the explorer's spine for that seed is the
+  reference. In every world:
+  - no trail gets stuck
+  - all 16 beats agree with the explorer
+  - every beast ends in exactly one place: a crew, a pole, or eaten
+
+  Across the population every transition must fire somewhere. The run stops
+  once `--quiet` seeds in a row add no new transition and no new kind of
+  life path: the population's fixed point.
+
+The trails name no beast (Tamsin `welcome`s the newest at the table), so the
+same trails walk in any seeded world.
 
 `out/<trail>/` keeps the walked and fired commits, the spawned machines, the
 walk log, DMML's end-state snapshot and the depth report. Each spawned acorn
 also writes 54 commits of machine facts. Those are left out of `out/` to keep
 it readable, but they're in the snapshot.
 
-The run makes 1,206 `fire-transition` calls and takes about a minute.
+The run makes 2,206 `fire-transition` calls and takes about two minutes.
 
 **Results:**
 - **spine:**

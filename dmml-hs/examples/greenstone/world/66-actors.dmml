@@ -1,0 +1,95 @@
+commit actors
+  captain/chatterjack :: a kind/beast
+  captain/chatterjack . name = "Chatterjack"
+  captain/chatterjack `at` place/granary
+  captain/chatterjack `source` source/design
+  captain/gnaw `anchors` motive/hunger
+  captain/chatterjack `anchors` motive/plunder
+  captain/ratking `anchors` motive/conformity
+  captain/oldsmoke `anchors` motive/revenge
+  captain/buzzard `anchors` motive/opportunism
+  captain/ninefold `anchors` motive/dominance
+  captain/stillwater `anchors` motive/antisocial
+  captain/brackwater `anchors` motive/kin
+  captain/hollowhorn `anchors` motive/dominance
+  captain/hollowhorn `anchorsAlso` motive/antisocial
+  captain/hollowhorn `hungers` status/yes
+  crew/mill :: a kind/crew
+  crew/mill . name = "the mill crew"
+  crew/mill `at` place/mill
+  crew/mill `source` source/proposed
+  crew/culvert :: a kind/crew
+  crew/culvert . name = "the culvert crew"
+  crew/culvert `at` place/culvert
+  crew/culvert `source` source/proposed
+  crew/bridge :: a kind/crew
+  crew/bridge . name = "the bridge crew"
+  crew/bridge `at` place/ashbridge
+  crew/bridge `source` source/proposed
+  crew/bridge `bossedBy` captain/buzzard
+  crew/halls :: a kind/crew
+  crew/halls . name = "the barrow crew"
+  crew/halls `at` place/barrowhalls
+  crew/halls `source` source/proposed
+  crew/halls `bossedBy` captain/ninefold
+  crew/holme :: a kind/crew
+  crew/holme . name = "the holme crew"
+  crew/holme `at` place/heron
+  crew/holme `source` source/proposed
+  crew/holme `bossedBy` captain/stillwater
+  crew/pollard :: a kind/crew
+  crew/pollard . name = "the pollard crew"
+  crew/pollard `at` place/pollard
+  crew/pollard `source` source/proposed
+  crew/pollard `bossedBy` captain/brackwater
+  crew/loft :: a kind/crew
+  crew/loft . name = "the loft crew"
+  crew/loft `at` place/barnloft
+  crew/loft `source` source/proposed
+  crew/loft `bossedBy` captain/hollowhorn
+  crew/edge `bossedBy` captain/oldsmoke
+  crew/hill `bossedBy` captain/chatterjack
+  crew/mill `bossedBy` captain/gnaw
+  crew/culvert `bossedBy` captain/ratking
+  motive/dominance `followsStrength` status/yes
+  motive/dominance `intimidated` status/yes
+  motive/hunger `takesBribes` status/yes
+  motive/plunder `robs` status/yes
+  motive/conformity `followsCrowd` status/yes
+  motive/kin `goesHome` status/yes
+  motive/opportunism `takesBribes` status/yes
+  motive/opportunism `drifts` status/yes
+  motive/antisocial . name = "anti-sociality: only great empathy reaches it"
+  motive/revenge . name = "revenge, the hardest to turn"
+  place/hedge `homeOf` people/hedge
+  place/lammas `homeOf` people/hedge
+  place/carr `homeOf` people/carr
+  place/heron `homeOf` people/carr
+  place/pollard `homeOf` people/carr
+  place/fields `homeOf` people/hares
+  place/barrows `homeOf` people/delvers
+  place/coppice `homeOf` people/sleepers
+  place/mistwood `homeOf` people/sleepers
+  pole/common . name = "the Common"
+  pole/home . name = "Home and Tribe"
+  pole/tally . name = "Tally"
+  food/pasty :: a kind/food
+  food/pasty . name = "a pasty from Tamsin's pot"
+  food/pasty `at` place/library
+  food/pasty `isFood` status/yes
+  food/pasty `source` source/proposed
+  food/broth :: a kind/food
+  food/broth . name = "a flask of broth from Tamsin's pot"
+  food/broth `at` place/library
+  food/broth `isFood` status/yes
+  food/broth `source` source/proposed
+  food/crumble :: a kind/food
+  food/crumble . name = "a crumble from Tamsin's pot"
+  food/crumble `at` place/library
+  food/crumble `isFood` status/yes
+  food/crumble `source` source/proposed
+  food/cordial :: a kind/food
+  food/cordial . name = "a flask of cordial from Tamsin's pot"
+  food/cordial `at` place/library
+  food/cordial `isFood` status/yes
+  food/cordial `source` source/proposed

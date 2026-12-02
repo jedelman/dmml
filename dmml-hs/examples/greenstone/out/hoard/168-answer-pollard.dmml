@@ -1,0 +1,11 @@
+commit answer
+  declare relation burnt
+  declare relation burntBy
+  declare relation burntFor
+  place/pollard `burnt` status/yes
+  place/pollard `burntBy` crew/pollard
+  place/pollard `burntFor` place/pollard
+  consumes
+    fact local:007-world-fire.dmml#fnv1a64:ee739b052d863b8c
+      place/pollard . fuel = fuel/wood
+

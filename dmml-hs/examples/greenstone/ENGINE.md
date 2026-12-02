@@ -56,7 +56,7 @@ forwards to the world itself." The story is "a trail through it."
 | Runtime | interpreter for the locked set: guards, effects, retracts, the gate, spawn, graft; machines made at runtime kept as facts | `engine/dmml.mjs` | built |
 | Planner | intents to firings: routes along legal ways, opening seals, every beast putting together what it can, the Burning turning | `run.py` (Python, prototype) | prototype |
 | Inspector | any run replayed in the browser by the runtime, checked against dmml-hs; the world, the firing, who knows what and the machines at each tick | `engine/inspector.html`, `engine/inspector.py` | built |
-| Renderer | three.js built from the export, the Library first | the game, jason-edelman.org | next |
+| Renderer | three.js built from the export: the Library, with an N64 look; the runtime inside it, firing on every change of place, the log as the save | jason-edelman.org `greenstone/3d/` | first slice |
 | Voice | a small model voicing a beast's knowings | | later |
 
 **The runtime is small on purpose.** About 320 lines, no parser, no machine
@@ -72,10 +72,10 @@ dropped every transition's `to`): the export refused and wrote nothing.
 
 - **Against the design.** The world map's explorer
   (`reference/explorer-spine.json`, its own `spine()` run under node) says
-  which places the page can reach at each of 16 beats. DMML must reach the
-  same places at each beat. All 16 match.
+  which places the page can reach at each of 16 beats, what has burnt and where
+  the crews stand. DMML must agree at each beat. All 16 match.
 - **Against dmml-hs, firing by firing.** `run.py` records every firing it asks
-  dmml-hs for: 1,206 across three trails, 284 fired and 922 refused. The
+  dmml-hs for: 2,206 across five trails, 594 fired and 1,612 refused. The
   JavaScript runtime replays them from the deployed world. It must reach the
   same outcome each time and the same world at the end. It does: zero
   mismatches.
@@ -253,7 +253,252 @@ fact held twice.
     - **Limit:** reachability reads `from -> to`. A move that changes state
       only through explicit effects, with no `from`, counts as always taking.
 
+## The game runs on it (2026-12-01)
+
+Jason: "Honestly I'm imagining N64, my golden era." Then, choosing to put the runtime inside the game before the
+fighting: "That's the core of it: an evolving game world, not a perfect script."
+
+12. **The facts drew the first 3D place.** The slice at jason-edelman.org `greenstone/3d/` lays the Library out
+    from `out/deploy/world.json`:
+    - The lattice gives the walls and the neighbours.
+    - `place/tower` is I4, above, and `place/stacks` is H4, below.
+    - Each `way/library/*` gets a gate on the side facing its place.
+    - **The rules changed the design.** `way/library/tower needs tool/rope`, so the stair breaks and the rope is the
+      way up. `way/library/stacks needs tool/lantern`, so the stacks are dark.
+13. **Then the runtime went inside the game.** `dmml.mjs` is vendored unchanged, and every change of place is a
+    `custom/walking` firing: the gates, the rope, the stacks, the vault to the ash bridge.
+    - If the machines refuse, she stays where she was and is told why. One example: "There's no way from the North
+      Fields to the scar", because the scar is reached from the Rookery.
+    - An act is offered only if a copy of the world would allow it.
+    - **The log of firings is the save.** Reloading replays it onto the deployed world.
+    - **A game begins from a log as well.** The default is the spine trail's 111 firings, as dmml-hs fired them, up
+      to the hedge folk plaiting the rope. The status line (Mercy 3 of 8, the Burning: ash, autumn), the ash in the
+      air and the trees' colour are read from the facts.
+    - The JS runtime takes 0.29 ms a firing at about 1,300 facts on a server. It isn't measured on a phone yet.
+14. **The build found a disagreement between the design's prose and its facts.** The prose says "The ash bridge at K4
+    joins the Library's east gate to the foot of Tithe Hill". The facts route the east gate into the Holloway (free),
+    and reach the ash bridge from the Holloway only with the hazel pole (`way/holloway/ashbridge needs tool/pole`),
+    which the design's tool table backs ("Hazel pole ... holloway ruts"). The game follows the facts. A question for
+    Jason.
+
+15. **The prose is the source of truth, and DMML finds where it disagrees with itself (2026-12-01).** Jason: "We're
+    still hand authoring facts and machines so the prose should be our source of truth for now. What DMML does
+    really well is detect inconsistencies!"
+    - **The disagreement.** Finding 14's mismatch turned out to be the prose against itself: the design's Places line
+      against its own tool table and the world map, which the facts had followed.
+    - **The experiment.** Taking the Places line literally (adding `way/library/ashbridge`, free) made the reach
+      check flag beats 0-3: five places opened from the first minute. It was reverted.
+    - **Jason's call.** "The buzzard. Maybe some pole puzzles on the other side so skill gets you across but not
+      deep."
+    - **The fix, in order.** The prose came first, then the map explorer (v8), then its reference (regenerated by its
+      own `spine()`), then the facts:
+      - `way/library/ashbridge` is free.
+      - `way/ashbridge/hillfoot` is passable only once `captain/buzzard`'s `beaten` asserts it.
+      - `way/hillfoot/hill` needs the pole.
+    - **DMML caught one more.** The margin trail went from the coppice straight up Tithe Hill. It now drives the
+      Buzzard off first and leaves its piece where it falls, so the margin's Mercy count is unchanged.
+    - **All checks pass.** 16 of 16 beats match the new explorer, every transition fires, and the JavaScript runtime
+      and dmml-hs agree everywhere.
+
+16. **Tally's crews set the fires, and their reasons are guards (2026-12-01).** Jason: "Its progression should not
+    be linear and aligned with the cardinal directions. It should expand via Tally's gangs. They're the ones setting
+    the fires, right? DMML would be a great way to model what they burn - and why."
+    - **The prose first.** The map had already said Tally burns, and the design doc's column rule ("moves west a
+      column per phase") contradicted it. The design now has the crews' rule, and the map explorer (v9) runs it.
+    - **The rule.** Fire goes where a crew walks. A phase sets what Tally dares (`reason/arrears`,
+      `reason/denial`, `reason/siege` each get `dared`), not where it burns. A beaten foreman's ground stops paying
+      (each captain's `beaten` now asserts `$place arrears`). The nearest crew walks there by road and burns it, or
+      what's round it. At Embers a crew burns the east hedge road, which used to be a bare retract in the phase
+      machine. At Red sky the crews burn what stands at the Library's gates.
+    - **`custom/burning`.** There's one transition per reason, and the guards are the reasons: `answer`,
+      `answerRound`, `settle`, `deny` and `besiege`, plus `prowl`, the crews' walk. Every burn commit cites the facts
+      that allowed it, so the log is a ledger of what burnt and why.
+      - `prowl` is stricter than walking, through two negated guards on parameters (the gate exempts those):
+        `not $way opensWith seal` (never a gap the commons cut) and `not $there keptFrom kind/crew` (never into the
+        Library).
+    - **The runner picks, DMML decides.** As with the page's routes, the runner picks the job (nearest crew, nearest
+      job) and the road, and DMML decides each step and each burn. The explorer runs the same rule. `reach N` now
+      also compares the burnt places, where each crew stands and whether the road has burnt.
+    - **The check caught the runner.** At Embers, Tally dared two things at once, and the runner's reading of the
+      snapshot turns a two-valued fact into "?". So the denial never happened, and `reach 13` flagged it: the crew
+      stood at the culvert, not the carr, and the road hadn't burnt. Each reason got its own single-valued fact, and
+      all 16 beats match.
+    - **What the roads imply, unwritten:**
+      - Places reached only by the commons' crafts never burn: Heronsholme, the great pollard, the barrow halls, the
+        barn loft.
+      - The east hedge road is the crews' only road west, so burning it at Embers strands them on whichever side
+        they're on.
+      - The hill crew never moves, because every way off Tithe Hill wants a tool.
+    - **Two orders, two fires.** A new trail, `hoard.trail`, takes the spine's road but holds Mercy's pieces until
+      after the Rat King. Ash comes late and Tally answers four foremen in one turn. The fire crew ends its round at
+      the mill and burns the road from the hedge side, and at Red sky it burns the Long Hedge and the North Fields.
+      On the spine, the siege burns nothing. Without the hoard, `besiege` would never fire, and the runner counts a
+      transition no trail fires as dead content.
+
+17. **Seeded actors, and the multipolar world (2026-12-02).** Jason: "seed a random graph of NPCs so that the
+    player isn't just memorizing a map of attitutdes"; "Crises should alter attitudes deterministically, but the
+    seeded attitudes can be random. Each world should have a stored random seed for reproducibility"; "Runtime
+    randomness belongs to combat"; "The multipolarity shakes out as Common<->Home/Tribe<->Tally".
+    - **The seed is a fact.** `world/70-seeded.dmml` is written by the world map explorer's own `generate(seed)`
+      (prose side, like the reference). It records `world/greenstone . seed`, and each crew member gets a motive
+      (dominance, hunger, wages, kin), a people and a pole (`leans pole/tally`).
+    - **Which motives move which way is data:** `motive/dominance followsStrength`, `motive/hunger takesBribes`,
+      `motive/wages robs`, `motive/kin goesHome` (`world/66-actors.dmml`). A seed could vary these too.
+    - **`custom/allegiance`.** One transition per crisis or move, guarded by the experience:
+      - `followStrength`: the crew's boss is `beatenBy` you, which every captain's `beaten` now records.
+      - `goHome`: your own crew burnt your people's place.
+      - `takeBribe`: food offered where you stand. The member leaves the crew for the Library's table.
+      - `rob`: the food is taken, once. `not $member sated` is a negated guard on a parameter, which the gate
+        exempts.
+      - The crises are deterministic. The runner tries them member by member after every intent and after each
+        of Tally's jobs, and the explorer does the same.
+    - **Crews act only while someone still leans Tally,** so defections change the fire. `reach N` now also
+      compares every member's allegiance against the explorer.
+    - **The world seed is 70,** chosen because on it every transition fires on some trail. On 155, Old Smoke's
+      bullies desert before Red sky, so the hoard's siege never comes and `besiege` would go unfired.
+    - **`trails/parley.trail`:** the first meal offered to the hill crew is robbed by its bully, and the second
+      is taken by a hungry member, who goes to the table. The spine beats Hollowhorn first, and the bully follows
+      the page out of the crew. That's a crew split.
+    - **Across 3,000 seeds on the spine's one order of play,** the fire takes 2 shapes, but the crews end in 54
+      different allegiance profiles and the ledger tells 93 different stories. Attitudes vary the social world far
+      more than the fire, until the page acts socially (parley) or there are more crews. That's the next lever.
+
+18. **Captains are axes, and the crews gather by compatibility (2026-12-02).** Jason: "we could make the captains
+    themselves axes and give them some fixed personality traits: Gnaw could be hunger oriented, Chatterjack could be
+    plunder oriented, the Rat King could be conformity oriented, Old Smoke could be revenge oriented, hardest to
+    turn"; "Timing should be baked into the member's current attitude"; "the more defectors take shelter at the
+    library the more you have to keep them fed".
+    - **The horde.** The explorer's generator makes a horde of 12 to 16 from the seed. Each member weighs six axes:
+      the four captains' axes, plus dominance and kin. It joins the captain whose axis it weighs most, and its
+      motive is its strongest axis.
+      - The captains' traits are facts (`captain/gnaw anchors motive/hunger`).
+      - There are four crews now: Old Smoke's fire crew, Chatterjack's hill crew, Gnaw's mill crew and the Rat
+        King's culvert crew. All of them take Tally's jobs.
+    - **New in `custom/allegiance`:**
+      - `followCrowd`: conformity leaves once any crewmate has; every departure records `leftCrew`. On the spine,
+        the Rat King's bully follows the page and his two conformists go with it: "untied, they come home".
+      - `watch`: the page's knowing of a member, needed before `lure` or `intimidate`.
+      - `intimidate`: a watched dominance member whose boss isn't there. `not $boss at $place` is a negated guard on
+        parameters, so the gate exempts it. DMML refuses it at the mill, with Gnaw standing there.
+      - `eat`, `starve`, `desert`: the Library's larder (seeded) feeds the defectors at a rest. A starving defector
+        who holds no knowing goes back to Tally's (`not told holder $member`). Being told something at the table is
+        belonging.
+    - **The runner's rule for a lure:** an unsated robber in the crew takes the food first. Splitting the crew comes
+      before feeding it.
+    - **A transition and its Back twin** (the same rule from the other end of a way) now count as one for the
+      every-transition check, the way a seal's two ends already did.
+    - **World seed 286,** chosen because on it every transition fires on some trail.
+      - On the spine, Old Smoke's two revenge members don't turn when he falls.
+      - His carr-born kin member goes home when the fire crew burns the Carr.
+      - Gnaw's hungry crew outlives him and burns the Long Hedge and the North Fields at Red sky.
+      - In `parley.trail` the page feeds three of them away at the mill, faces down Chatterjack's bully while he's
+        at the granary, is robbed on the hill, and finds one bowl in the larder for three defectors.
+    - **Across 3,000 seeds on the spine's one order of play:** 3 fire shapes, 2,369 allegiance profiles and 845
+      ledger stories. With two crews the counts were 2, 54 and 93.
+
+19. **Nine captains as axes, one kind of beast, and life paths (2026-12-02).** Jason gave the other five:
+    - the Buzzard: opportunism ("goes wherever the getting is good")
+    - Ninefold: dominance ("the biggest, baddest, scariest crew around")
+    - Stillwater: anti-sociality ("You need super high empathy to get this one")
+    - Brackwater: kin
+    - Hollowhorn: "a blend of dominance and anti-sociality" who "eats them, because Hollowhorn is actually personally
+      motivated by hunger"
+
+    And: "we don't need to differentiate villagers and crew members except by appearance ... NPCs should also be able
+    to experience failure based on the contradictions in their constitution."
+    - **The constitution.** The horde is now 20 to 28. Each beast has its two strongest axes (`motive`, `also`), a
+      people, toughness, and maybe a sibling. Ninefold takes only the tough; a beast refused goes to its next-best
+      captain and keeps `rejectedBy captain/ninefold`. Hollowhorn draws by the average of two axes, and his own motive
+      is a separate fact (`hungers`).
+    - **New in `custom/allegiance`:**
+      - `drift`: when the Buzzard falls, its opportunists go to Chatterjack's crew.
+      - `devour`: each phase turn leaves a feast due (`feast/ash due`), and Hollowhorn, still standing, eats the first
+        beast of his crew.
+      - `grieve` and `grieveAlso`: a beast that weighs kin first or second, whose sibling was eaten, goes home. Two
+        transitions, because DMML has no OR. The every-transition check counts an `Also` twin as one rule with its
+        pair, as it does `Back` twins; on seed 25067 only `grieveAlso` fires.
+    - **Seed 25067 tells Jason's example.** loft1 wasn't tough enough for Ninefold, so it joined Hollowhorn's crew,
+      and Hollowhorn eats it at Ash. Its sibling in the Rat King's crew goes home with second thoughts, and the Rat
+      King's conformists follow it out.
+    - **What the rules now do that nobody wrote.** Crews live on the islands, so when Stillwater or Brackwater falls,
+      his own crew burns Heronsholme or the great pollard. Brackwater's kin member then goes home in grief at what
+      its crew did. The islands were fireproof only while no crew lived there.
+    - **Variety across 3,000 seeds on the spine's order:** 10 fire shapes, 2,992 allegiance profiles, 1,928 ledger
+      stories.
+    - **Only 1 seed in 40,000** satisfies every hand-written trail at once. The next harness should check the rules
+      across many seeds, not one seed against hand-picked trails.
+
+20. **The canon path swaps the Rat King and Ninefold; soft locks first (2026-12-02).** Jason: "Yep, swap Rat King and
+    Ninefold in the canon path but if the player feels bold and wants to take on Ninefold early we shouldn't stop
+    them! Generally we should prefer soft locks."
+    - **The order.** The explorer's gain order puts the Rat King sixth: his culvert opens freely from the Carr, and his
+      piece makes three for the rope. Ninefold is tenth.
+    - **Nothing about the world changed, only the order of the canon path.** The barrow halls still open with the
+      pole and the lantern from beat 4, and the mattock now arrives late.
+    - **The spine trail follows,** giving the Rat King's piece before the rope. The hoard trail is rebuilt from the
+      spine the same way as before.
+    - **The reference shifted:** the coracle comes at beat 6, so Heronsholme, the pollard and the Springhead open four
+      beats sooner.
+    - **On seed 25067** every rule still fires. The Rat King's crew is already gone when he falls: all of them left
+      at Ash with the sibling Hollowhorn's feast made grieve.
+    - **Sabotage via defectors and a scout/spy playthrough** are in the design as Jason's words and a proposal: a beast
+      that leans Common while still in a crew, firing transitions there. Not built.
+
+21. **The planner moves to JavaScript, and the harness checks the rules across many worlds (2026-12-02).** Jason: "What
+    would change for the many-seed harness? Is this just a fixed point across the population? Seems like we might be
+    ready to build!"
+    - **The planner.** `engine/planner.mjs` is run.py's planning ported to JavaScript on `engine/dmml.mjs`: routes,
+      seals, Tally's turn, the crises, the feasts, the moves, the revelations and the sweep.
+      - On the canonical world it reproduces run.py's firing logs exactly: all five trails, firing for firing, with
+        the sweep included.
+      - run.py now runs this comparison every time, as it runs conformance for the runtime.
+      - So one planner serves the trails, the harness and, next, the game.
+    - **The explorer, vendored.** `reference/explorer.mjs` is the map's rules and generator, extracted verbatim, so the
+      reference can be computed for any seed. Its generator's facts for seed 25067 equal `world/70-seeded.dmml`.
+    - **Fixed points, at two scales:**
+      - Within a world, the crises already run to a fixed point at every beat.
+      - Across worlds, the checks split. Universal ones hold in every world: no trail stuck, all 16 beats agree with
+        the explorer, every beast in exactly one place. Existential ones hold somewhere: every rule fires in some
+        world.
+      - The stopping rule is the population's fixed point: keep sampling until the set of behaviours seen (rules fired,
+        kinds of life-path line) stops growing for `--quiet` seeds.
+    - **The trails name no beast.** The parley trail's one named beast became Tamsin's `welcome` of the newest at the
+      table, so every trail walks in any seeded world. On seed 25067 that changes who stays and who deserts, not
+      whether.
+    - **The first population run saturated after 242 seeds (16 minutes, about 4 seconds a world for five trails).**
+      - Behaviour last grew at seed 92, then 150 seeds added nothing.
+      - 106 transitions fired, every one in at least one world, with 21 kinds of life-path line.
+      - Every one of the 242 worlds passed every universal check: no trail stuck, all 16 beats agreeing with the
+        explorer, every beast in exactly one place.
+      - The rarest rules are the life paths: grief at a sibling eaten first fired at seed 81 (kin first) and seed 92
+        (kin second), conformity's cascade at seed 8, intimidation and desertion at seed 4.
+      - Hand-picked trails needed the one seed in 40,000 that satisfied them all. The population finds every rule
+        within 92.
+
 ## Open
+
+- **Skill across, and the Burning.** With the Buzzard beaten by skill alone, the foot of Tithe Hill also leads to the
+  Burning (`way/hillfoot/burning`), which the explorer opens once smoke rises at phase one. Is that "not deep"
+  enough, or should the Burning want more?
+- **The crews' calls** (design.md, "Tally's crews set the fires"): a tithe road for the hill crew; whether the ash
+  bridge burns; whether Red sky always reaches the Long Hedge; burnt brambles opening the culvert's mouth (a burn that
+  opens a way).
+- **The runner's snapshot reading** drops multi-valued facts to "?". It's fine while the runner reads only
+  single-valued facts, but it's a trap (finding 16).
+- **Many seeds: built** (finding 21). Next for it: policies as trails (a pacifist, a fighter, a hoarder, a spy) run
+  across the population, and a faster snapshot so it can run thousands.
+- **Villagers as the same beasts:** give the Library's folk constitutions, so the same crises move them, toward
+  Tally or home.
+- **The multipolar world, next** (design.md): every captain's retinue as a seeded crew; captains turned into
+  companions; beaten and spared; loyalty that can fail; commoners defecting toward Tally or home; social sparring
+  with the five verbs; seeding stands of trees and the crews' inner dynamics; a harness that runs the checks on
+  many seeds.
+- **Crews in the game.** The 3D slice runs the deployed machines but not yet Tally's turn. It needs the crews' pick in
+  JavaScript, which is part of the planner.
+- **The game's log back through dmml-hs.** Conformance runs dmml-hs's firings through the JS runtime. The reverse
+  isn't done yet: running a game's log (the save) through dmml-hs and requiring the same world.
+- **The runtime at scale.** Index the fact store (by predicate, by value), cache decoded machines, and measure on a
+  phone at ten times today's world.
 
 - **Prophecy beyond the inspector.** The waking rule is computable before
   anything ships. A checker could answer "what would wake this?" for any
@@ -266,7 +511,8 @@ fact held twice.
 - **The renderer:** three.js from `out/deploy`, the Library first; places from
   the lattice rows, ways as geometry, things where the facts put them.
 - **Beats that travel:** "Tally learns you've found it" as knowing that reaches
-  Tally, not the page's private sight.
+  Tally, not the page's private sight. The crews now act on it (the denial burn),
+  but Embers still turns on the page's sight.
 - **Persistence:** the player's world as their log of commits; save and load as
   replay.
 - **The voice:** a small model voicing a beast's knowings, with the lines in

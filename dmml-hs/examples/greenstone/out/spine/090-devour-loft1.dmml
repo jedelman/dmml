@@ -1,0 +1,11 @@
+commit devour
+  declare relation eatenBy
+  member/loft1 `eatenBy` captain/hollowhorn
+  consumes
+    fact local:089-toAsh-burning.dmml#fnv1a64:94666eaa611a5b1f
+      feast/ash . due = status/yes
+    fact local:009-world-seeded.dmml#fnv1a64:59263574461b46fd
+      member/loft1 . memberOf = crew/loft
+    fact local:009-world-seeded.dmml#fnv1a64:59263574461b46fd
+      member/loft1 . leans = pole/tally
+

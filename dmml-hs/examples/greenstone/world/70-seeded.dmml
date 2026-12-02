@@ -1,0 +1,216 @@
+commit seeded
+  world/greenstone . seed = "25067"
+  world/greenstone . seededBy = "the world map explorer's generate(seed) and larder(seed), v12, run under node on 2026-12-02"
+  member/mill1 :: a kind/beast
+  member/mill1 `memberOf` crew/mill
+  member/mill1 `motive` motive/hunger
+  member/mill1 `also` motive/kin
+  member/mill1 `kin` people/carr
+  member/mill1 `leans` pole/tally
+  member/mill1 . tell = "grumbles, thin, with an eye on your satchel"
+  member/loft1 :: a kind/beast
+  member/loft1 `memberOf` crew/loft
+  member/loft1 `motive` motive/dominance
+  member/loft1 `also` motive/antisocial
+  member/loft1 `siblingOf` member/culvert1
+  member/loft1 `rejectedBy` captain/ninefold
+  member/loft1 `kin` people/hares
+  member/loft1 `leans` pole/tally
+  member/loft1 . tell = "shoves the smaller ones aside and watches the boss"
+  member/culvert1 :: a kind/beast
+  member/culvert1 `memberOf` crew/culvert
+  member/culvert1 `motive` motive/conformity
+  member/culvert1 `also` motive/kin
+  member/culvert1 `tough` status/yes
+  member/culvert1 `siblingOf` member/loft1
+  member/culvert1 `kin` people/hares
+  member/culvert1 `leans` pole/tally
+  member/culvert1 . tell = "does what the one beside it does"
+  member/culvert2 :: a kind/beast
+  member/culvert2 `memberOf` crew/culvert
+  member/culvert2 `motive` motive/conformity
+  member/culvert2 `also` motive/antisocial
+  member/culvert2 `siblingOf` member/hill2
+  member/culvert2 `kin` people/hares
+  member/culvert2 `leans` pole/tally
+  member/culvert2 . tell = "does what the one beside it does"
+  member/holme1 :: a kind/beast
+  member/holme1 `memberOf` crew/holme
+  member/holme1 `motive` motive/antisocial
+  member/holme1 `also` motive/conformity
+  member/holme1 `tough` status/yes
+  member/holme1 `kin` people/carr
+  member/holme1 `leans` pole/tally
+  member/holme1 . tell = "sits apart and answers nobeast"
+  member/mill2 :: a kind/beast
+  member/mill2 `memberOf` crew/mill
+  member/mill2 `motive` motive/hunger
+  member/mill2 `also` motive/conformity
+  member/mill2 `tough` status/yes
+  member/mill2 `siblingOf` member/pollard3
+  member/mill2 `kin` people/delvers
+  member/mill2 `leans` pole/tally
+  member/mill2 . tell = "grumbles, thin, with an eye on your satchel"
+  member/hill1 :: a kind/beast
+  member/hill1 `memberOf` crew/hill
+  member/hill1 `motive` motive/dominance
+  member/hill1 `also` motive/plunder
+  member/hill1 `siblingOf` member/edge1
+  member/hill1 `rejectedBy` captain/ninefold
+  member/hill1 `kin` people/hedge
+  member/hill1 `leans` pole/tally
+  member/hill1 . tell = "shoves the smaller ones aside and watches the boss"
+  member/culvert3 :: a kind/beast
+  member/culvert3 `memberOf` crew/culvert
+  member/culvert3 `motive` motive/conformity
+  member/culvert3 `also` motive/hunger
+  member/culvert3 `siblingOf` member/pollard2
+  member/culvert3 `kin` people/carr
+  member/culvert3 `leans` pole/tally
+  member/culvert3 . tell = "does what the one beside it does"
+  member/hill2 :: a kind/beast
+  member/hill2 `memberOf` crew/hill
+  member/hill2 `motive` motive/plunder
+  member/hill2 `also` motive/conformity
+  member/hill2 `siblingOf` member/culvert2
+  member/hill2 `kin` people/hares
+  member/hill2 `leans` pole/tally
+  member/hill2 . tell = "weighs everything you carry"
+  member/bridge1 :: a kind/beast
+  member/bridge1 `memberOf` crew/bridge
+  member/bridge1 `motive` motive/opportunism
+  member/bridge1 `also` motive/kin
+  member/bridge1 `siblingOf` member/mill3
+  member/bridge1 `kin` people/hares
+  member/bridge1 `leans` pole/tally
+  member/bridge1 . tell = "drifts at the edge of things, watching for the weak"
+  member/bridge2 :: a kind/beast
+  member/bridge2 `memberOf` crew/bridge
+  member/bridge2 `motive` motive/opportunism
+  member/bridge2 `also` motive/dominance
+  member/bridge2 `tough` status/yes
+  member/bridge2 `kin` people/sleepers
+  member/bridge2 `leans` pole/tally
+  member/bridge2 . tell = "drifts at the edge of things, watching for the weak"
+  member/pollard1 :: a kind/beast
+  member/pollard1 `memberOf` crew/pollard
+  member/pollard1 `motive` motive/kin
+  member/pollard1 `also` motive/hunger
+  member/pollard1 `kin` people/sleepers
+  member/pollard1 `leans` pole/tally
+  member/pollard1 . tell = "talks of home and looks toward the coppice"
+  member/mill3 :: a kind/beast
+  member/mill3 `memberOf` crew/mill
+  member/mill3 `motive` motive/hunger
+  member/mill3 `also` motive/opportunism
+  member/mill3 `tough` status/yes
+  member/mill3 `siblingOf` member/bridge1
+  member/mill3 `kin` people/hares
+  member/mill3 `leans` pole/tally
+  member/mill3 . tell = "grumbles, thin, with an eye on your satchel"
+  member/pollard2 :: a kind/beast
+  member/pollard2 `memberOf` crew/pollard
+  member/pollard2 `motive` motive/kin
+  member/pollard2 `also` motive/dominance
+  member/pollard2 `tough` status/yes
+  member/pollard2 `siblingOf` member/culvert3
+  member/pollard2 `kin` people/carr
+  member/pollard2 `leans` pole/tally
+  member/pollard2 . tell = "talks of home and looks toward the reeds"
+  member/pollard3 :: a kind/beast
+  member/pollard3 `memberOf` crew/pollard
+  member/pollard3 `motive` motive/kin
+  member/pollard3 `also` motive/hunger
+  member/pollard3 `siblingOf` member/mill2
+  member/pollard3 `kin` people/delvers
+  member/pollard3 `leans` pole/tally
+  member/pollard3 . tell = "talks of home and looks toward the barrows"
+  member/mill4 :: a kind/beast
+  member/mill4 `memberOf` crew/mill
+  member/mill4 `motive` motive/dominance
+  member/mill4 `also` motive/hunger
+  member/mill4 `siblingOf` member/bridge3
+  member/mill4 `rejectedBy` captain/ninefold
+  member/mill4 `kin` people/carr
+  member/mill4 `leans` pole/tally
+  member/mill4 . tell = "shoves the smaller ones aside and watches the boss"
+  member/edge1 :: a kind/beast
+  member/edge1 `memberOf` crew/edge
+  member/edge1 `motive` motive/revenge
+  member/edge1 `also` motive/kin
+  member/edge1 `tough` status/yes
+  member/edge1 `siblingOf` member/hill1
+  member/edge1 `kin` people/hedge
+  member/edge1 `leans` pole/tally
+  member/edge1 . tell = "stares at you and does not look away"
+  member/holme2 :: a kind/beast
+  member/holme2 `memberOf` crew/holme
+  member/holme2 `motive` motive/antisocial
+  member/holme2 `also` motive/conformity
+  member/holme2 `tough` status/yes
+  member/holme2 `siblingOf` member/mill3
+  member/holme2 `kin` people/hares
+  member/holme2 `leans` pole/tally
+  member/holme2 . tell = "sits apart and answers nobeast"
+  member/bridge3 :: a kind/beast
+  member/bridge3 `memberOf` crew/bridge
+  member/bridge3 `motive` motive/opportunism
+  member/bridge3 `also` motive/conformity
+  member/bridge3 `tough` status/yes
+  member/bridge3 `siblingOf` member/mill4
+  member/bridge3 `kin` people/carr
+  member/bridge3 `leans` pole/tally
+  member/bridge3 . tell = "drifts at the edge of things, watching for the weak"
+  member/mill5 :: a kind/beast
+  member/mill5 `memberOf` crew/mill
+  member/mill5 `motive` motive/hunger
+  member/mill5 `also` motive/antisocial
+  member/mill5 `tough` status/yes
+  member/mill5 `kin` people/delvers
+  member/mill5 `leans` pole/tally
+  member/mill5 . tell = "grumbles, thin, with an eye on your satchel"
+  member/mill6 :: a kind/beast
+  member/mill6 `memberOf` crew/mill
+  member/mill6 `motive` motive/hunger
+  member/mill6 `also` motive/dominance
+  member/mill6 `kin` people/delvers
+  member/mill6 `leans` pole/tally
+  member/mill6 . tell = "grumbles, thin, with an eye on your satchel"
+  member/holme3 :: a kind/beast
+  member/holme3 `memberOf` crew/holme
+  member/holme3 `motive` motive/antisocial
+  member/holme3 `also` motive/dominance
+  member/holme3 `tough` status/yes
+  member/holme3 `kin` people/hedge
+  member/holme3 `leans` pole/tally
+  member/holme3 . tell = "sits apart and answers nobeast"
+  member/holme4 :: a kind/beast
+  member/holme4 `memberOf` crew/holme
+  member/holme4 `motive` motive/antisocial
+  member/holme4 `also` motive/dominance
+  member/holme4 `tough` status/yes
+  member/holme4 `siblingOf` member/holme2
+  member/holme4 `kin` people/hares
+  member/holme4 `leans` pole/tally
+  member/holme4 . tell = "sits apart and answers nobeast"
+  member/holme5 :: a kind/beast
+  member/holme5 `memberOf` crew/holme
+  member/holme5 `motive` motive/antisocial
+  member/holme5 `also` motive/kin
+  member/holme5 `siblingOf` member/holme4
+  member/holme5 `kin` people/hares
+  member/holme5 `leans` pole/tally
+  member/holme5 . tell = "sits apart and answers nobeast"
+  member/mill7 :: a kind/beast
+  member/mill7 `memberOf` crew/mill
+  member/mill7 `motive` motive/hunger
+  member/mill7 `also` motive/kin
+  member/mill7 `tough` status/yes
+  member/mill7 `siblingOf` member/holme5
+  member/mill7 `kin` people/hares
+  member/mill7 `leans` pole/tally
+  member/mill7 . tell = "grumbles, thin, with an eye on your satchel"
+  food/stew1 :: a kind/food
+  food/stew1 . name = "a bowl of stew from the Library's larder"
+  food/stew1 `at` place/library
+  food/stew1 `isFood` status/yes

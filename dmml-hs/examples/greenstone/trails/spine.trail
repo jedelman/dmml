@@ -60,6 +60,27 @@ go page place/library
 give page piece/gnaw
 give page piece/buzzard
 reach 5
+leg the Rat King in the culvert
+go page place/culvert
+defeat page ratking
+take page piece/ratking
+go page place/carr
+fire carrfolk weave who=page
+go page place/library
+give page piece/ratking
+reach 6
+leg the hedge folk plait a rope
+fire hedgefolk plait who=page
+reach 7
+leg the jackdaws in the tower
+go page place/tower
+take page tool/call
+reach 8
+leg Hollowhorn in the barn loft
+go page place/barnloft
+defeat page hollowhorn
+take page piece/hollowhorn
+reach 9
 leg Ninefold in the barrow halls, and the Delvings below
 go page place/barrowhalls
 defeat page ninefold
@@ -74,27 +95,6 @@ see page detail/goldtool
 go page place/holloway
 open page way/holloway/culvert
 go page place/underhedge
-go page place/library
-give page piece/ninefold
-reach 6
-leg the hedge folk plait a rope
-fire hedgefolk plait who=page
-reach 7
-leg the jackdaws in the tower
-go page place/tower
-take page tool/call
-reach 8
-leg Hollowhorn in the barn loft
-go page place/barnloft
-defeat page hollowhorn
-take page piece/hollowhorn
-reach 9
-leg the Rat King in the culvert
-go page place/culvert
-defeat page ratking
-take page piece/ratking
-go page place/carr
-fire carrfolk weave who=page
 reach 10
 leg Stillwater on Heronsholme
 go page place/heron
@@ -121,7 +121,7 @@ see page detail/sapling
 see page detail/kindling
 go page place/library
 give page piece/hollowhorn
-give page piece/ratking
+give page piece/ninefold
 give page piece/stillwater
 give page piece/brackwater
 give page piece/oldsmoke

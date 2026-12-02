@@ -1,0 +1,13 @@
+commit intimidate
+  declare relation leans
+  declare relation at
+  declare relation leftCrew
+  member/hill1 `leans` pole/home
+  member/hill1 `at` place/hedge
+  member/hill1 `leftCrew` crew/hill
+  consumes
+    fact local:009-world-seeded.dmml#fnv1a64:59263574461b46fd
+      member/hill1 . memberOf = crew/hill
+    fact local:009-world-seeded.dmml#fnv1a64:59263574461b46fd
+      member/hill1 . leans = pole/tally
+

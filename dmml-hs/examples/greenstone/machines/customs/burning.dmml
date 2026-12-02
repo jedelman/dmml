@@ -1,0 +1,108 @@
+machine custom/burning
+  states
+    kept
+
+  transition prowl(crew, here, there, way)
+    guard $way `from` $here
+    guard $way `to` $there
+    guard $way `free` status/yes
+    guard $way `passable` status/yes
+    guard not $way `opensWith` seal
+    guard not $there `keptFrom` kind/crew
+    guard $crew `at` $here
+    retract $crew `at` $here
+    assert $crew `at` $there
+
+  transition prowlBack(crew, here, there, way)
+    guard $way `from` $there
+    guard $way `to` $here
+    guard $way `free` status/yes
+    guard $way `passable` status/yes
+    guard not $way `opensWith` seal
+    guard not $there `keptFrom` kind/crew
+    guard $crew `at` $here
+    retract $crew `at` $here
+    assert $crew `at` $there
+
+  transition answer(crew, place, fuel)
+    guard reason/arrears `dared` status/yes
+    guard $place `arrears` status/yes
+    guard $crew `at` $place
+    guard $place `fuel` $fuel
+    retract $place `fuel` $fuel
+    assert $place `burnt` status/yes
+    assert $place `burntBy` $crew
+    assert $place `burntFor` $place
+
+  transition answerRound(crew, place, near, way, fuel)
+    guard reason/arrears `dared` status/yes
+    guard $place `arrears` status/yes
+    guard $crew `at` $place
+    guard $way `from` $place
+    guard $way `to` $near
+    guard $way `free` status/yes
+    guard $way `passable` status/yes
+    guard not $way `opensWith` seal
+    guard $near `fuel` $fuel
+    retract $near `fuel` $fuel
+    assert $near `burnt` status/yes
+    assert $near `burntBy` $crew
+    assert $near `burntFor` $place
+
+  transition answerRoundBack(crew, place, near, way, fuel)
+    guard reason/arrears `dared` status/yes
+    guard $place `arrears` status/yes
+    guard $crew `at` $place
+    guard $way `from` $near
+    guard $way `to` $place
+    guard $way `free` status/yes
+    guard $way `passable` status/yes
+    guard not $way `opensWith` seal
+    guard $near `fuel` $fuel
+    retract $near `fuel` $fuel
+    assert $near `burnt` status/yes
+    assert $near `burntBy` $crew
+    assert $near `burntFor` $place
+
+  transition settle(crew, place)
+    guard reason/arrears `dared` status/yes
+    guard $place `arrears` status/yes
+    guard $crew `at` $place
+    retract $place `arrears` status/yes
+
+  transition deny(crew, here, way)
+    guard reason/denial `dared` status/yes
+    guard $way `denied` status/yes
+    guard $way `from` $here
+    guard $crew `at` $here
+    retract $way `denied` status/yes
+    retract $way `passable` status/yes
+    assert $way `burnt` status/yes
+    assert $way `burntBy` $crew
+    assert $way `burntFor` reason/denial
+
+  transition denyBack(crew, here, way)
+    guard reason/denial `dared` status/yes
+    guard $way `denied` status/yes
+    guard $way `to` $here
+    guard $crew `at` $here
+    retract $way `denied` status/yes
+    retract $way `passable` status/yes
+    assert $way `burnt` status/yes
+    assert $way `burntBy` $crew
+    assert $way `burntFor` reason/denial
+
+  transition besiege(crew, place, way, fuel)
+    guard reason/siege `dared` status/yes
+    guard place/library `besieged` status/yes
+    guard $crew `at` $place
+    guard $way `from` place/library
+    guard $way `to` $place
+    guard $way `free` status/yes
+    guard $way `passable` status/yes
+    guard not $way `opensWith` seal
+    guard $place `fuel` $fuel
+    retract $place `fuel` $fuel
+    assert $place `burnt` status/yes
+    assert $place `burntBy` $crew
+    assert $place `burntFor` reason/siege

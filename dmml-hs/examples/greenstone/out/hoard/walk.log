@@ -1,0 +1,179 @@
+  the Library
+    page sees detail/tamsinlid
+    rue tells page fact/mercybroken
+    rue tells page fact/mercysupper
+    rue tells page fact/grubbing
+    tamsin tells page fact/tamsinhearths
+    wend tells page fact/hedgeolder
+  glow-worms in the barrow meadow
+    page goes to place/fields
+    page sees detail/hareforms
+    page puts together fact/hareslive (learn)
+    page sees detail/chalkfigure
+    page sees detail/mapfill
+    page puts together fact/signposts (learn)
+    page goes to place/glow (3 ways)
+    page takes tool/lantern
+  Gnaw at the mill
+    page goes to place/mill (5 ways)
+    page beats captain/gnaw
+    member/mill4 (motive/dominance) leaves crew/mill and follows player/page: captain/gnaw has fallen
+    page takes tool/billhook
+    page takes piece/gnaw
+  a book in the stacks
+    page goes to place/stacks (2 ways)
+    page sees book/mistwood
+    page puts together path/mistwood (learn)
+  the hedge, and a pole from the coppice
+    page goes to place/lammas (3 ways)
+    page cuts open way/lammas/mistwood
+    page goes to place/hedge
+    page sees detail/hedgedoors
+    page puts together fact/hedgefolklive (learn)
+    page puts together fact/hedgelaying (learn)
+    page sees detail/stumps
+    page sees detail/sling
+    page puts together fact/acornsuse (learn)
+    page sees detail/squirrelcache
+    page sees detail/hedgeoaks
+    page cuts open way/hedge/underhedge
+    page goes to place/fields
+    page cuts open way/fields/mistwood
+    page goes to place/coppice (2 ways)
+    page sees detail/sleepingwood
+    page puts together fact/waking (learn)
+    page takes tool/pole
+  the Buzzard on the ash bridge, and Tithe Hill
+    page goes to place/ashbridge (4 ways)
+    page beats captain/buzzard
+    member/bridge1 (motive/opportunism) leaves crew/bridge and drifts to crew/hill, where the getting is good
+    member/bridge2 (motive/opportunism) leaves crew/bridge and drifts to crew/hill, where the getting is good
+    member/bridge3 (motive/opportunism) leaves crew/bridge and drifts to crew/hill, where the getting is good
+    page takes piece/buzzard
+    page goes to place/hillfoot
+    page sees detail/tollgate
+    page goes to place/hill
+    page sees detail/pothelm
+    page puts together fact/kitchensstripped (learn)
+    page puts together fact/tithe (learn)
+    page puts together fact/sharedtable (learn)
+    page sees detail/tallytoken
+    page sees detail/sackline
+    page sees detail/staddlestones
+    page puts together fact/granaryfood (learn)
+    page sees detail/notunnel
+    page puts together fact/staddlepurpose (learn)
+    page puts together fact/fearedmice (learn)
+    page sees detail/granarywell
+    page goes to place/library (3 ways)
+  the Rat King in the culvert
+    page goes to place/culvert (3 ways)
+    page beats captain/ratking
+    page takes piece/ratking
+    page goes to place/carr
+    folk/carr weave fires
+  home at last, with three pieces of Mercy
+    page goes to place/library (2 ways)
+    page brings piece/gnaw home: Mercy has 1 of 8
+    page brings piece/buzzard home: Mercy has 2 of 8
+    the Burning turns: Ash
+    captain/hollowhorn eats member/loft1 of his own crew (feast/ash)
+    member/culvert1 (motive/conformity) leaves crew/culvert and goes home to place/fields with second thoughts: captain/hollowhorn ate its sibling member/loft1
+    member/culvert2 (motive/conformity) leaves crew/culvert and leaves too, for the Library: member/culvert1 has gone
+    member/culvert3 (motive/conformity) leaves crew/culvert and leaves too, for the Library: member/culvert1 has gone
+    crew/mill answerRound: burns place/lammas (fuel/grass): place/mill stopped paying
+    crew/mill settle: place/mill is settled
+    crew/edge goes to place/ashbridge (2 roads)
+    crew/edge answer: burns place/ashbridge (fuel/ashtrunk): it stopped paying
+    crew/edge settle: place/ashbridge is settled
+    crew/edge goes to place/culvert (4 roads)
+    crew/edge answerRound: burns place/carr (fuel/reeds): place/culvert stopped paying
+    crew/edge settle: place/culvert is settled
+    page brings piece/ratking home: Mercy has 3 of 8
+  the hedge folk plait a rope
+    folk/hedge plait fires
+  the jackdaws in the tower
+    page goes to place/tower
+    page takes tool/call
+  Hollowhorn in the barn loft
+    page goes to place/barnloft (5 ways)
+    page beats captain/hollowhorn
+    page takes piece/hollowhorn
+  Ninefold in the barrow halls, and the Delvings below
+    page goes to place/barrowhalls (6 ways)
+    page beats captain/ninefold
+    page takes tool/mattock
+    page takes piece/ninefold
+    page goes to place/delvings
+    page sees detail/kilns
+    page puts together fact/delverslive (learn)
+    page sees detail/flintpicks
+    page puts together fact/flintworking (learn)
+    page sees detail/delvingslines
+    page puts together fact/deeplines (learn)
+    page sees detail/potheap
+    page puts together fact/blackiron (learn)
+    page sees detail/goldtool
+    page puts together fact/goldbronze (learn)
+    page puts together fact/takenback (learn)
+    page goes to place/holloway (5 ways)
+    page digs open way/holloway/culvert
+    page digs open way/underhedge/culvert
+    page goes to place/underhedge (2 ways)
+  Stillwater on Heronsholme
+    page goes to place/heron (4 ways)
+    page beats captain/stillwater
+    crew/holme answer: burns place/heron (fuel/reeds): it stopped paying
+    crew/holme settle: place/heron is settled
+    page takes piece/stillwater
+  Brackwater in the great pollard
+    page goes to place/pollard (3 ways)
+    page beats captain/brackwater
+    crew/pollard answer: burns place/pollard (fuel/wood): it stopped paying
+    crew/pollard settle: place/pollard is settled
+    member/pollard2 (motive/kin) leaves crew/pollard and goes home to place/pollard: its own crew burnt it
+    page takes piece/brackwater
+  the Springhead
+    page goes to place/springhead
+    page sees sign/springhead
+    the Burning turns: Embers
+    crew/edge goes to place/carr (1 roads)
+    crew/edge denyBack: burns way/hedge/carr: Tally learned of the water
+  Old Smoke at the fire's edge, and the eighth piece home
+    page goes to place/burning (3 ways)
+    page beats captain/oldsmoke
+    crew/edge goes to place/burning (1 roads)
+    crew/edge answerRoundBack: burns place/hillfoot (fuel/grass): place/burning stopped paying
+    crew/edge settle: place/burning is settled
+    page takes piece/oldsmoke
+    page goes to place/lammas (5 ways)
+    page sees detail/tamsinpot
+    page sees detail/returning
+    page sees detail/sapling
+    page puts together fact/squirrelcaches (learn)
+    page puts together fact/hedgeunplanted (learn)
+    page sees detail/kindling
+    page puts together fact/acornsmoney (learn)
+    page puts together fact/crewsfee (learn)
+    page puts together fact/acornseed (learn)
+    page goes to place/library (2 ways)
+    page brings piece/hollowhorn home: Mercy has 4 of 8
+    page brings piece/ninefold home: Mercy has 5 of 8
+    page brings piece/stillwater home: Mercy has 6 of 8
+    page brings piece/brackwater home: Mercy has 7 of 8
+    page brings piece/oldsmoke home: Mercy has 8 of 8
+    the Burning turns: RedSky
+    crew/mill goes to place/hedge (2 roads)
+    crew/mill besiege: burns place/hedge at the Library's gate
+    crew/mill goes to place/fields (1 roads)
+    crew/mill besiege: burns place/fields at the Library's gate
+    page sees book/calendar
+    page sees detail/emptyautumn
+    page puts together fact/supperfeast (learn)
+  Mercy cast, and the Granary
+    mercy/bell cast fires
+    page sees detail/inscription
+    page puts together fact/rangforsleep (learn)
+    page goes to place/granary (4 ways)
+  sweep: DMML refused all 122 revelations the runner thought couldn't fire
+  0 commits of spawned machine facts are in the walk but not copied here (see snapshot.txt)
