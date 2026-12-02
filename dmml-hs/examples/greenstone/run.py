@@ -73,7 +73,7 @@ SHORT = {"page": "player/page", "rue": "npc/rue", "tamsin": "npc/tamsin", "wend"
 REFERENCE = json.load(open(os.path.join(HERE, "reference", "explorer-spine.json")))
 EXPLORER_PLACES = set().union(*[set(s["reachable"]) for s in REFERENCE["steps"]])
 HOLDERS = ["player/page", "npc/rue", "npc/tamsin", "npc/wend", "npc/wick"]
-CREWS = ["crew/edge", "crew/hill", "crew/mill", "crew/culvert"]
+CREWS = ["crew/edge", "crew/hill", "crew/mill", "crew/culvert", "crew/bridge", "crew/halls", "crew/holme", "crew/pollard", "crew/loft"]
 
 
 def run(cmd, cwd=None, check=True):
@@ -285,8 +285,23 @@ class Walk:
         for t in ("toAsh", "toEmbers", "toRedSky"):
             if self.fire("fire/burning", t, {}, f"{t}-burning"):
                 self.say(f"    the Burning turns: {t[2:]}")
+        self.feasts()
         self.crises()
         self.tally()
+
+    def feasts(self):
+        """Each phase turn leaves a feast due: a hungry captain still standing eats the first beast of his crew."""
+        for feast in sorted(s for (s, p), v in self.snap().items() if p == "due" and v == ["status/yes"]):
+            facts = self.snap()
+            for captain in sorted(s for (s, p), v in facts.items() if p == "hungers" and v == ["status/yes"]):
+                if facts.get((captain, "beaten")) == ["status/yes"]:
+                    continue
+                crew = next(s for (s, p), v in facts.items() if p == "bossedBy" and v == [captain])
+                prey = sorted(s for (s, p), v in facts.items() if p == "memberOf" and v == [crew] and facts.get((s, "leans")) == ["pole/tally"])
+                if prey:
+                    if not self.fire("custom/allegiance", "devour", {"captain": captain, "member": prey[0], "crew": crew, "feast": feast}, f"devour-{prey[0].split('/')[1]}"):
+                        sys.exit(f"{captain} should have eaten {prey[0]}")
+                    self.say(f"    {captain} eats {prey[0]} of his own crew ({feast})")
 
     def crises(self):
         """Deterministic crises, member by member, to a fixpoint: a boss beaten, a member's people's place
@@ -305,8 +320,24 @@ class Walk:
                 people = facts[(m, "kin")][0]
                 homes = sorted(s for (s, p), v in facts.items() if p == "homeOf" and v == [people] and facts.get((s, "burntBy")) == [crew])
                 gone = sorted(s for (s, p), v in facts.items() if p == "leftCrew" and v == [crew])
+                sib = (facts.get((m, "siblingOf")) or [None])[0]
+                eater = (facts.get((sib, "eatenBy")) or [None])[0] if sib else None
+                kinpred = "motive" if motive == "motive/kin" else "also" if facts.get((m, "also")) == ["motive/kin"] else None
+                home = sorted(s for (s, p), v in facts.items() if p == "homeOf" and v == [people])
+                if eater and kinpred:
+                    t, ps, what = ("grieve" if kinpred == "motive" else "grieveAlso"), {"sibling": sib, "eater": eater, "people": people, "place": home[0]}, \
+                        f"goes home to {home[0]} with second thoughts: {eater} ate its sibling {sib}"
+                    if not self.fire("custom/allegiance", t, {"member": m, "crew": crew, **ps}, f"{t}-{m.split('/')[1]}"):
+                        sys.exit(f"{m} should have fired {t}")
+                    self.say(f"    {m} ({motive}) leaves {crew} and {what}")
+                    fired = True
+                    facts = self.snap()
+                    continue
                 if prop("followsStrength") and who:
                     t, ps, what = "followStrength", {"boss": boss, "who": who}, f"follows {who}: {boss} has fallen"
+                elif prop("drifts") and who:
+                    to = next(s for (s, p), v in facts.items() if p == "bossedBy" and v == ["captain/chatterjack"])
+                    t, ps, what = "drift", {"boss": boss, "who": who, "to": to}, f"drifts to {to}, where the getting is good"
                 elif prop("goesHome") and homes:
                     t, ps, what = "goHome", {"people": people, "place": homes[0]}, f"goes home to {homes[0]}: its own crew burnt it"
                 elif prop("followsCrowd") and gone:
@@ -593,7 +624,7 @@ class Walk:
             note = step["note"]
             burnt = sorted(s.split("/")[1] for (s, p), v in facts.items() if p == "burnt" and v == ["status/yes"] and s.startswith("place/"))
             crews = {c.split("/")[1]: self.at(c, facts).split("/")[1] for c in CREWS}
-            members = {s.split("/")[1]: (facts.get((s, "memberOf")) or facts[(s, "leans")])[0].split("/")[1]
+            members = {s.split("/")[1]: "eaten" if facts.get((s, "eatenBy")) else (facts.get((s, "memberOf")) or facts[(s, "leans")])[0].split("/")[1]
                        for (s, p), v in facts.items() if p == "motive" and s.startswith("member/")}
             road = facts.get(("way/hedge/carr", "burnt")) == ["status/yes"]
             fire_ok = burnt == step["burnt"] and crews == step["crews"] and road == step["roadBurnt"] and members == step["members"]
@@ -692,8 +723,10 @@ def main():
     # A seal's two transitions are alternatives (cut from either end), and
     # it opens once: one of them firing is the whole of what can happen.
     # A transition and its Back twin are the same rule read from the other end
-    # of a way, like a seal's two ends: one of them firing covers both.
-    covered = lambda mn, t: (mn, t) in fired or (mn, t[:-4] if t.endswith("Back") else t + "Back") in fired
+    # of a way, like a seal's two ends: one of them firing covers both. Likewise
+    # an Also twin: one rule split in two because DMML has no OR.
+    twins = lambda t: {t[:-4]} if t.endswith(("Back", "Also")) else {t + "Back", t + "Also"}
+    covered = lambda mn, t: (mn, t) in fired or any((mn, u) in fired for u in twins(t))
     never = [(machine_node(m), t) for m in MACHINES if "/ways/" not in m
              for t, _, _ in transitions(m) if not covered(machine_node(m), t)]
     never += [(machine_node(m), "cut or dig, from either end") for m in MACHINES if "/ways/" in m

@@ -1,13 +1,13 @@
-# The parley, on world seed 286. Gnaw's mill crew is four hungry beasts and a
-# bully; Chatterjack's hill crew is three plunderers, a bully and one who
-# longs for the barrows. The page watches before it acts: what it can do
-# depends on what it has noticed and on the member's state, not on dice.
-# At the mill, three of Tamsin's meals lure three hungry members to the
-# Library's table; the bully can't be intimidated with Gnaw standing there.
-# On Tithe Hill, Chatterjack is away at the granary, so the bully can be
-# faced down and sent home, but a meal offered there is robbed. Back at the
-# Library there's one bowl in the larder for three defectors. The one Tamsin
-# told about her hearths stays hungry; the other goes back to Tally's.
+# The parley, on world seed 25067. Gnaw's mill crew is six hungry beasts and a
+# bully who wasn't tough enough for Ninefold; Chatterjack's hill crew is a
+# plunderer and another bully, and the Buzzard's opportunists drift to it once
+# the Buzzard falls. The page watches before it acts: what it can do depends
+# on what it has noticed and on the member's state, not on dice. At the mill
+# three meals lure three hungry members to the Library's table; the bully can't
+# be intimidated with Gnaw standing there. On Tithe Hill, with Chatterjack away,
+# the bully is faced down and sent home, and a meal offered there is robbed.
+# Back at the Library there's one bowl for three defectors: one eats, the one
+# Tamsin told about her hearths stays hungry, and the third goes back to Tally's.
 leg the Library, and Tamsin's pot
 take page food/pasty
 take page food/crumble
@@ -39,5 +39,5 @@ intimidate page crew/hill
 lure page crew/hill food/broth
 leg home, and a night at the Library
 go page place/library
-tell tamsin member/mill3 fact/tamsinhearths
+tell tamsin member/mill2 fact/tamsinhearths
 rest page

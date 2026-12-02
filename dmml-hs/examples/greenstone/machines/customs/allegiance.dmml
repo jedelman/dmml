@@ -125,3 +125,55 @@ machine custom/allegiance
     retract $member `leans` pole/common
     assert $member `leans` pole/tally
     assert $member `memberOf` $crew
+
+  transition drift(member, crew, motive, boss, who, to)
+    guard $member `memberOf` $crew
+    guard $member `leans` pole/tally
+    guard $member `motive` $motive
+    guard $motive `drifts` status/yes
+    guard $crew `bossedBy` $boss
+    guard $boss `beatenBy` $who
+    guard $to `bossedBy` captain/chatterjack
+    retract $member `memberOf` $crew
+    assert $member `memberOf` $to
+    assert $member `leftCrew` $crew
+
+  transition devour(captain, member, crew, feast)
+    guard $captain `hungers` status/yes
+    guard not $captain `beaten` status/yes
+    guard $crew `bossedBy` $captain
+    guard $member `memberOf` $crew
+    guard $member `leans` pole/tally
+    guard $feast `due` status/yes
+    retract $feast `due` status/yes
+    retract $member `memberOf` $crew
+    retract $member `leans` pole/tally
+    assert $member `eatenBy` $captain
+
+  transition grieve(member, crew, sibling, eater, people, place)
+    guard $member `memberOf` $crew
+    guard $member `leans` pole/tally
+    guard $member `motive` motive/kin
+    guard $member `siblingOf` $sibling
+    guard $sibling `eatenBy` $eater
+    guard $member `kin` $people
+    guard $place `homeOf` $people
+    retract $member `memberOf` $crew
+    retract $member `leans` pole/tally
+    assert $member `leans` pole/home
+    assert $member `at` $place
+    assert $member `leftCrew` $crew
+
+  transition grieveAlso(member, crew, sibling, eater, people, place)
+    guard $member `memberOf` $crew
+    guard $member `leans` pole/tally
+    guard $member `also` motive/kin
+    guard $member `siblingOf` $sibling
+    guard $sibling `eatenBy` $eater
+    guard $member `kin` $people
+    guard $place `homeOf` $people
+    retract $member `memberOf` $crew
+    retract $member `leans` pole/tally
+    assert $member `leans` pole/home
+    assert $member `at` $place
+    assert $member `leftCrew` $crew

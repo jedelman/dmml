@@ -75,7 +75,7 @@ dropped every transition's `to`): the export refused and wrote nothing.
   which places the page can reach at each of 16 beats, what has burnt and where
   the crews stand. DMML must agree at each beat. All 16 match.
 - **Against dmml-hs, firing by firing.** `run.py` records every firing it asks
-  dmml-hs for: 2,184 across five trails, 572 fired and 1,612 refused. The
+  dmml-hs for: 2,208 across five trails, 596 fired and 1,612 refused. The
   JavaScript runtime replays them from the deployed world. It must reach the
   same outcome each time and the same world at the end. It does: zero
   mismatches.
@@ -396,6 +396,38 @@ fighting: "That's the core of it: an evolving game world, not a perfect script."
     - **Across 3,000 seeds on the spine's one order of play:** 3 fire shapes, 2,369 allegiance profiles and 845
       ledger stories. With two crews the counts were 2, 54 and 93.
 
+19. **Nine captains as axes, one kind of beast, and life paths (2026-12-02).** Jason gave the other five:
+    - the Buzzard: opportunism ("goes wherever the getting is good")
+    - Ninefold: dominance ("the biggest, baddest, scariest crew around")
+    - Stillwater: anti-sociality ("You need super high empathy to get this one")
+    - Brackwater: kin
+    - Hollowhorn: "a blend of dominance and anti-sociality" who "eats them, because Hollowhorn is actually personally
+      motivated by hunger"
+
+    And: "we don't need to differentiate villagers and crew members except by appearance ... NPCs should also be able
+    to experience failure based on the contradictions in their constitution."
+    - **The constitution.** The horde is now 20 to 28. Each beast has its two strongest axes (`motive`, `also`), a
+      people, toughness, and maybe a sibling. Ninefold takes only the tough; a beast refused goes to its next-best
+      captain and keeps `rejectedBy captain/ninefold`. Hollowhorn draws by the average of two axes, and his own motive
+      is a separate fact (`hungers`).
+    - **New in `custom/allegiance`:**
+      - `drift`: when the Buzzard falls, its opportunists go to Chatterjack's crew.
+      - `devour`: each phase turn leaves a feast due (`feast/ash due`), and Hollowhorn, still standing, eats the first
+        beast of his crew.
+      - `grieve` and `grieveAlso`: a beast that weighs kin first or second, whose sibling was eaten, goes home. Two
+        transitions, because DMML has no OR. The every-transition check counts an `Also` twin as one rule with its
+        pair, as it does `Back` twins; on seed 25067 only `grieveAlso` fires.
+    - **Seed 25067 tells Jason's example.** loft1 wasn't tough enough for Ninefold, so it joined Hollowhorn's crew,
+      and Hollowhorn eats it at Ash. Its sibling in the Rat King's crew goes home with second thoughts, and the Rat
+      King's conformists follow it out.
+    - **What the rules now do that nobody wrote.** Crews live on the islands, so when Stillwater or Brackwater falls,
+      his own crew burns Heronsholme or the great pollard. Brackwater's kin member then goes home in grief at what
+      its crew did. The islands were fireproof only while no crew lived there.
+    - **Variety across 3,000 seeds on the spine's order:** 10 fire shapes, 2,992 allegiance profiles, 1,928 ledger
+      stories.
+    - **Only 1 seed in 40,000** satisfies every hand-written trail at once. The next harness should check the rules
+      across many seeds, not one seed against hand-picked trails.
+
 ## Open
 
 - **Skill across, and the Burning.** With the Buzzard beaten by skill alone, the foot of Tithe Hill also leads to the
@@ -406,6 +438,10 @@ fighting: "That's the core of it: an evolving game world, not a perfect script."
   opens a way).
 - **The runner's snapshot reading** drops multi-valued facts to "?". It's fine while the runner reads only
   single-valued facts, but it's a trap (finding 16).
+- **Many seeds.** Check every rule across many generated worlds, each with generated trails, instead of hand-picking
+  one seed (finding 19).
+- **Villagers as the same beasts:** give the Library's folk constitutions, so the same crises move them, toward
+  Tally or home.
 - **The multipolar world, next** (design.md): every captain's retinue as a seeded crew; captains turned into
   companions; beaten and spared; loyalty that can fail; commoners defecting toward Tally or home; social sparring
   with the five verbs; seeding stands of trees and the crews' inner dynamics; a harness that runs the checks on

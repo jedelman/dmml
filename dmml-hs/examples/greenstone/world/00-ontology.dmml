@@ -31,6 +31,14 @@ commit mints
   declare relation intimidated
   declare relation starving
   declare relation anchors
+  declare relation anchorsAlso
+  declare relation also
+  declare relation tough
+  declare relation siblingOf
+  declare relation rejectedBy
+  declare relation hungers
+  declare relation due
+  declare relation drifts
   declare relation fuel
   declare relation burnt
   declare relation burntBy

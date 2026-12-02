@@ -1,8 +1,7 @@
 # The hoard: the spine's own road, but the page keeps Mercy's pieces until the
-# Rat King is untied. Ash comes late, Tally answers four foremen at once, and
-# the fire crew ends its round at the mill, west of the gorge. When it burns the
-# east hedge road it burns it from the hedge side and is cut off over there, so
-# at Red sky it can reach the Library's gates. Same rules, another fire.
+# Rat King is untied. Ash comes late and Tally answers several foremen in one
+# turn, so the crews' rounds, who stays loyal and what burns all differ from
+# the spine's. Same rules, another world.
 leg the Library
 see page detail/tamsinlid
 tell rue page fact/mercybroken
