@@ -1,7 +1,0 @@
-commit leaf
-  declare relation state
-  acorn/mill1 `state` sapling
-  consumes
-    fact local:135-sprout-mill1.dmml#fnv1a64:5b1b6d76bab7bdde
-      acorn/mill1 . state
-

@@ -1,0 +1,7 @@
+commit take
+  declare relation heldBy
+  piece/ninefold `heldBy` player/page
+  consumes
+    fact local:103-beat-ninefold.dmml#fnv1a64:b880ea12efa1565d
+      piece/ninefold . at = place/barrowhalls
+

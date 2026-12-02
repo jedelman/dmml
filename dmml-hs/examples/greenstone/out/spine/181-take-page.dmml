@@ -1,0 +1,7 @@
+commit take
+  declare relation heldBy
+  piece/oldsmoke `heldBy` player/page
+  consumes
+    fact local:177-beat-oldsmoke.dmml#fnv1a64:40a25dfd4532ed8c
+      piece/oldsmoke . at = place/burning
+

@@ -103,6 +103,7 @@
     crew/edge goes to place/mill (4 roads)
     crew/edge answerRound: burns place/lammas (fuel/grass): place/mill stopped paying
     crew/edge settle: place/mill is settled
+    member/edge3 (motive/kin) leaves crew/edge and goes home to place/lammas: its own crew burnt it
     page brings piece/ninefold home: Mercy has 3 of 8
   the hedge folk plait a rope
     folk/hedge plait fires
@@ -112,6 +113,7 @@
   Hollowhorn in the barn loft
     page goes to place/barnloft (5 ways)
     page beats captain/hollowhorn
+    member/hill4 (motive/dominance) leaves crew/hill and follows player/page: captain/hollowhorn has fallen
     page takes piece/hollowhorn
   Stillwater on Heronsholme
     page goes to place/heron (7 ways)

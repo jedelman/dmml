@@ -1,0 +1,8 @@
+commit tell
+  declare relation holder
+  declare relation of
+  declare relation from
+  know/page/fact/grubbing `holder` player/page
+  know/page/fact/grubbing `of` fact/grubbing
+  know/page/fact/grubbing `from` npc/rue
+

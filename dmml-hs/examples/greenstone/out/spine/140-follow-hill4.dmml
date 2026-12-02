@@ -1,0 +1,13 @@
+commit follow
+  declare relation leans
+  declare relation follows
+  declare relation loyalty
+  member/hill4 `leans` pole/common
+  member/hill4 `follows` player/page
+  member/hill4 `loyalty` loyalty/low
+  consumes
+    fact local:009-world-seeded.dmml#fnv1a64:d982924afe45e7f0
+      member/hill4 . memberOf = crew/hill
+    fact local:009-world-seeded.dmml#fnv1a64:d982924afe45e7f0
+      member/hill4 . leans = pole/tally
+

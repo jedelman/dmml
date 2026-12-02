@@ -4,7 +4,9 @@ Declared predicates:
   relation askedBy
   relation at
   relation beaten
+  relation beatenBy
   relation besieged
+  relation bossedBy
   relation burnt
   relation burntBy
   relation burntFor
@@ -13,6 +15,7 @@ Declared predicates:
   attribute cell
   relation dared
   relation denied
+  relation eatenBy
   relation effectHasValue
   relation effectIndex
   relation effectKind
@@ -21,11 +24,14 @@ Declared predicates:
   relation effectValueKind
   relation effectValueText
   relation fellFrom
+  relation follows
+  relation followsStrength
   relation free
   relation from
   relation fromState
   relation fuel
   attribute glyphs
+  relation goesHome
   relation guardAnchor
   relation guardNegated
   relation hasEffect
@@ -35,16 +41,23 @@ Declared predicates:
   relation hasTransition
   relation heldBy
   relation holder
+  relation homeOf
   relation hopIndex
   relation hopPredicate
   relation hopTerm
+  relation isFood
   relation isPiece
   relation keptFrom
+  relation kin
   relation kind
   relation lacked
   attribute layer
+  relation leans
   relation left
   relation level
+  relation loyalty
+  relation memberOf
+  relation motive
   attribute name
   relation needs
   relation needsAlso
@@ -57,13 +70,19 @@ Declared predicates:
   relation reachedEight
   relation reachedThree
   relation reachedTwo
+  relation robs
   attribute row
   attribute said
+  relation sated
   relation season
+  attribute seed
+  attribute seededBy
   relation source
   relation speaker
   relation state
   relation stateName
+  relation takesBribes
+  attribute tell
   relation tells
   attribute text
   relation to
@@ -236,10 +255,12 @@ Facts:
   captain/tally . at = place/granary
   crew/edge . a = kind/crew
   crew/edge . at = place/burning
+  crew/edge . bossedBy = captain/oldsmoke
   crew/edge . name = "the fire crew"
   crew/edge . source = source/proposed
   crew/hill . a = kind/crew
   crew/hill . at = place/hill
+  crew/hill . bossedBy = captain/hollowhorn
   crew/hill . name = "the hill crew"
   crew/hill . source = source/proposed
   detail/chalkfigure . a = kind/detail
@@ -515,6 +536,16 @@ Facts:
   fire/burning . state = haze
   folk/carr . state = weaving
   folk/hedge . state = plaiting
+  food/broth . a = kind/food
+  food/broth . at = place/library
+  food/broth . isFood = status/yes
+  food/broth . name = "a flask of broth from Tamsin's pot"
+  food/broth . source = source/proposed
+  food/pasty . a = kind/food
+  food/pasty . at = place/library
+  food/pasty . isFood = status/yes
+  food/pasty . name = "a pasty from Tamsin's pot"
+  food/pasty . source = source/proposed
   fuel/ashtrunk . name = "the ash trunk"
   fuel/deadelms . name = "dead elms"
   fuel/grass . name = "grass"
@@ -591,8 +622,61 @@ Facts:
   line/wend4 . tells = fact/hedgeolder
   lore/greenstone . name = "Greenstone lore"
   lore/greenstone . text = "What the world knows, in layers, and who knows it. A detail asks questions; facts answer them; the deepest facts are never said, only put together. Every beast holds its own knowing; nothing holds it for everyone."
+  member/edge1 . a = kind/beast
+  member/edge1 . kin = people/carr
+  member/edge1 . leans = pole/tally
+  member/edge1 . memberOf = crew/edge
+  member/edge1 . motive = motive/hunger
+  member/edge1 . tell = "thin and grumbling, with an eye on your satchel"
+  member/edge2 . a = kind/beast
+  member/edge2 . kin = people/sleepers
+  member/edge2 . leans = pole/tally
+  member/edge2 . memberOf = crew/edge
+  member/edge2 . motive = motive/hunger
+  member/edge2 . tell = "thin and grumbling, with an eye on your satchel"
+  member/edge3 . a = kind/beast
+  member/edge3 . kin = people/hedge
+  member/edge3 . leans = pole/tally
+  member/edge3 . memberOf = crew/edge
+  member/edge3 . motive = motive/kin
+  member/edge3 . tell = "talks of home and looks toward the hedge"
+  member/edge4 . a = kind/beast
+  member/edge4 . kin = people/hares
+  member/edge4 . leans = pole/tally
+  member/edge4 . memberOf = crew/edge
+  member/edge4 . motive = motive/wages
+  member/edge4 . tell = "counts tokens under its breath"
+  member/hill1 . a = kind/beast
+  member/hill1 . kin = people/sleepers
+  member/hill1 . leans = pole/tally
+  member/hill1 . memberOf = crew/hill
+  member/hill1 . motive = motive/kin
+  member/hill1 . tell = "talks of home and looks toward the coppice"
+  member/hill2 . a = kind/beast
+  member/hill2 . kin = people/hedge
+  member/hill2 . leans = pole/tally
+  member/hill2 . memberOf = crew/hill
+  member/hill2 . motive = motive/hunger
+  member/hill2 . tell = "thin and grumbling, with an eye on your satchel"
+  member/hill3 . a = kind/beast
+  member/hill3 . kin = people/hares
+  member/hill3 . leans = pole/tally
+  member/hill3 . memberOf = crew/hill
+  member/hill3 . motive = motive/hunger
+  member/hill3 . tell = "thin and grumbling, with an eye on your satchel"
+  member/hill4 . a = kind/beast
+  member/hill4 . kin = people/delvers
+  member/hill4 . leans = pole/tally
+  member/hill4 . memberOf = crew/hill
+  member/hill4 . motive = motive/dominance
+  member/hill4 . tell = "shoves the smaller ones aside and watches the boss"
   mercy/bell . name = "Mercy"
   mercy/bell . state = n0
+  motive/dominance . followsStrength = status/yes
+  motive/dominance . robs = status/yes
+  motive/hunger . takesBribes = status/yes
+  motive/kin . goesHome = status/yes
+  motive/wages . robs = status/yes
   npc/delve . a = kind/beast
   npc/delve . at = place/library
   npc/delve . name = "Old Delve"
@@ -660,6 +744,7 @@ Facts:
   place/barrows . a = kind/place
   place/barrows . fuel = fuel/grass
   place/barrows . glyphs = "b"
+  place/barrows . homeOf = people/delvers
   place/barrows . level = level/surface
   place/barrows . name = "the Barrows"
   place/barrows . source = source/design
@@ -673,12 +758,14 @@ Facts:
   place/carr . a = kind/place
   place/carr . fuel = fuel/reeds
   place/carr . glyphs = "kn"
+  place/carr . homeOf = people/carr
   place/carr . level = level/surface
   place/carr . name = "the Carr"
   place/carr . source = source/design
   place/coppice . a = kind/place
   place/coppice . fuel = fuel/wood
   place/coppice . glyphs = "c"
+  place/coppice . homeOf = people/sleepers
   place/coppice . level = level/surface
   place/coppice . name = "the coppice"
   place/coppice . source = source/design
@@ -695,6 +782,7 @@ Facts:
   place/fields . a = kind/place
   place/fields . fuel = fuel/grass
   place/fields . glyphs = "F"
+  place/fields . homeOf = people/hares
   place/fields . level = level/surface
   place/fields . name = "the North Fields"
   place/fields . source = source/design
@@ -712,12 +800,14 @@ Facts:
   place/hedge . a = kind/place
   place/hedge . fuel = fuel/hedge
   place/hedge . glyphs = "e"
+  place/hedge . homeOf = people/hedge
   place/hedge . level = level/surface
   place/hedge . name = "the Long Hedge"
   place/hedge . source = source/design
   place/heron . a = kind/place
   place/heron . fuel = fuel/reeds
   place/heron . glyphs = "i"
+  place/heron . homeOf = people/carr
   place/heron . level = level/surface
   place/heron . name = "Heronsholme"
   place/heron . source = source/design
@@ -740,6 +830,7 @@ Facts:
   place/lammas . a = kind/place
   place/lammas . fuel = fuel/grass
   place/lammas . glyphs = "l"
+  place/lammas . homeOf = people/hedge
   place/lammas . level = level/surface
   place/lammas . name = "Lammas Field"
   place/lammas . source = source/design
@@ -757,12 +848,14 @@ Facts:
   place/mistwood . a = kind/place
   place/mistwood . fuel = fuel/wood
   place/mistwood . glyphs = "m"
+  place/mistwood . homeOf = people/sleepers
   place/mistwood . level = level/surface
   place/mistwood . name = "the Mistwood"
   place/mistwood . source = source/design
   place/pollard . a = kind/place
   place/pollard . cell = "N7"
   place/pollard . fuel = fuel/wood
+  place/pollard . homeOf = people/carr
   place/pollard . level = level/below
   place/pollard . name = "the great pollard"
   place/pollard . source = source/design
@@ -802,6 +895,9 @@ Facts:
   player/page . at = place/library
   player/page . name = "the page"
   player/page . source = source/game
+  pole/common . name = "the Common"
+  pole/home . name = "Home and Tribe"
+  pole/tally . name = "Tally"
   q/autumnwhy . a = kind/question
   q/autumnwhy . answeredBy = fact/supperfeast
   q/autumnwhy . askedBy = detail/emptyautumn
@@ -1443,3 +1539,5 @@ Facts:
   way/underhedge/culvert . source = source/design
   way/underhedge/culvert . state = sealed
   way/underhedge/culvert . to = place/culvert
+  world/greenstone . seed = "70"
+  world/greenstone . seededBy = "the world map explorer's generate(seed), v10, run under node on 2026-12-02"

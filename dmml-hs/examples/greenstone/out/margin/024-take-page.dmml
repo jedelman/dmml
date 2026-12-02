@@ -1,0 +1,7 @@
+commit take
+  declare relation heldBy
+  tool/billhook `heldBy` player/page
+  consumes
+    fact local:023-beat-gnaw.dmml#fnv1a64:0bdfe959d7fa1e7c
+      tool/billhook . at = place/mill
+

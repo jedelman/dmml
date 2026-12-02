@@ -1,5 +1,0 @@
-commit settle
-  consumes
-    fact local:144-beat-ratking.dmml#fnv1a64:d02d7122a88adc4a
-      place/culvert . arrears = status/yes
-

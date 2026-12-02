@@ -76,6 +76,7 @@
     crew/edge goes to place/mill (6 roads)
     crew/edge answerRound: burns place/lammas (fuel/grass): place/mill stopped paying
     crew/edge settle: place/mill is settled
+    member/edge3 (motive/kin) leaves crew/edge and goes home to place/lammas: its own crew burnt it
     reach 5 (The Buzzard is driven off the ash bridge): 22 places, 3 burnt, crews at mill and hill, same as the explorer
   Ninefold in the barrow halls, and the Delvings below
     page goes to place/barrowhalls (4 ways)
@@ -111,6 +112,7 @@
   Hollowhorn in the barn loft
     page goes to place/barnloft (5 ways)
     page beats captain/hollowhorn
+    member/hill4 (motive/dominance) leaves crew/hill and follows player/page: captain/hollowhorn has fallen
     page takes piece/hollowhorn
     reach 9 (Hollowhorn falls in the barn loft): 26 places, 3 burnt, crews at mill and hill, same as the explorer
   the Rat King in the culvert
