@@ -1,0 +1,11 @@
+commit meet
+  declare relation state
+  declare relation metBy
+  folk/hares `state` met
+  folk/hares `metBy` player/page
+  consumes
+    fact local:009-world-table.dmml#fnv1a64:6e70ae3b169e97d2
+      folk/hares . state
+    fact local:009-world-table.dmml#fnv1a64:6e70ae3b169e97d2
+      folk/hares . keepsApart = status/yes
+

@@ -1,0 +1,7 @@
+commit walk
+  declare relation at
+  player/page `at` place/pollard
+  consumes
+    fact local:065-wake-waking.dmml#fnv1a64:8da4770ef240322d
+      player/page . at = place/carr
+

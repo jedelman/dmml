@@ -1,0 +1,9 @@
+commit sit
+  declare relation at
+  declare relation leans
+  captain/ratking `at` place/library
+  captain/ratking `leans` pole/common
+  consumes
+    fact local:006-world-design.dmml#fnv1a64:f909324434038486
+      captain/ratking . at
+

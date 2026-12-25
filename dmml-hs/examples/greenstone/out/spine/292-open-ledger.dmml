@@ -1,0 +1,6 @@
+commit open
+  declare relation readBy
+  declare relation text
+  book/ledger `readBy` kind/beast
+  book/ledger `text` "Nothing in the fields was counted again."
+

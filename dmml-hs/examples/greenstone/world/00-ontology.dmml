@@ -71,6 +71,19 @@ commit mints
   declare relation reachedThree
   declare relation reachedEight
   declare relation whole
+  declare relation hearth
+  declare relation kindled
+  declare relation wokeAt
+  declare relation sparedBy
+  declare relation answers
+  declare relation rung
+  declare relation broughtBy
+  declare relation readBy
+  declare relation keptBy
+  declare relation betters
+  declare relation metBy
+  declare relation keepsApart
+  declare relation wakes
   declare attribute glyphs
   declare attribute cell
   declare attribute row

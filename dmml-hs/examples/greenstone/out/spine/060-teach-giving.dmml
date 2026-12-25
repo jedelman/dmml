@@ -1,0 +1,8 @@
+commit teach
+  declare relation holder
+  declare relation of
+  declare relation from
+  know/page/recipe/sloecordial `holder` player/page
+  know/page/recipe/sloecordial `of` recipe/sloecordial
+  know/page/recipe/sloecordial `from` folk/hedge
+

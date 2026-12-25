@@ -1,7 +1,7 @@
 commit walk
   declare relation at
-  player/page `at` place/barrows
+  player/page `at` place/hedge
   consumes
-    fact local:129-walk-page.dmml#fnv1a64:e7cb307c637c6c85
-      player/page . at = place/rookery
+    fact local:126-walk-page.dmml#fnv1a64:c99f656f2e4348a5
+      player/page . at = place/carr
 

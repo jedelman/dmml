@@ -1,0 +1,7 @@
+commit walk
+  declare relation at
+  player/page `at` place/ashbridge
+  consumes
+    fact local:037-walk-page.dmml#fnv1a64:1bf5d1f76e164778
+      player/page . at = place/library
+

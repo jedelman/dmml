@@ -1,0 +1,70 @@
+# Spared and turned. A captain beaten is still there to be spared, and a
+# captain spared can be turned by what answers his own motive: food for Gnaw's
+# hunger, a flask of cordial for the Buzzard, who goes wherever the getting is
+# good, and for Brackwater a bundle of rushes from the Carr folk, because he's
+# kin. The Rat King takes no gift: he's untied, and comes home. Nothing here
+# answers what Stillwater wants, so he's spared and left to fish.
+# Sparing reaches the crew: a member the captain's own axis drew, who is there
+# or hears of it at the Library, holds what the page did. That's belonging, so
+# when the larder runs out it goes hungry and stays, where in the parley a
+# beast nobody had told anything went back to Tally's. On the way the page
+# falls once and wakes at a hearth it kindled. Nothing here names a beast of
+# the crews, so the trail walks in any seeded world.
+leg the Library, and Tamsin's pot
+fire custom/giving give from=wend to=page place=place/library thing=tool/blade
+fire custom/giving give from=wend to=page place=place/library thing=tool/lid
+take page food/pasty
+take page food/crumble
+take page food/broth
+take page food/cordial
+leg the mill crew, watched and fed
+go page place/mill
+watch page crew/mill
+lure page crew/mill food/crumble
+leg Gnaw, beaten, spared and fed
+refuse custom/giving give from=gnaw to=page place=place/mill thing=piece/gnaw
+refuse custom/giving give from=gnaw to=page place=place/mill thing=tool/billhook
+refuse custom/giving give from=page to=gnaw place=place/mill thing=tool/lid
+refuse custom/sparing spare who=page captain=gnaw place=place/mill
+defeat page gnaw
+refuse custom/sparing turn who=page captain=gnaw motive=motive/hunger gift=food/pasty place=place/mill
+fire custom/sparing spare who=page captain=gnaw place=place/mill
+refuse custom/sparing turn who=page captain=gnaw motive=motive/hunger gift=food/cordial place=place/mill
+fire custom/sparing turn who=page captain=gnaw motive=motive/hunger gift=food/pasty place=place/mill
+lure page crew/mill food/broth
+take page tool/billhook
+go page place/library
+leg the Buzzard, offered something better
+go page place/ashbridge
+defeat page buzzard
+fire custom/sparing spare who=page captain=captain/buzzard place=place/ashbridge
+fire custom/sparing turn who=page captain=captain/buzzard motive=motive/opportunism gift=food/cordial place=place/ashbridge
+leg the Rat King, untied
+go page place/culvert
+defeat page ratking
+refuse custom/sparing untie who=page captain=captain/ratking motive=motive/conformity crew=crew/culvert place=place/culvert
+fire custom/sparing spare who=page captain=captain/ratking place=place/culvert
+fire custom/sparing untie who=page captain=captain/ratking motive=motive/conformity crew=crew/culvert place=place/culvert
+leg the Carr folk
+go page place/carr
+fire carrfolk weave who=page
+fire custom/kindling kindle who=page place=place/carr
+fire custom/giving give from=folk/carr to=page place=place/carr thing=gift/rushes
+leg Brackwater: a fall, a hearth, and the great pollard again
+go page place/pollard
+fall page captain/brackwater demand/parry event/fall1
+refuse custom/waking wake who=page here=place/pollard place=place/lammas event=event/fall1
+fire custom/waking wake who=page here=place/pollard place=place/carr event=event/fall1
+go page place/pollard
+defeat page brackwater
+fire custom/sparing spare who=page captain=captain/brackwater place=place/pollard
+fire custom/sparing turn who=page captain=captain/brackwater motive=motive/kin gift=gift/rushes place=place/pollard
+leg Stillwater, spared and left to fish
+go page place/heron
+defeat page stillwater
+fire custom/sparing spare who=page captain=captain/stillwater place=place/heron
+refuse custom/sparing turn who=page captain=captain/stillwater motive=motive/antisocial gift=tool/lid place=place/heron
+leg home, and two nights at the Library
+go page place/library
+rest page
+rest page

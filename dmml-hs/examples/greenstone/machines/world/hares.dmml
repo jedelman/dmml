@@ -1,0 +1,13 @@
+machine folk/hares
+  states
+    apart
+    met
+
+  transition meet(who)
+    apart -> met
+    guard self `at` place/fields
+    guard $who `at` place/fields
+    retract apart
+    assert met
+    assert self `metBy` $who
+    retract self `keepsApart` status/yes

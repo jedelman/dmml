@@ -1,0 +1,4 @@
+commit kindle
+  declare relation kindled
+  place/springhead `kindled` status/yes
+

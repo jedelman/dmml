@@ -2,7 +2,7 @@ commit tell
   declare relation holder
   declare relation of
   declare relation from
-  know/page/fact/mercysupper `holder` player/page
-  know/page/fact/mercysupper `of` fact/mercysupper
-  know/page/fact/mercysupper `from` npc/rue
+  know/page/fact/mercybroken `holder` player/page
+  know/page/fact/mercybroken `of` fact/mercybroken
+  know/page/fact/mercybroken `from` npc/rue
 

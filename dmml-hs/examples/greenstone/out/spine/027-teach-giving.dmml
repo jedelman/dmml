@@ -1,0 +1,8 @@
+commit teach
+  declare relation holder
+  declare relation of
+  declare relation from
+  know/page/recipe/nettlepasty `holder` player/page
+  know/page/recipe/nettlepasty `of` recipe/nettlepasty
+  know/page/recipe/nettlepasty `from` folk/hares
+

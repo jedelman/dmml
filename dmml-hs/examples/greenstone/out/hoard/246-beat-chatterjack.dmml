@@ -1,0 +1,15 @@
+commit beat
+  declare relation state
+  declare relation beaten
+  declare relation beatenBy
+  declare relation at
+  captain/chatterjack `state` beaten
+  captain/chatterjack `beaten` status/yes
+  captain/chatterjack `beatenBy` player/page
+  book/ledger `at` place/granary
+  consumes
+    fact local:009-world-table.dmml#fnv1a64:6e70ae3b169e97d2
+      captain/chatterjack . state
+    fact local:009-world-table.dmml#fnv1a64:6e70ae3b169e97d2
+      book/ledger . heldBy = captain/chatterjack
+

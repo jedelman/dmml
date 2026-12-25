@@ -1,0 +1,8 @@
+commit teach
+  declare relation holder
+  declare relation of
+  declare relation from
+  know/page/recipe/watercressbroth `holder` player/page
+  know/page/recipe/watercressbroth `of` recipe/watercressbroth
+  know/page/recipe/watercressbroth `from` book/recipes
+

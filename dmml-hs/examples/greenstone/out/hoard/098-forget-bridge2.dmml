@@ -1,0 +1,5 @@
+commit forget
+  consumes
+    fact local:071-drift-bridge2.dmml#fnv1a64:fdf283f7db00fa76
+      member/bridge2 . leftCrew = crew/bridge
+

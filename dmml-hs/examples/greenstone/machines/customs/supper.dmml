@@ -1,0 +1,67 @@
+machine custom/supper
+  states
+    kept
+
+  transition bring(crew, grain)
+    guard mercy/bell `rung` status/yes
+    guard $crew `a` kind/crew
+    guard $grain `a` kind/food
+    guard $grain `at` place/granary
+    retract $grain `at` place/granary
+    assert $grain `at` place/library
+    assert $grain `broughtBy` $crew
+
+  transition come(member, crew)
+    guard mercy/bell `rung` status/yes
+    guard $member `memberOf` $crew
+    guard $member `leans` pole/tally
+    retract $member `memberOf` $crew
+    retract $member `leans` pole/tally
+    assert $member `leans` pole/common
+    assert $member `at` place/library
+    assert $member `leftCrew` $crew
+
+  transition comeAgain(member, crew, left)
+    guard mercy/bell `rung` status/yes
+    guard $member `memberOf` $crew
+    guard $member `leans` pole/tally
+    guard $member `leftCrew` $left
+    retract $member `memberOf` $crew
+    retract $member `leans` pole/tally
+    retract $member `leftCrew` $left
+    assert $member `leans` pole/common
+    assert $member `at` place/library
+    assert $member `leftCrew` $crew
+
+  transition comeAlso(member, place)
+    guard mercy/bell `rung` status/yes
+    guard $member `leans` pole/home
+    guard $member `at` $place
+    retract $member `leans` pole/home
+    retract $member `at` $place
+    assert $member `leans` pole/common
+    assert $member `at` place/library
+
+  transition comeWith(member, who)
+    guard mercy/bell `rung` status/yes
+    guard $member `leans` pole/common
+    guard $member `follows` $who
+    guard $who `at` place/library
+    guard not $member `at` anywhere
+    assert $member `at` place/library
+
+  transition sit(captain)
+    guard mercy/bell `rung` status/yes
+    guard $captain `beaten` status/yes
+    guard not $captain `leans` pole/common
+    retract $captain `at`
+    assert $captain `at` place/library
+    assert $captain `leans` pole/common
+
+  transition open(book)
+    guard captain/tally `beaten` status/yes
+    guard $book `keptBy` captain/chatterjack
+    guard $book `at` place/library
+    guard not $book `readBy` kind/beast
+    assert $book `readBy` kind/beast
+    assert $book `text` "Nothing in the fields was counted again."

@@ -24,9 +24,16 @@ import tempfile
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BIN = os.environ.get("DMML_BIN")
-FIRE = os.path.join(BIN, "fire-transition") if BIN else "fire-transition"
-EXPORT = os.path.join(BIN, "export-world") if BIN else "export-world"
-CITATIONS = os.path.join(BIN, "check-citations") if BIN else "check-citations"
+HS = os.path.dirname(os.path.dirname(HERE))
+
+
+def binary(name):
+    if BIN:
+        return os.path.join(BIN, name)
+    return subprocess.run(["cabal", "list-bin", name], cwd=HS, capture_output=True, text=True, check=True).stdout.strip()
+
+
+FIRE, EXPORT, CITATIONS = (binary(b) for b in ["fire-transition", "export-world", "check-citations"])
 
 REASONS = [
     ("guards do not currently hold", "blocked"),

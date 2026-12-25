@@ -5,6 +5,8 @@
     rue tells page fact/grubbing
     tamsin tells page fact/tamsinhearths
     wend tells page fact/hedgeolder
+    custom/giving give fires
+    custom/giving give fires
     reach 0 (The page wakes in the Library): 12 places, 1 burnt, crews at burning and hill, same as the explorer
   glow-worms in the barrow meadow
     page goes to place/fields
@@ -13,7 +15,13 @@
     page sees detail/chalkfigure
     page sees detail/mapfill
     page puts together fact/signposts (learn)
-    page goes to place/glow (3 ways)
+    custom/kindling kindle fires
+    custom/giving teach is refused, as it should be
+    folk/hares meet fires
+    custom/giving teach fires
+    page goes to place/barrows (2 ways)
+    custom/kindling kindle fires
+    page goes to place/glow
     page takes tool/lantern
     reach 1 (Glow-worms in the barrow meadow): 13 places, 1 burnt, crews at burning and hill, same as the explorer
   Gnaw at the mill
@@ -24,12 +32,15 @@
     page takes piece/gnaw
     reach 2 (Gnaw falls at the mill): 15 places, 1 burnt, crews at burning and hill, same as the explorer
   a book in the stacks
-    page goes to place/stacks (2 ways)
+    page goes to place/library
+    custom/giving teach fires
+    page goes to place/stacks
     page sees book/mistwood
     page puts together path/mistwood (learn)
     reach 3 (A book returned to the Library): 16 places, 1 burnt, crews at burning and hill, same as the explorer
   the hedge, and a pole from the coppice
     page goes to place/lammas (3 ways)
+    custom/kindling kindle fires
     page cuts open way/lammas/mistwood
     page goes to place/hedge
     page sees detail/hedgedoors
@@ -38,6 +49,8 @@
     page sees detail/stumps
     page sees detail/sling
     page puts together fact/acornsuse (learn)
+    custom/giving give fires
+    custom/giving teach fires
     page sees detail/squirrelcache
     page sees detail/hedgeoaks
     page cuts open way/hedge/underhedge
@@ -46,6 +59,9 @@
     page goes to place/coppice (2 ways)
     page sees detail/sleepingwood
     page puts together fact/waking (learn)
+    custom/kindling kindle fires
+    folk/sleepers meet fires
+    custom/giving teach fires
     page takes tool/pole
     reach 4 (A hazel pole from the coppice): 17 places, 1 burnt, crews at burning and hill, same as the explorer
   the Buzzard on the ash bridge, and Tithe Hill
@@ -56,6 +72,7 @@
     member/bridge3 (motive/opportunism) leaves crew/bridge and drifts to crew/hill, where the getting is good
     page takes piece/buzzard
     page goes to place/hillfoot
+    custom/kindling kindle fires
     page sees detail/tollgate
     page goes to place/hill
     page sees detail/pothelm
@@ -93,8 +110,11 @@
     page takes piece/ratking
     page goes to place/carr
     folk/carr weave fires
+    custom/kindling kindle fires
+    custom/giving teach fires
     page goes to place/library (2 ways)
     page brings piece/ratking home: Mercy has 3 of 8
+    custom/giving give is refused, as it should be
     reach 6 (The Rat King unties): 25 places, 4 burnt, crews at culvert and hill, same as the explorer
   the hedge folk plait a rope
     folk/hedge plait fires
@@ -114,6 +134,9 @@
     page takes tool/mattock
     page takes piece/ninefold
     page goes to place/delvings
+    custom/kindling kindle fires
+    folk/delvers meet fires
+    custom/giving teach fires
     page sees detail/kilns
     page puts together fact/delverslive (learn)
     page sees detail/flintpicks
@@ -147,6 +170,7 @@
     reach 12 (Brackwater in the great pollard): 27 places, 6 burnt, crews at culvert and hill, same as the explorer
   the Springhead
     page goes to place/springhead
+    custom/kindling kindle fires
     page sees sign/springhead
     the Burning turns: Embers
     crew/edge goes to place/carr (1 roads)
@@ -190,5 +214,57 @@
     page puts together fact/rangforsleep (learn)
     page goes to place/granary (4 ways)
     reach 15 (The granary): 28 places, 9 burnt, crews at burning and hill, same as the explorer
+  Chatterjack, who keeps the ledger, and Tally
+    captain/tally beaten is refused, as it should be
+    custom/giving give is refused, as it should be
+    page beats captain/chatterjack
+    member/hill1 (motive/dominance) leaves crew/hill and follows player/page: captain/chatterjack has fallen
+    page takes book/ledger
+    page beats captain/tally
+    page goes to place/library (4 ways)
+    custom/giving shelve fires
+  Mercy rung
+    mercy/bell ring fires
+  the supper
+    crew/hill brings the grain to the table, and asks nothing back
+    member/bridge1 leaves crew/hill and comes to the table
+    member/bridge2 leaves crew/hill and comes to the table
+    member/bridge3 leaves crew/hill and comes to the table
+    member/edge1 leaves crew/edge and comes to the table
+    member/hill2 leaves crew/hill and comes to the table
+    member/holme1 leaves crew/holme and comes to the table
+    member/holme2 leaves crew/holme and comes to the table
+    member/holme3 leaves crew/holme and comes to the table
+    member/holme4 leaves crew/holme and comes to the table
+    member/holme5 leaves crew/holme and comes to the table
+    member/mill1 leaves crew/mill and comes to the table
+    member/mill2 leaves crew/mill and comes to the table
+    member/mill3 leaves crew/mill and comes to the table
+    member/mill5 leaves crew/mill and comes to the table
+    member/mill6 leaves crew/mill and comes to the table
+    member/mill7 leaves crew/mill and comes to the table
+    member/pollard1 leaves crew/pollard and comes to the table
+    member/pollard3 leaves crew/pollard and comes to the table
+    folk/carr comes to the table from place/carr
+    folk/delvers comes to the table from place/delvings
+    folk/hares comes to the table from place/fields
+    folk/hedge comes to the table from place/hedge
+    folk/sleepers comes to the table from place/coppice
+    member/culvert1 comes to the table from place/fields
+    member/pollard2 comes to the table from place/pollard
+    squirrel/red1 comes to the table from place/hedge
+    member/hill1 comes to the table with player/page
+    member/mill4 comes to the table with player/page
+    captain/brackwater sits down to the table
+    captain/buzzard sits down to the table
+    captain/chatterjack sits down to the table
+    captain/gnaw sits down to the table
+    captain/hollowhorn sits down to the table
+    captain/ninefold sits down to the table
+    captain/oldsmoke sits down to the table
+    captain/ratking sits down to the table
+    captain/stillwater sits down to the table
+    captain/tally sits down to the table
+    everybeast reads Tally's ledger
   sweep: DMML refused all 122 revelations the runner thought couldn't fire
   0 commits of spawned machine facts are in the walk but not copied here (see snapshot.txt)

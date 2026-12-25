@@ -29,7 +29,9 @@ place, a crewmate gone. A crew acts only while a member still leans Tally.
 (an unsated robber in the crew takes it first, else the first watched hungry
 member); "intimidate" works on a watched member whose boss is away; "rest"
 feeds the defectors at the Library from its larder, and a starving one who
-hasn't been told anything there goes back to Tally's.
+hasn't been told anything there goes back to Tally's. When the page spares a
+captain, the members his axis drew hold it (custom/sparing's heed), which
+counts as belonging. "supper" brings everybeast to the table once Mercy rings.
 
 After every intent, each beast tries to put together what it knows: for every
 revelation transition, if that beast holds every knowing the transition asks
@@ -138,7 +140,8 @@ class Walk:
     def snap(self):
         """The world as DMML materializes it: {(subject, predicate): [values]}."""
         out = run([RENDER] + self.commits(), cwd=self.work).stdout
-        facts = {}
+        facts, k = {}, None
+        self.several = {}  # what is behind each "?", oldest first
         for line in out.splitlines():
             m = re.match(r"  (\S+) \. (\S+) = (.*)$", line)
             if m:
@@ -146,6 +149,8 @@ class Walk:
             elif "live alternatives" in line:
                 k = re.match(r"  (\S+) \. (\S+) --", line)
                 facts.setdefault((k.group(1), k.group(2)), []).append("?")
+            elif k and line.startswith("    - "):
+                self.several.setdefault((k.group(1), k.group(2)), []).append(line.split(" asserts ", 1)[1].strip('"'))
         return facts
 
     def at(self, who, facts=None):
@@ -287,6 +292,7 @@ class Walk:
                 self.say(f"    the Burning turns: {t[2:]}")
         self.feasts()
         self.crises()
+        self.heeds()
         self.tally()
 
     def feasts(self):
@@ -303,11 +309,24 @@ class Walk:
                         sys.exit(f"{captain} should have eaten {prey[0]}")
                     self.say(f"    {captain} eats {prey[0]} of his own crew ({feast})")
 
+    def last_crews(self):
+        """A beast has one last crew. One that drifted to a second crew and left that too (lured, faced down,
+        following the crowd) has two, so the older one is forgotten. Returns the world as it then stands."""
+        facts = self.snap()
+        left = {s: list(v) for (s, p), v in self.several.items() if p == "leftCrew"}
+        for m in sorted(left):
+            for before in left[m][:-1]:
+                if not self.fire("custom/allegiance", "forget", {"member": m, "last": left[m][-1], "before": before}, f"forget-{m.split('/')[1]}"):
+                    sys.exit(f"{m} should have forgotten {before}")
+        return self.snap() if left else facts
+
     def crises(self):
         """Deterministic crises, member by member, to a fixpoint: a boss beaten, a member's people's place
-        burnt by its own crew, a crewmate gone."""
+        burnt by its own crew, a crewmate gone. None once Mercy is rung: everybeast is on its way to the table."""
+        if self.snap().get(("mercy/bell", "rung")):
+            return
         while True:
-            facts = self.snap()
+            facts = self.last_crews()
             fired = False
             for m in sorted(s for (s, p), v in facts.items() if p == "memberOf"):
                 crew = (facts.get((m, "memberOf")) or [None])[0]
@@ -319,7 +338,7 @@ class Walk:
                 who = (facts.get((boss, "beatenBy")) or [None])[0]
                 people = facts[(m, "kin")][0]
                 homes = sorted(s for (s, p), v in facts.items() if p == "homeOf" and v == [people] and facts.get((s, "burntBy")) == [crew])
-                gone = sorted(s for (s, p), v in facts.items() if p == "leftCrew" and v == [crew])
+                gone = sorted(s for (s, p), v in facts.items() if p == "leftCrew" and v == [crew] and facts.get((s, "memberOf")) != [crew])  # and hasn't come back
                 sib = (facts.get((m, "siblingOf")) or [None])[0]
                 eater = (facts.get((sib, "eatenBy")) or [None])[0] if sib else None
                 kinpred = "motive" if motive == "motive/kin" else "also" if facts.get((m, "also")) == ["motive/kin"] else None
@@ -331,11 +350,11 @@ class Walk:
                         sys.exit(f"{m} should have fired {t}")
                     self.say(f"    {m} ({motive}) leaves {crew} and {what}")
                     fired = True
-                    facts = self.snap()
+                    facts = self.last_crews()
                     continue
                 if prop("followsStrength") and who:
                     t, ps, what = "followStrength", {"boss": boss, "who": who}, f"follows {who}: {boss} has fallen"
-                elif prop("drifts") and who:
+                elif prop("drifts") and who and boss != "captain/chatterjack":  # nowhere better to drift to
                     to = next(s for (s, p), v in facts.items() if p == "bossedBy" and v == ["captain/chatterjack"])
                     t, ps, what = "drift", {"boss": boss, "who": who, "to": to}, f"drifts to {to}, where the getting is good"
                 elif prop("goesHome") and homes:
@@ -348,9 +367,62 @@ class Walk:
                     sys.exit(f"{m} should have fired {t}")
                 self.say(f"    {m} ({motive}) leaves {crew} and {what}")
                 fired = True
-                facts = self.snap()
+                facts = self.last_crews()
             if not fired:
                 return
+
+    def heeds(self):
+        """A spared captain's crew: a member drawn by his axis, who is there or hears it from the page, holds it.
+        Holding anything told or seen is belonging, so it won't desert the Library's table later."""
+        facts = self.snap()
+        for captain in sorted(s for (s, p), v in facts.items() if p == "sparedBy"):
+            who = facts[(captain, "sparedBy")][0]
+            place = self.at(who, facts)
+            for crew in sorted(s for (s, p), v in facts.items() if p == "bossedBy" and v == [captain]):
+                for m in sorted(s for (s, p), v in facts.items() if p == "motive" and s.startswith("member/") and v == facts.get((captain, "anchors"))):
+                    known = know(m, captain)
+                    if facts.get((known, "holder")):
+                        continue
+                    if facts.get((m, "memberOf")) == [crew] and self.at(crew, facts) == place:
+                        t, what = "heed", f"is there when {who} spares {captain}"
+                    elif facts.get((m, "leftCrew")) == [crew] and facts.get((m, "leans")) == ["pole/common"] and self.at(m, facts) == place:
+                        t, what = "heedAlso", f"hears from {who} that {captain} was spared"
+                    else:
+                        continue
+                    if not self.fire("custom/sparing", t, {"member": m, "crew": crew, "captain": captain, "motive": facts[(m, "motive")][0],
+                                                           "who": who, "place": place, "known": known}, f"{t}-{m.split('/')[1]}"):
+                        sys.exit(f"{m} should have fired {t}")
+                    self.say(f"    {m} {what}")
+
+    def table(self):
+        """Who is still to come to Mercy's supper, in order: the grain, the crews, those who went home and the
+        peoples, those who follow the page, the captains, and last Tally's ledger, opened."""
+        facts = self.snap()
+        if facts.get(("mercy/bell", "rung")) != ["status/yes"]:
+            return []
+        one = lambda s, p: (facts.get((s, p)) or [None])[0]
+        having = lambda p, v: sorted(s for (s, q), w in facts.items() if q == p and w == [v])
+        out = []
+        crew = next((c for c in ["crew/hill"] + CREWS if self.willing(facts, c)), "crew/hill")
+        for g in having("at", "place/granary"):
+            if one(g, "a") == "kind/food":
+                out.append(("bring", {"crew": crew, "grain": g}, f"{crew} brings {one(g, 'name')} to the table, and asks nothing back"))
+        for m in having("leans", "pole/tally"):
+            if one(m, "memberOf"):
+                left = {"left": one(m, "leftCrew")} if one(m, "leftCrew") else {}  # a beast has one last crew: it drifted here from another
+                out.append(("comeAgain" if left else "come", {"member": m, "crew": one(m, "memberOf"), **left}, f"{m} leaves {one(m, 'memberOf')} and comes to the table"))
+        for m in having("leans", "pole/home"):
+            out.append(("comeAlso", {"member": m, "place": one(m, "at")}, f"{m} comes to the table from {one(m, 'at')}"))
+        for m in having("leans", "pole/common"):
+            if one(m, "follows") and not one(m, "at") and self.at(one(m, "follows"), facts) == "place/library":
+                out.append(("comeWith", {"member": m, "who": one(m, "follows")}, f"{m} comes to the table with {one(m, 'follows')}"))
+        for c in having("beaten", "status/yes"):
+            if one(c, "leans") != "pole/common":
+                out.append(("sit", {"captain": c}, f"{c} sits down to the table"))
+        for b in having("keptBy", "captain/chatterjack"):
+            if one(b, "at") == "place/library" and not one(b, "readBy") and one("captain/tally", "beaten"):
+                out.append(("open", {"book": b}, f"everybeast reads {one(b, 'name')}"))
+        return out
 
     def willing(self, facts, crew):
         return any(v == [crew] and facts.get((s, "leans")) == ["pole/tally"] for (s, p), v in facts.items() if p == "memberOf")
@@ -600,6 +672,13 @@ class Walk:
                                                                        "place": place, "seen": seen(target), "people": people, "home": home}, f"intimidate-{target.split('/')[1]}")
                     self.say(f"    {short(who)} squares up to {target} ({motive(target)}): " +
                              (f"it leaves {crew} and goes home to {home}" if ok else f"refused, {boss} is right here"))
+        elif verb == "supper":
+            for t, ps, what in self.table():
+                if not self.fire("custom/supper", t, ps, f"{t}-{list(ps.values())[0].split('/')[1]}"):
+                    sys.exit(f"custom/supper {t} {ps} should have fired")
+                self.say(f"    {what}")
+        elif verb == "rest" and self.snap().get(("mercy/bell", "rung")):
+            self.say("    there's plenty: nobeast goes hungry at Mercy's table")
         elif verb == "rest":
             facts = self.snap()
             for m in sorted(s for (s, p), v in facts.items() if p == "leans" and v == ["pole/common"] and facts.get((s, "at")) == ["place/library"]):
@@ -610,11 +689,18 @@ class Walk:
                         sys.exit(f"{m} could not eat {food}")
                     self.say(f"    {m} eats {food} at the Library's table")
                     continue
-                if not self.fire("custom/allegiance", "starve", {"member": m}, f"starve-{m.split('/')[1]}"):
+                hungry = facts.get((m, "starving"))  # a second hungry night
+                if not hungry and not self.fire("custom/allegiance", "starve", {"member": m}, f"starve-{m.split('/')[1]}"):
                     sys.exit(f"{m} could not starve")
-                belongs = any(v == [m] for (s, p), v in self.snap().items() if p == "holder")
-                if belongs:
+                after = self.snap()
+                holds = sorted(after[(s, "of")][0] for (s, p), v in after.items() if p == "holder" and v == [m])
+                spared = next((x for x in holds if x.startswith("captain/")), None)
+                if spared:
+                    self.say(f"    {m} goes hungry, but stays: {spared} was spared, and it holds to that")
+                elif holds:
                     self.say(f"    {m} goes hungry, but stays: it was told something at the Library and belongs")
+                elif after.get(("captain/tally", "beaten")):
+                    self.say(f"    {m} goes hungry, but stays: there's no Tally's to go back to")
                 elif self.fire("custom/allegiance", "desert", {"member": m, "crew": "crew/hill"}, f"desert-{m.split('/')[1]}"):
                     self.say(f"    {m} goes hungry, grabs what it can and vanishes in the night, back to Tally's")
                 else:
@@ -761,6 +847,11 @@ def main():
     print(r.stdout.rstrip() + r.stderr.rstrip())
     if r.returncode != 0:
         never.append(("engine/planner.mjs", "canonical"))
+    print("\n== The start logs: the spine cut at every beat (engine/starts.mjs)")
+    r = run(["node", os.path.join(HERE, "engine", "starts.mjs")], check=False)
+    print(r.stdout.rstrip() + r.stderr.rstrip())
+    if r.returncode != 0:
+        never.append(("engine/starts.mjs", "starts"))
     print("\n== The world inspector (out/inspector/)")
     print(run([sys.executable, os.path.join(HERE, "engine", "inspector.py")]).stdout.rstrip())
     shutil.rmtree(build)

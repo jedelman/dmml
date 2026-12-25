@@ -1,0 +1,11 @@
+commit ring
+  declare relation state
+  declare relation rung
+  declare relation due
+  mercy/bell `state` rung
+  mercy/bell `rung` status/yes
+  feast/supper `due` status/yes
+  consumes
+    fact local:239-cast-bell.dmml#fnv1a64:56152d8e392a3301
+      mercy/bell . state
+

@@ -1,0 +1,4 @@
+commit kindle
+  declare relation kindled
+  place/barrows `kindled` status/yes
+

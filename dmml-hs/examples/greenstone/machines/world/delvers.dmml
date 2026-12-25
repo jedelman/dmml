@@ -1,0 +1,13 @@
+machine folk/delvers
+  states
+    apart
+    met
+
+  transition meet(who)
+    apart -> met
+    guard self `at` place/delvings
+    guard $who `at` place/delvings
+    retract apart
+    assert met
+    assert self `metBy` $who
+    retract self `keepsApart` status/yes

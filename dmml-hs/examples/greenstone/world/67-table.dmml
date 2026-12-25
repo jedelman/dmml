@@ -1,0 +1,193 @@
+commit table
+  tool/blade . name = "the porter's blade"
+  tool/blade `heldBy` npc/wend
+  tool/blade `source` source/game
+  tool/lid . name = "Tamsin's pot lid"
+  tool/lid `heldBy` npc/wend
+  tool/lid `source` source/game
+  tool/sling . name = "a sling"
+  tool/sling `heldBy` squirrel/red1
+  tool/sling `source` source/design
+
+  place/library `hearth` status/yes
+  place/fields `hearth` status/yes
+  place/lammas `hearth` status/yes
+  place/coppice `hearth` status/yes
+  place/hillfoot `hearth` status/yes
+  place/carr `hearth` status/yes
+  place/delvings `hearth` status/yes
+  place/barrows `hearth` status/yes
+  place/springhead `hearth` status/yes
+  place/library `kindled` status/yes
+  custom/kindling . text = "The Library's hearth is the design's. Which other places have one is proposed."
+  custom/kindling `source` source/proposed
+
+  piece/gnaw . name = "Mercy's Crown"
+  piece/gnaw . text = "The top of the bell, where she hung. Still warm, somehow."
+  piece/gnaw `source` source/game
+  piece/buzzard . name = "Mercy's Canons"
+  piece/buzzard . text = "The loops she was hung by. They have held her up for three hundred winters."
+  piece/buzzard `source` source/game
+  piece/brackwater . name = "Mercy's Shoulder"
+  piece/brackwater . text = "Her shoulder. The bellfounders say a bell's voice lives here."
+  piece/brackwater `source` source/game
+  piece/oldsmoke . name = "Mercy's Waist"
+  piece/oldsmoke . text = "Her waist. Somebeast has scratched a tally into it: four strokes and a bar, four strokes and a bar."
+  piece/oldsmoke `source` source/game
+  piece/ninefold . name = "Mercy's Sound-Bow"
+  piece/ninefold . text = "The thick ring where the clapper struck. It hums if you breathe on it."
+  piece/ninefold `source` source/game
+  piece/stillwater . name = "Mercy's Lip"
+  piece/stillwater . text = "Her lip, the last edge before the air."
+  piece/stillwater `source` source/game
+  piece/ratking . name = "Mercy's Clapper"
+  piece/ratking . text = "The tongue that struck her. Without it she could only be looked at."
+  piece/ratking `source` source/game
+  piece/hollowhorn . name = "Mercy's Inscription"
+  piece/hollowhorn . text = "The band of letters round her middle: I CALL ALL TO SUPPER AND ALL TO SLEEP."
+  piece/hollowhorn `source` source/game
+
+  captain/buzzard . name = "the Buzzard"
+  captain/ninefold . name = "Ninefold"
+  captain/ratking . name = "the Rat King"
+  captain/stillwater . name = "Stillwater"
+  captain/brackwater . name = "Brackwater"
+  captain/hollowhorn . name = "Hollowhorn"
+  captain/oldsmoke . name = "Old Smoke"
+  captain/gnaw `motive` motive/hunger
+  captain/buzzard `motive` motive/opportunism
+  captain/ninefold `motive` motive/dominance
+  captain/ratking `motive` motive/conformity
+  captain/stillwater `motive` motive/antisocial
+  captain/brackwater `motive` motive/kin
+  captain/hollowhorn `motive` motive/hunger
+  captain/oldsmoke `motive` motive/revenge
+  captain/chatterjack `motive` motive/plunder
+  captain/chatterjack `state` standing
+  captain/chatterjack `bossedBy` captain/tally
+  captain/tally :: a kind/beast
+  captain/tally . name = "Tally"
+  captain/tally `source` source/game
+  captain/tally `state` standing
+  book/ledger :: a kind/book
+  book/ledger . name = "Tally's ledger"
+  book/ledger `source` source/design
+  book/ledger `keptBy` captain/chatterjack
+  book/ledger `heldBy` captain/chatterjack
+
+  food/pasty `answers` motive/hunger
+  food/broth `answers` motive/hunger
+  food/crumble `answers` motive/hunger
+  food/cordial `answers` motive/opportunism
+  gift/rushes :: a kind/gift
+  gift/rushes . name = "a bundle of rushes"
+  gift/rushes . text = "The Carr folk bear rushes in to strew the Library floor."
+  gift/rushes `source` source/proposed
+  gift/rushes `heldBy` folk/carr
+  gift/rushes `answers` motive/kin
+  custom/sparing . text = "A captain is turned by what answers his own motive, not the one that draws his crew. That food answers hunger, that the Rat King is untied and comes home, and that Brackwater is kin are the design's. That cordial answers the Buzzard and rushes answer Brackwater is proposed. The design gives nothing that answers dominance, anti-sociality, revenge or plunder."
+  custom/sparing `source` source/proposed
+
+  folk/hedge :: a kind/folk
+  folk/hedge . name = "the Hedge folk"
+  folk/hedge `at` place/hedge
+  folk/hedge `kin` people/hedge
+  folk/hedge `leans` pole/home
+  folk/hedge `source` source/design
+  folk/carr :: a kind/folk
+  folk/carr . name = "the Carr folk"
+  folk/carr `at` place/carr
+  folk/carr `kin` people/carr
+  folk/carr `leans` pole/home
+  folk/carr `source` source/design
+  folk/hares :: a kind/folk
+  folk/hares . name = "the Hares of the downs"
+  folk/hares `at` place/fields
+  folk/hares `kin` people/hares
+  folk/hares `leans` pole/home
+  folk/hares `source` source/design
+  folk/hares `state` apart
+  folk/hares `keepsApart` status/yes
+  folk/sleepers :: a kind/folk
+  folk/sleepers . name = "the Sleepers"
+  folk/sleepers `at` place/coppice
+  folk/sleepers `kin` people/sleepers
+  folk/sleepers `leans` pole/home
+  folk/sleepers `source` source/design
+  folk/sleepers `state` apart
+  folk/sleepers `keepsApart` status/yes
+  folk/delvers :: a kind/folk
+  folk/delvers . name = "the Delvers"
+  folk/delvers `at` place/delvings
+  folk/delvers `kin` people/delvers
+  folk/delvers `leans` pole/home
+  folk/delvers `source` source/design
+  folk/delvers `state` apart
+  folk/delvers `keepsApart` status/yes
+  squirrel/red1 `leans` pole/home
+  season/spring `wakes` folk/sleepers
+  season/summer `wakes` folk/sleepers
+  season/autumn `wakes` folk/sleepers
+
+  book/recipes :: a kind/book
+  book/recipes . name = "The Library's book of recipes"
+  book/recipes `source` source/proposed
+  book/recipes `at` place/library
+  recipe/chestnutpasty :: a kind/recipe
+  recipe/chestnutpasty . name = "chestnut and mushroom pasty"
+  recipe/chestnutpasty `betters` food/pasty
+  recipe/chestnutpasty `heldBy` folk/sleepers
+  recipe/chestnutpasty . text = "Short pastry, a thumb's depth of filling, steaming when it's cut."
+  recipe/chestnutpasty `source` source/game
+  recipe/nettlepasty :: a kind/recipe
+  recipe/nettlepasty . name = "nettle pasty"
+  recipe/nettlepasty `betters` food/pasty
+  recipe/nettlepasty `heldBy` folk/hares
+  recipe/nettlepasty `season` season/spring
+  recipe/nettlepasty `source` source/proposed
+  recipe/watercressbroth :: a kind/recipe
+  recipe/watercressbroth . name = "watercress and barley broth"
+  recipe/watercressbroth `betters` food/broth
+  recipe/watercressbroth `heldBy` book/recipes
+  recipe/watercressbroth . text = "Green as a May ditch and twice as good for you."
+  recipe/watercressbroth `source` source/game
+  recipe/kingfisherbroth :: a kind/recipe
+  recipe/kingfisherbroth . name = "broth with kingfisher cordial"
+  recipe/kingfisherbroth `betters` food/broth
+  recipe/kingfisherbroth `heldBy` folk/carr
+  recipe/kingfisherbroth `source` source/proposed
+  recipe/bramblecrumble :: a kind/recipe
+  recipe/bramblecrumble . name = "bramble and apple crumble"
+  recipe/bramblecrumble `betters` food/crumble
+  recipe/bramblecrumble `heldBy` book/recipes
+  recipe/bramblecrumble `season` season/autumn
+  recipe/bramblecrumble . text = "The blackberries came off the fox's hedges, which seems only fair."
+  recipe/bramblecrumble `source` source/game
+  recipe/embercrumble :: a kind/recipe
+  recipe/embercrumble . name = "crumble with ember cordial"
+  recipe/embercrumble `betters` food/crumble
+  recipe/embercrumble `heldBy` folk/delvers
+  recipe/embercrumble `source` source/proposed
+  recipe/sloecordial :: a kind/recipe
+  recipe/sloecordial . name = "sloe cordial"
+  recipe/sloecordial `betters` food/cordial
+  recipe/sloecordial `heldBy` folk/hedge
+  recipe/sloecordial `season` season/autumn
+  recipe/sloecordial `source` source/design
+  recipe/elderflowercordial :: a kind/recipe
+  recipe/elderflowercordial . name = "elderflower cordial"
+  recipe/elderflowercordial `betters` food/cordial
+  recipe/elderflowercordial `heldBy` book/recipes
+  recipe/elderflowercordial `season` season/summer
+  recipe/elderflowercordial `source` source/proposed
+
+  food/grain :: a kind/food
+  food/grain . name = "the grain"
+  food/grain . text = "At Mercy's supper the crews bring the grain, and ask nothing back."
+  food/grain `isFood` status/yes
+  food/grain `heldBy` captain/tally
+  food/grain `source` source/design
+  feast/supper :: a kind/feast
+  feast/supper . name = "Mercy's supper"
+  feast/supper . text = "At Greenstone somebeast rang Mercy for supper, and everybeast came. Even the rats came. Nobeast counted the plates."
+  feast/supper `source` source/game

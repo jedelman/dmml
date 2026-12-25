@@ -1,0 +1,7 @@
+commit take
+  declare relation heldBy
+  food/crumble `heldBy` player/page
+  consumes
+    fact local:008-world-actors.dmml#fnv1a64:8672827ffce58b1e
+      food/crumble . at = place/library
+

@@ -1,0 +1,11 @@
+commit turnAutumn
+  declare relation state
+  declare relation season
+  sky/greenstone `state` autumn
+  sky/greenstone `season` season/autumn
+  consumes
+    fact local:140-turnSummer-greenstone.dmml#fnv1a64:7733a1fac93894cf
+      sky/greenstone . state
+    fact local:140-turnSummer-greenstone.dmml#fnv1a64:7733a1fac93894cf
+      sky/greenstone . season = season/summer
+

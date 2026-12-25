@@ -1,0 +1,11 @@
+commit comeAlso
+  declare relation leans
+  declare relation at
+  member/pollard2 `leans` pole/common
+  member/pollard2 `at` place/library
+  consumes
+    fact local:190-goHome-pollard2.dmml#fnv1a64:b0a4512e5ce62bf6
+      member/pollard2 . leans = pole/home
+    fact local:190-goHome-pollard2.dmml#fnv1a64:b0a4512e5ce62bf6
+      member/pollard2 . at = place/pollard
+

@@ -1,0 +1,17 @@
+machine captain/tally
+  states
+    standing
+    beaten
+
+  transition beaten(who, place)
+    standing -> beaten
+    guard captain/chatterjack `beaten` status/yes
+    guard mercy/bell `whole` status/yes
+    guard self `at` $place
+    guard $who `at` $place
+    retract standing
+    assert beaten
+    assert self `beaten` status/yes
+    assert self `beatenBy` $who
+    retract food/grain `heldBy` self
+    assert food/grain `at` $place

@@ -177,3 +177,8 @@ machine custom/allegiance
     assert $member `leans` pole/home
     assert $member `at` $place
     assert $member `leftCrew` $crew
+
+  transition forget(member, last, before)
+    guard $member `leftCrew` $last
+    guard $member `leftCrew` $before
+    retract $member `leftCrew` $before

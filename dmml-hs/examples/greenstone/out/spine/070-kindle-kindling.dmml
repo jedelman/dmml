@@ -1,0 +1,4 @@
+commit kindle
+  declare relation kindled
+  place/coppice `kindled` status/yes
+

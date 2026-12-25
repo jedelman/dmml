@@ -1,0 +1,63 @@
+machine custom/sparing
+  states
+    kept
+
+  transition spare(who, captain, place)
+    guard $captain `beaten` status/yes
+    guard $captain `at` $place
+    guard $who `at` $place
+    guard not $captain `sparedBy` $who
+    assert $captain `sparedBy` $who
+
+  transition turn(who, captain, motive, gift, place)
+    guard $captain `sparedBy` $who
+    guard $captain `motive` $motive
+    guard $gift `answers` $motive
+    guard $gift `heldBy` $who
+    guard $captain `at` $place
+    guard $who `at` $place
+    guard not $captain `follows` $who
+    retract $gift `heldBy` $who
+    retract $captain `at` $place
+    assert $gift `heldBy` $captain
+    assert $captain `follows` $who
+    assert $captain `at` place/library
+
+  transition untie(who, captain, motive, crew, place)
+    guard $captain `sparedBy` $who
+    guard $captain `motive` $motive
+    guard $motive `followsCrowd` status/yes
+    guard $crew `bossedBy` $captain
+    guard $captain `at` $place
+    guard $who `at` $place
+    guard not $captain `follows` $who
+    retract $captain `at` $place
+    assert $captain `follows` $who
+    assert $captain `at` place/library
+    assert $captain `leftCrew` $crew
+
+  transition heed(member, crew, captain, motive, who, place, known)
+    guard $captain `sparedBy` $who
+    guard $crew `bossedBy` $captain
+    guard $captain `anchors` $motive
+    guard $member `motive` $motive
+    guard $member `memberOf` $crew
+    guard $crew `at` $place
+    guard $who `at` $place
+    guard not $known `holder` $member
+    assert $known `holder` $member
+    assert $known `of` $captain
+
+  transition heedAlso(member, crew, captain, motive, who, place, known)
+    guard $captain `sparedBy` $who
+    guard $crew `bossedBy` $captain
+    guard $captain `anchors` $motive
+    guard $member `motive` $motive
+    guard $member `leftCrew` $crew
+    guard $member `leans` pole/common
+    guard $member `at` $place
+    guard $who `at` $place
+    guard not $known `holder` $member
+    assert $known `holder` $member
+    assert $known `of` $captain
+    assert $known `from` $who

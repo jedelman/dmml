@@ -1,0 +1,6 @@
+commit heed
+  declare relation holder
+  declare relation of
+  know/culvert1/captain/ratking `holder` member/culvert1
+  know/culvert1/captain/ratking `of` captain/ratking
+

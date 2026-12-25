@@ -1,7 +1,8 @@
 # A fall, told. Wick sees the page fall at the mill. The story goes home
 # with Wick and passes from beast to beast. Only those who hold it answer
 # it. The acorn that falls with the page sprouts in spring; a fall with an
-# empty satchel plants nothing.
+# empty satchel plants nothing. After the second fall the page wakes at the
+# Library's hearth: only a kindled hearth will do, and a fall wakes it once.
 leg setting out, in autumn
 go page place/mill
 go wick place/mill
@@ -25,7 +26,9 @@ fire satchel spendLast
 go page place/mill
 fall page gnaw demand/parry event/fall2
 refuse satchel drop acorn=acorn/mill2 place=place/mill
-go page place/library
+refuse custom/waking wake who=page here=place/mill place=place/lammas event=event/fall2
+fire custom/waking wake who=page here=place/mill place=place/library event=event/fall2
+refuse custom/waking wake who=page here=place/library place=place/library event=event/fall2
 leg winter
 fire sky turnWinter
 refuse acorn/mill1 sprout

@@ -1,0 +1,13 @@
+commit turn
+  declare relation heldBy
+  declare relation follows
+  declare relation at
+  food/cordial `heldBy` captain/buzzard
+  captain/buzzard `follows` player/page
+  captain/buzzard `at` place/library
+  consumes
+    fact local:016-take-page.dmml#fnv1a64:99c6b059800e4e23
+      food/cordial . heldBy = player/page
+    fact local:006-world-design.dmml#fnv1a64:f909324434038486
+      captain/buzzard . at = place/ashbridge
+
