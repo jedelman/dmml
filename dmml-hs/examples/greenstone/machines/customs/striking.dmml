@@ -1,0 +1,17 @@
+machine custom/striking
+  states
+    kept
+
+  transition strike(who, beast, place)
+    guard $who `at` $place
+    guard not $who `hasStruck` status/yes
+    assert $who `hasStruck` status/yes
+    assert $who `struckFirst` $beast
+
+  transition unstruck(who, bell)
+    guard $bell `rung` status/yes
+    guard captain/tally `beaten` status/yes
+    guard $who `at` place/library
+    guard not $who `hasStruck` status/yes
+    guard not $who `struckNobeast` status/yes
+    assert $who `struckNobeast` status/yes

@@ -144,5 +144,9 @@ defeat page tally
 go page place/library
 fire custom/giving shelve who=page book=book/ledger
 leg Mercy rung, and everybeast home
+refuse custom/striking unstruck who=page bell=bell
 fire bell ring who=page
 supper
+leg She never struck anybeast, and it's remembered
+fire custom/striking unstruck who=page bell=bell
+refuse custom/striking unstruck who=page bell=bell

@@ -137,6 +137,10 @@ commit table
 
   custom/lulling . text = "She rings twice: once for supper, and once after. The second is one stroke, and low. Once it has sounded, nobeast gets up again."
   custom/lulling `source` source/design
+  custom/feeding . text = "What's wild is hungry too. Fed from a paw, it has no more quarrel with her, and the bowl comes back clean."
+  custom/feeding `source` source/design
+  custom/striking . text = "The first blow she lands on anybeast is remembered. If there never is one, that is remembered when Mercy rings."
+  custom/striking `source` source/design
 
   book/recipes :: a kind/book
   book/recipes . name = "The Library's book of recipes"

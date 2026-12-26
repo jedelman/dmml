@@ -1,0 +1,7 @@
+commit bringBack
+  declare relation at
+  food/broth `at` place/library
+  consumes
+    fact local:014-feed-feeding.dmml#fnv1a64:41be40c988d8938f
+      food/broth . eatenBy = wild/fields0
+

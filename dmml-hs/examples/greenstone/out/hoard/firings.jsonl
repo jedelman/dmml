@@ -624,6 +624,10 @@
 {"machine": "fire/burning", "transition": "toAsh", "params": {}, "fired": false}
 {"machine": "fire/burning", "transition": "toEmbers", "params": {}, "fired": false}
 {"machine": "fire/burning", "transition": "toRedSky", "params": {}, "fired": false}
+{"machine": "custom/striking", "transition": "unstruck", "params": {"who": "player/page", "bell": "mercy/bell"}, "fired": false}
+{"machine": "fire/burning", "transition": "toAsh", "params": {}, "fired": false}
+{"machine": "fire/burning", "transition": "toEmbers", "params": {}, "fired": false}
+{"machine": "fire/burning", "transition": "toRedSky", "params": {}, "fired": false}
 {"machine": "mercy/bell", "transition": "ring", "params": {"who": "player/page"}, "fired": true}
 {"machine": "fire/burning", "transition": "toAsh", "params": {}, "fired": false}
 {"machine": "fire/burning", "transition": "toEmbers", "params": {}, "fired": false}
@@ -668,6 +672,14 @@
 {"machine": "custom/supper", "transition": "sit", "params": {"captain": "captain/stillwater"}, "fired": true}
 {"machine": "custom/supper", "transition": "sit", "params": {"captain": "captain/tally"}, "fired": true}
 {"machine": "custom/supper", "transition": "open", "params": {"book": "book/ledger"}, "fired": true}
+{"machine": "fire/burning", "transition": "toAsh", "params": {}, "fired": false}
+{"machine": "fire/burning", "transition": "toEmbers", "params": {}, "fired": false}
+{"machine": "fire/burning", "transition": "toRedSky", "params": {}, "fired": false}
+{"machine": "custom/striking", "transition": "unstruck", "params": {"who": "player/page", "bell": "mercy/bell"}, "fired": true}
+{"machine": "fire/burning", "transition": "toAsh", "params": {}, "fired": false}
+{"machine": "fire/burning", "transition": "toEmbers", "params": {}, "fired": false}
+{"machine": "fire/burning", "transition": "toRedSky", "params": {}, "fired": false}
+{"machine": "custom/striking", "transition": "unstruck", "params": {"who": "player/page", "bell": "mercy/bell"}, "fired": false}
 {"machine": "fire/burning", "transition": "toAsh", "params": {}, "fired": false}
 {"machine": "fire/burning", "transition": "toEmbers", "params": {}, "fired": false}
 {"machine": "fire/burning", "transition": "toRedSky", "params": {}, "fired": false}

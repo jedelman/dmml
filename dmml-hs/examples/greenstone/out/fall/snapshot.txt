@@ -33,6 +33,8 @@ Declared predicates:
   relation effectSubject
   relation effectValueKind
   relation effectValueText
+  relation fedAt
+  relation fedBy
   relation fellFrom
   relation follows
   relation followsCrowd
@@ -49,6 +51,7 @@ Declared predicates:
   relation hasGuard
   relation hasHop
   relation hasState
+  relation hasStruck
   relation hasTransition
   relation hearth
   relation heldBy
@@ -108,6 +111,8 @@ Declared predicates:
   relation starving
   relation state
   relation stateName
+  relation struckFirst
+  relation struckNobeast
   relation takesBribes
   attribute tell
   relation tells
@@ -374,12 +379,16 @@ Facts:
   crew/pollard . bossedBy = captain/brackwater
   crew/pollard . name = "the pollard crew"
   crew/pollard . source = source/proposed
+  custom/feeding . source = source/design
+  custom/feeding . text = "What's wild is hungry too. Fed from a paw, it has no more quarrel with her, and the bowl comes back clean."
   custom/kindling . source = source/proposed
   custom/kindling . text = "The Library's hearth is the design's. Which other places have one is proposed."
   custom/lulling . source = source/design
   custom/lulling . text = "She rings twice: once for supper, and once after. The second is one stroke, and low. Once it has sounded, nobeast gets up again."
   custom/sparing . source = source/proposed
   custom/sparing . text = "A captain is turned by what answers his own motive, not the one that draws his crew. That food answers hunger, that the Rat King is untied and comes home, and that Brackwater is kin are the design's. That cordial answers the Buzzard and rushes answer Brackwater is proposed. The design gives nothing that answers dominance, anti-sociality, revenge or plunder."
+  custom/striking . source = source/design
+  custom/striking . text = "The first blow she lands on anybeast is remembered. If there never is one, that is remembered when Mercy rings."
   detail/chalkfigure . a = kind/detail
   detail/chalkfigure . at = place/fields
   detail/chalkfigure . layer = 0

@@ -201,6 +201,7 @@
     page goes to place/library (4 ways)
     custom/giving shelve fires
   Mercy rung, and everybeast home
+    custom/striking unstruck is refused, as it should be
     mercy/bell ring fires
     crew/hill brings the grain to the table, and asks nothing back
     member/bridge1 leaves crew/hill and comes to the table
@@ -242,5 +243,8 @@
     captain/stillwater sits down to the table
     captain/tally sits down to the table
     everybeast reads Tally's ledger
+  She never struck anybeast, and it's remembered
+    custom/striking unstruck fires
+    custom/striking unstruck is refused, as it should be
   sweep: DMML refused all 122 revelations the runner thought couldn't fire
   0 commits of spawned machine facts are in the walk but not copied here (see snapshot.txt)

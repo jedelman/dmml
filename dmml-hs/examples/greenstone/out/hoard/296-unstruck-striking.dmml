@@ -1,0 +1,4 @@
+commit unstruck
+  declare relation struckNobeast
+  player/page `struckNobeast` status/yes
+

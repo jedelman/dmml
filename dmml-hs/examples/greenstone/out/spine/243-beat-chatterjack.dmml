@@ -8,8 +8,8 @@ commit beat
   captain/chatterjack `beatenBy` player/page
   book/ledger `at` place/granary
   consumes
-    fact local:009-world-table.dmml#fnv1a64:5e8a83c1974c42aa
+    fact local:009-world-table.dmml#fnv1a64:a984d2034795c294
       captain/chatterjack . state
-    fact local:009-world-table.dmml#fnv1a64:5e8a83c1974c42aa
+    fact local:009-world-table.dmml#fnv1a64:a984d2034795c294
       book/ledger . heldBy = captain/chatterjack
 

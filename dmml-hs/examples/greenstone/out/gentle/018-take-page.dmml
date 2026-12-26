@@ -1,0 +1,7 @@
+commit take
+  declare relation heldBy
+  food/broth `heldBy` player/page
+  consumes
+    fact local:016-bringBack-feeding.dmml#fnv1a64:5081feca4b69835b
+      food/broth . at = place/library
+

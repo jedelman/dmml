@@ -88,6 +88,11 @@ commit mints
   declare relation metBy
   declare relation keepsApart
   declare relation wakes
+  declare relation fedBy
+  declare relation fedAt
+  declare relation hasStruck
+  declare relation struckFirst
+  declare relation struckNobeast
   declare attribute glyphs
   declare attribute cell
   declare attribute row

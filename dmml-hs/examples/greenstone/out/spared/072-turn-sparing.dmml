@@ -6,7 +6,7 @@ commit turn
   captain/brackwater `follows` player/page
   captain/brackwater `at` place/library
   consumes
-    fact local:062-give-giving.dmml#fnv1a64:2ff8866e1ea89a0b
+    fact local:062-give-giving.dmml#fnv1a64:982f952911d25fbe
       gift/rushes . heldBy = player/page
     fact local:006-world-design.dmml#fnv1a64:f909324434038486
       captain/brackwater . at = place/pollard

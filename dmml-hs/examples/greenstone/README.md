@@ -108,6 +108,9 @@ or falls; which transition to try), never facts:
   North Fields. On the spine the siege burns nothing. Same rules, another fire.
   On Tithe Hill it feeds the Buzzard's drifters, whom the larder can't keep: they
   go back to Tally's, and come to the supper when Mercy rings.
+  In this one the page never strikes anybeast. A captain who's `beaten` has only
+  sat down, and nothing says how. So when Mercy has rung, `custom/striking`
+  fires `unstruck`; it had been refused before.
 - **parley** (world seed 25067) watches before it acts. At the mill it lures
   three hungry members of Gnaw's crew to the Library's table with Tamsin's
   meals; intimidating his bully is refused while Gnaw stands there. On Tithe
@@ -123,6 +126,11 @@ or falls; which transition to try), never facts:
   turned by it. It's his then: Gnaw, at the mill, can't be offered it.
   On the way up a bowl of broth goes to the Rat King's third, who does what the
   others do but is hungry too (`lureAlso`), and the other two go after it.
+- **gentle** feeds what isn't in any crew. A wild beast is named by where it's
+  met, and nothing about it is in the world until the page holds a dish out to
+  it. It's fed once, the bowl comes back to Tamsin's table, and the same bowl
+  goes out again to somebeast else. Then the page strikes a blow. The first is
+  remembered, and whom it fell on, and there's never a second.
 - **fall** is the social one.
   - Wick sees the page fall to Gnaw at the mill for lack of a parry, and the
     satchel drops an acorn.
@@ -214,6 +222,11 @@ edge, embers burn the east hedge road, and red sky opens the Granary.
   - `prowl`: the crews walk by road only, never a gap the commons cut and never
     into the Library.
   Fuel and the two crews are in `world/65-fire.dmml`.
+- `custom/feeding` and `custom/striking` (Jason, 2026-12-26: "let's feed the
+  wild beasts too! A pacifier playthrough should be an achievement"). `feed`
+  gives a dish to a beast that's in no crew, and `bringBack` returns the bowl to
+  the Library. `strike` remembers the first blow the page lands and whom it was
+  on; `unstruck` remembers, once Mercy has rung, that there never was one.
 - `custom/allegiance`: the beasts of the crews, seeded (`world/70-seeded.dmml`,
   written by the explorer's generator from world seed 25067). All nine captains
   are axes (Jason, 2026-12-02): Gnaw hunger, Chatterjack plunder, the Rat King
@@ -274,7 +287,7 @@ the architecture, how it's held honest, findings and what's open. In short:
   machines live in its world as facts, as they do in dmml-hs.
 - **`engine/semantics.py`** runs 13 cases, one core DMML rule each, with dmml-hs
   as the oracle.
-- **`engine/conformance.mjs`** replays every firing of every trail (3,267) and
+- **`engine/conformance.mjs`** replays every firing of every trail (3,533) and
   every semantics case in the JavaScript runtime. It requires the same outcome,
   the same refusal reason, and the same world at the end, machine facts
   included.
@@ -316,8 +329,8 @@ Then it walks each trail:
    The runner reads the guards to know which revelations to try. DMML evaluates
    every one it fires; if DMML refuses one the runner expected, the run stops.
 3. At the end of each trail, DMML is asked about every revelation the runner
-   thinks still can't fire, and must refuse each one. 985 such refusals were
-   confirmed across the seven trails, so the runner's reading and DMML's can't
+   thinks still can't fire, and must refuse each one. 1,138 such refusals were
+   confirmed across the eight trails, so the runner's reading and DMML's can't
    silently drift apart.
 4. It runs `check-citations`, `render-snapshot` and the depth check on the end
    state.
@@ -364,7 +377,7 @@ walk log, DMML's end-state snapshot and the depth report. Each spawned acorn
 also writes 54 commits of machine facts. Those are left out of `out/` to keep
 it readable, but they're in the snapshot.
 
-The run makes 3,267 `fire-transition` calls and takes a few minutes.
+The run makes 3,533 `fire-transition` calls and takes a few minutes.
 
 **Results:**
 - **spine:**

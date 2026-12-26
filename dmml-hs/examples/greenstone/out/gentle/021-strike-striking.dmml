@@ -1,0 +1,6 @@
+commit strike
+  declare relation hasStruck
+  declare relation struckFirst
+  player/page `hasStruck` status/yes
+  player/page `struckFirst` wild/hedge0
+
