@@ -1,0 +1,4 @@
+commit starve
+  declare relation starving
+  member/culvert3 `starving` status/yes
+

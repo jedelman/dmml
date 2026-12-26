@@ -1,0 +1,4 @@
+commit starve
+  declare relation starving
+  member/bridge1 `starving` status/yes
+

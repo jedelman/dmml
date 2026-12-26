@@ -1,0 +1,20 @@
+machine custom/feeding
+  states
+    kept
+
+  transition feed(who, beast, food, place)
+    guard $who `at` $place
+    guard $food `heldBy` $who
+    guard $food `isFood` status/yes
+    guard not $beast `fedBy` $who
+    retract $food `heldBy` $who
+    assert $food `eatenBy` $beast
+    assert $beast `fedBy` $who
+    assert $beast `fedAt` $place
+
+  transition bringBack(who, beast, food)
+    guard $beast `fedBy` $who
+    guard $food `eatenBy` $beast
+    guard $food `isFood` status/yes
+    retract $food `eatenBy` $beast
+    assert $food `at` place/library

@@ -23,7 +23,9 @@
     page goes to place/mill
     page falls to captain/gnaw at place/mill (event/fall2, lacked demand/parry)
     satchel/page drop is refused, as it should be
-    page goes to place/library
+    custom/waking wake is refused, as it should be
+    custom/waking wake fires
+    custom/waking wake is refused, as it should be
   winter
     sky/greenstone turnWinter fires
     acorn/mill1 sprout is refused, as it should be

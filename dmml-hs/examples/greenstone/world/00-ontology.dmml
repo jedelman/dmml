@@ -23,6 +23,7 @@ commit mints
   declare relation takesBribes
   declare relation robs
   declare relation homeOf
+  declare relation houses
   declare relation isFood
   declare relation eatenBy
   declare relation sated
@@ -71,6 +72,27 @@ commit mints
   declare relation reachedThree
   declare relation reachedEight
   declare relation whole
+  declare relation hearth
+  declare relation kindled
+  declare relation wokeAt
+  declare relation sparedBy
+  declare relation answers
+  declare relation rung
+  declare relation calledToSleep
+  declare relation lulledBy
+  declare relation calledBy
+  declare relation broughtBy
+  declare relation readBy
+  declare relation keptBy
+  declare relation betters
+  declare relation metBy
+  declare relation keepsApart
+  declare relation wakes
+  declare relation fedBy
+  declare relation fedAt
+  declare relation hasStruck
+  declare relation struckFirst
+  declare relation struckNobeast
   declare attribute glyphs
   declare attribute cell
   declare attribute row

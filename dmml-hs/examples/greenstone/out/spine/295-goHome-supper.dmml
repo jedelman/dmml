@@ -1,0 +1,7 @@
+commit goHome
+  declare relation at
+  folk/carr `at` place/carr
+  consumes
+    fact local:272-comeAlso-carr.dmml#fnv1a64:661dc0675e9365fd
+      folk/carr . at = place/library
+

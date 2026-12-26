@@ -16,7 +16,16 @@
 // Usage (from examples/greenstone): node engine/harness.mjs [--seeds 400] [--quiet 100] [--from 1]
 import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { join } from "node:path";
-import { Walk, Stop, HERE, LOCKED } from "./planner.mjs";
+import { dirname } from "node:path";
+import { fileURLToPath } from "node:url";
+import { Walk, Stop } from "./planner.mjs";
+
+const HERE = dirname(dirname(fileURLToPath(import.meta.url)));
+// Every locked machine, from its file, for the coverage count (a seal's two ends count as one).
+const LOCKED = readdirSync(join(HERE, "machines")).sort().flatMap((d) => readdirSync(join(HERE, "machines", d)).filter((f) => f.endsWith(".dmml")).sort().map((f) => {
+  const text = readFileSync(join(HERE, "machines", d, f), "utf8");
+  return { node: text.split("\n")[0].split(/\s+/)[1], file: join("machines", d, f), transitions: [...text.matchAll(/^  transition (\w+)\(/gm)].map((m) => [m[1]]) };
+}));
 import { spine, GS } from "../reference/explorer.mjs";
 
 const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? Number(process.argv[i + 1]) : d; };
@@ -36,7 +45,7 @@ function reference(seed) {
 // would hold).
 function seededWorld(seed) {
   const N = (v) => ({ node: v }), S = (v) => ({ str: v });
-  const keep = deployed.world.facts.filter(([s, p]) => !s.startsWith("member/") && !/^food\/stew\d+$/.test(s) && !(s === "world/greenstone" && (p === "seed" || p === "seededBy")));
+  const keep = deployed.world.facts.filter(([s, p]) => !s.startsWith("member/") && (p === "answers" || !/^food\/stew\d+$/.test(s)) && !(s === "world/greenstone" && (p === "seed" || p === "seededBy")));
   const seeded = deployed.world.facts.filter((f) => !keep.includes(f));
   const by = deployed.world.facts.find(([s, p]) => s === "world/greenstone" && p === "seededBy")[2];
   const add = [["world/greenstone", "seed", S(String(seed))], ["world/greenstone", "seededBy", by]];
@@ -51,6 +60,7 @@ function seededWorld(seed) {
   for (let i = 1; i <= GS.larder(seed); i++) {
     const s = `food/stew${i}`;
     add.push([s, "a", N("kind/food")], [s, "name", S("a bowl of stew from the Library's larder")], [s, "at", N("place/library")], [s, "isFood", N("status/yes")]);
+    if (i > 1) keep.push([s, "answers", N("motive/hunger")]); // whose hunger a bowl answers is the table's to say, not the seed's (world/67-table.dmml)
   }
   return { world: { facts: [...keep, ...add] }, machines: deployed.machines, seeded, add };
 }

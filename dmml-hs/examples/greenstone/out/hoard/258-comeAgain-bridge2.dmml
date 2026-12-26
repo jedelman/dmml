@@ -1,0 +1,15 @@
+commit comeAgain
+  declare relation leans
+  declare relation at
+  declare relation leftCrew
+  member/bridge2 `leans` pole/common
+  member/bridge2 `at` place/library
+  member/bridge2 `leftCrew` crew/hill
+  consumes
+    fact local:106-desert-bridge2.dmml#fnv1a64:c9f3c0bb437ffa1b
+      member/bridge2 . memberOf = crew/hill
+    fact local:106-desert-bridge2.dmml#fnv1a64:c9f3c0bb437ffa1b
+      member/bridge2 . leans = pole/tally
+    fact local:097-lure-bridge2.dmml#fnv1a64:a334d2091a5d25f0
+      member/bridge2 . leftCrew = crew/hill
+

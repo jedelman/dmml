@@ -1,0 +1,11 @@
+commit desert
+  declare relation leans
+  declare relation memberOf
+  member/bridge3 `leans` pole/tally
+  member/bridge3 `memberOf` crew/hill
+  consumes
+    fact local:099-lure-bridge3.dmml#fnv1a64:dee914a52c02c10a
+      member/bridge3 . at = place/library
+    fact local:099-lure-bridge3.dmml#fnv1a64:dee914a52c02c10a
+      member/bridge3 . leans = pole/common
+

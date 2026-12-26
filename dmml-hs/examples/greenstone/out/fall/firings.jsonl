@@ -70,7 +70,15 @@
 {"machine": "fire/burning", "transition": "toAsh", "params": {}, "fired": false}
 {"machine": "fire/burning", "transition": "toEmbers", "params": {}, "fired": false}
 {"machine": "fire/burning", "transition": "toRedSky", "params": {}, "fired": false}
-{"machine": "custom/walking", "transition": "walkBack", "params": {"who": "player/page", "here": "place/mill", "there": "place/library", "way": "way/library/mill"}, "fired": true}
+{"machine": "custom/waking", "transition": "wake", "params": {"who": "player/page", "here": "place/mill", "place": "place/lammas", "event": "event/fall2"}, "fired": false}
+{"machine": "fire/burning", "transition": "toAsh", "params": {}, "fired": false}
+{"machine": "fire/burning", "transition": "toEmbers", "params": {}, "fired": false}
+{"machine": "fire/burning", "transition": "toRedSky", "params": {}, "fired": false}
+{"machine": "custom/waking", "transition": "wake", "params": {"who": "player/page", "here": "place/mill", "place": "place/library", "event": "event/fall2"}, "fired": true}
+{"machine": "fire/burning", "transition": "toAsh", "params": {}, "fired": false}
+{"machine": "fire/burning", "transition": "toEmbers", "params": {}, "fired": false}
+{"machine": "fire/burning", "transition": "toRedSky", "params": {}, "fired": false}
+{"machine": "custom/waking", "transition": "wake", "params": {"who": "player/page", "here": "place/library", "place": "place/library", "event": "event/fall2"}, "fired": false}
 {"machine": "fire/burning", "transition": "toAsh", "params": {}, "fired": false}
 {"machine": "fire/burning", "transition": "toEmbers", "params": {}, "fired": false}
 {"machine": "fire/burning", "transition": "toRedSky", "params": {}, "fired": false}

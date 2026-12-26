@@ -1,0 +1,4 @@
+commit spare
+  declare relation sparedBy
+  captain/gnaw `sparedBy` player/page
+

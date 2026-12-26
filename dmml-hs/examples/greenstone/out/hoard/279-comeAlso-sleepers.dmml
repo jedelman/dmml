@@ -1,0 +1,11 @@
+commit comeAlso
+  declare relation leans
+  declare relation at
+  folk/sleepers `leans` pole/common
+  folk/sleepers `at` place/library
+  consumes
+    fact local:009-world-table.dmml#fnv1a64:a984d2034795c294
+      folk/sleepers . leans = pole/home
+    fact local:009-world-table.dmml#fnv1a64:a984d2034795c294
+      folk/sleepers . at = place/coppice
+

@@ -1,0 +1,11 @@
+commit give
+  declare relation heldBy
+  declare relation state
+  piece/hollowhorn `heldBy` npc/delve
+  mercy/bell `state` n4
+  consumes
+    fact local:142-take-page.dmml#fnv1a64:2a18368eafe2fd6b
+      piece/hollowhorn . heldBy = player/page
+    fact local:132-give-ratking.dmml#fnv1a64:082b68f9989f166c
+      mercy/bell . state
+

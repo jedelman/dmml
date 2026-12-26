@@ -1,0 +1,7 @@
+commit goHome
+  declare relation at
+  folk/hedge `at` place/hedge
+  consumes
+    fact local:275-comeAlso-hedge.dmml#fnv1a64:79dbd96f3d50aec8
+      folk/hedge . at = place/library
+

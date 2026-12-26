@@ -1,0 +1,7 @@
+commit walk
+  declare relation at
+  player/page `at` place/rookery
+  consumes
+    fact local:033-walk-page.dmml#fnv1a64:c00d30db2fcd09af
+      player/page . at = place/barrows
+

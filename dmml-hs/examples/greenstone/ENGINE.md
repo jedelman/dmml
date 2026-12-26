@@ -55,6 +55,7 @@ forwards to the world itself." The story is "a trail through it."
 | Deploy | `export-world`: `machines.json` in DMML's own JSON machine shape, `world.json` as materialized facts | `dmml-hs/app/ExportWorld.hs` | built |
 | Runtime | interpreter for the locked set: guards, effects, retracts, the gate, spawn, graft; machines made at runtime kept as facts | `engine/dmml.mjs` | built |
 | Planner | intents to firings: routes along legal ways, opening seals, every beast putting together what it can, the Burning turning | `run.py` (Python, prototype) | prototype |
+| Start logs | the spine's firings cut at every beat, each held to what dmml-hs fired and replayed on a new game before it's written | `engine/starts.mjs` | built |
 | Inspector | any run replayed in the browser by the runtime, checked against dmml-hs; the world, the firing, who knows what and the machines at each tick | `engine/inspector.html`, `engine/inspector.py` | built |
 | Renderer | three.js built from the export: the Library, with an N64 look; the runtime inside it, firing on every change of place, the log as the save | jason-edelman.org `greenstone/3d/` | first slice |
 | Voice | a small model voicing a beast's knowings | | later |
@@ -75,7 +76,7 @@ dropped every transition's `to`): the export refused and wrote nothing.
   which places the page can reach at each of 16 beats, what has burnt and where
   the crews stand. DMML must agree at each beat. All 16 match.
 - **Against dmml-hs, firing by firing.** `run.py` records every firing it asks
-  dmml-hs for: 2,206 across five trails, 594 fired and 1,612 refused. The
+  dmml-hs for: 2,914 across six trails, 819 fired and 2,095 refused. The
   JavaScript runtime replays them from the deployed world. It must reach the
   same outcome each time and the same world at the end. It does: zero
   mismatches.
@@ -475,7 +476,94 @@ fighting: "That's the core of it: an evolving game world, not a perfect script."
       - Hand-picked trails needed the one seed in 40,000 that satisfied them all. The population finds every rule
         within 92.
 
+22. **The world gets its ending (2026-12-25).** Tally, Chatterjack, the bell and the supper, and the things the rest of
+    the 3D game needs: her first things, hearths, waking, sparing, the peoples and their recipes. The facts are in
+    `world/67-table.dmml`; what the design doesn't say is `source/proposed`.
+    - **The end.** `captain/chatterjack` drops Tally's ledger; `captain/tally` can only be beaten after him, and only
+      once Mercy is whole. Neither leaves the Granary in arrears: it's what the arrears are paid to. `mercy/bell ring`
+      makes `feast/supper` due.
+    - **The supper** (`custom/supper`) is one transition for each way of coming: from a crew (`come`), from a crew
+      after another (`comeAgain`), from home (`comeAlso`), following somebeast (`comeWith`), and beaten (`sit`). The
+      peoples lean Home, so `comeAlso` brings them too. The planner's `table()` lists who is still to come, and none
+      of them waits on another, so the game can fire them one at a time as they arrive. (Once she has rung, the crises
+      stop. Otherwise the first of a crew to come would send its conformists after it, and their own `come` would be
+      refused.) The red squirrel leans Home too: everybeast came.
+    - **Giving is only for beasts who'd give.** `custom/giving give` refuses a captain on either side, and Mercy's
+      pieces. Without that, the page could be "given" the billhook, a piece, the ledger or the grain by a captain still
+      standing, who could then never be beaten, because his fall retracts what he holds; and one piece taken back
+      from Delve could be counted home eight times. Tally is Chatterjack's boss in the facts (`bossedBy`), so one
+      guard covers all ten. A people still apart teaches nothing (`keepsApart`, until `meet`).
+    - **Sparing reaches the crew with no meter.** In the parley, a beast somebeast had told something belongs, and
+      doesn't desert. `custom/sparing heed` uses the same rule: a member the captain's own axis drew holds a knowing
+      of him when the page spares him, by being there or by hearing it at the Library. On the spared trail the larder
+      runs out for two nights and nobeast leaves.
+    - **A turned captain is answered by his own motive,** not by the one that draws his crew (design.md's table has
+      both). Food answers hunger, so Gnaw and Hollowhorn; cordial, the Buzzard; rushes, Brackwater. The Rat King is
+      untied (`untie`), which fires his conformists' own `followCrowd`. Nothing in the design answers Ninefold,
+      Stillwater, Old Smoke, Chatterjack or Tally, so they can be spared and they still come to the supper.
+    - **Waking is spent once.** `custom/waking wake` marks the fall it answers (`wokeAt`), so a fall isn't a free road
+      to every kindled hearth.
+    - **Four holes the ending opened, in both planners:**
+      - An opportunist already in the hill crew, with Chatterjack beaten, drifts from the hill crew to the hill crew
+        without end. Now nobeast drifts when there's nowhere better to go.
+      - A beast has one last crew, and one that leaves twice had two. `comeAgain` covers coming to supper. A beast that
+        drifted to the hill, was fed there, went hungry and deserted was worse: `table()` couldn't name its last crew, so
+        it was refused at the supper and stayed Tally's for good. Now the planner fires `custom/allegiance forget` for
+        the older crew as soon as there are two, and the hoard trail walks that road.
+      - A second hungry night stopped the planner, because a beast can only start starving once.
+      - With Tally beaten, a hungry beast could still desert back to him. Now it stays, and once Mercy is rung there's
+        plenty.
+    - **Start logs.** `node engine/starts.mjs --to <the game's data folder>` walks the spine and writes
+      `spine-start.json` and `starts/beat0.json` to `beat16.json`, with the world and machines they belong to. Every log
+      has to be a prefix of what dmml-hs fired, and a new game has to accept all of it. run.py runs it too, into
+      `out/starts/`.
+    - **180 other worlds:** all six trails, ending included, walk in every one of seeds 1 to 180 with no problem (run
+      as three sets of 60). 130 transitions fired, every one in at least one world, with 31 kinds of life-path line. The
+      rarest are still grief at a sibling eaten: seed 81 (kin first) and seed 92 (kin second).
+
+23. **The second ring, and the way home (2026-12-25).** Her words are I CALL ALL TO SUPPER AND ALL TO SLEEP, and until
+    now nothing in the world did the second half. Everything here is added: no name, parameter or fact a save uses has
+    changed.
+    - **`custom/lulling lull`** (who, bell, folk) needs Mercy rung, the page at the Library and the Sleepers' own name. It
+      asserts `mercy/bell calledToSleep status/yes`, who rang it (`lulledBy`) and whom it was for (`calledBy`). It can't
+      happen before the first ringing, and a second time is refused. It's what `fact/rangforsleep` says she was for, and
+      it answers `q/wakingcall`, "Who used to call the Sleepers to sleep?" The game draws no conclusion from it in words.
+    - **`custom/supper goHome`** (folk, place) puts a people back where they live once the supper is eaten. The facts
+      say where (`place/hedge houses folk/hedge`), so none can be sent to another's. Before this only the hedge, the
+      Carr and the hares had a free road home (`custom/walking`); the Sleepers and the Delvers would have stayed at the
+      table for good.
+    - **The inscription's words** are v1's again: they're cast "round Mercy's middle: I CALL ALL TO SUPPER AND ALL TO
+      SLEEP." Nothing keys on that text. A save keeps no text, so an old one just reads the new words.
+    - **Old saves replay.** The seventeen start logs, `spine-start`, and the whole log of a finished game played on the
+      old data (287 firings) replay on the new world and machines with nothing refused, and the new ringing can be fired
+      after them. `out/starts/` is byte for byte what it was.
+    - **Checked:** run.py is green (every transition fired on at least one trail, conformance the same firing for
+      firing, 2,960 of them). A short population run, 18 worlds, found no problem and fired 130 transitions; the two it
+      missed are the grief at a sibling eaten, which finding 22 puts at seeds 81 and 92.
+
+24. **Whoever is fed cooks (2026-12-25).** There were five dishes for six hungry beasts at the mill, and a dish once eaten
+    was gone, so one could go unfed for good. `custom/allegiance cook` (member, food) lets a beast at the Library's table make
+    again what it ate, and only what it ate. The parley trail does it the morning after the feeding (`cook page`), and run.py
+    and the planner agree on it, firing for firing. A beast that was fed becomes somebeast who feeds.
+
+25. **The stew answers hunger (2026-12-26).** Gnaw asked for a crust, the page stood there with a bowl of stew, and there was
+    nothing to do about it: `food/stew1` was the one meal on the table that answered nobeast. It answers `motive/hunger` now,
+    for Gnaw and for Hollowhorn. The cordial stays the Buzzard's alone: a gift given by `turn` doesn't come back, so if it
+    answered hunger too he could be left with nothing in the world that turns him.
+    - It's one fact in world/67-table.dmml and a seventh trail, **stew**. The planner's seeded worlds give the same answer to
+      the stews past the first, and leave them out of the seeded count, so every seed draws the beasts it drew before.
+    - A save keeps firings, not facts, so an old one gains the fact when it's opened. Four saves made by walking on the old
+      data (beats 3, 9, 13 and 15) open with nothing refused, nothing lost, and that one fact more.
+    - **Checked:** run.py is green, conformance the same firing for firing (3,267 of them), and 30 other worlds walk with no
+      problem.
+
 ## Open
+
+- **For Jason, from the ending:** which hearths exist besides the Library's; what answers the Buzzard and Brackwater;
+  whether Hollowhorn, who eats his own crew, can be turned by food; whether the Rat King needs no gift; the four new
+  recipe names (nettle pasty, elderflower cordial, and the crumble and broth named for the ember and kingfisher
+  cordials) and who teaches each.
+- **Meals once eaten** don't come back. Hearths that cook what the page knows are the game's, not yet the world's.
 
 - **Skill across, and the Burning.** With the Buzzard beaten by skill alone, the foot of Tithe Hill also leads to the
   Burning (`way/hillfoot/burning`), which the explorer opens once smoke rises at phase one. Is that "not deep"

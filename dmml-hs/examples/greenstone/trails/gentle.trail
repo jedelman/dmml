@@ -1,0 +1,34 @@
+# The wild ones. Not every hungry beast is in a crew: some are only on the road.
+# A dish held out to one is its supper, and it has no more quarrel with the page.
+# It's fed once, by her, and the bowl comes back to Tamsin's table by itself, so
+# the same dish can go out again to somebeast else. Wild beasts are named by
+# where they're met, and nothing about them is in the world until she feeds one.
+# Then the page strikes a blow. The first is remembered, and whom it fell on;
+# after that there's nothing more to remember, and Mercy has nothing to say of it.
+leg the Library, and Tamsin's pot
+take page food/broth
+take page food/pasty
+leg a rat in the North Fields
+refuse custom/feeding feed who=page beast=wild/fields0 food=food/crumble place=place/library
+go page place/fields
+refuse custom/feeding feed who=page beast=wild/fields0 food=food/crumble place=place/fields
+refuse custom/feeding feed who=page beast=wild/fields0 food=food/broth place=place/library
+refuse custom/feeding bringBack who=page beast=wild/fields0 food=food/broth
+fire custom/feeding feed who=page beast=wild/fields0 food=food/broth place=place/fields
+refuse custom/feeding feed who=page beast=wild/fields1 food=food/broth place=place/fields
+refuse custom/feeding feed who=page beast=wild/fields0 food=food/pasty place=place/fields
+fire custom/feeding feed who=page beast=wild/fields1 food=food/pasty place=place/fields
+leg the bowls come back
+refuse custom/feeding bringBack who=page beast=wild/fields0 food=food/pasty
+fire custom/feeding bringBack who=page beast=wild/fields0 food=food/broth
+refuse custom/feeding bringBack who=page beast=wild/fields0 food=food/broth
+go page place/library
+take page food/broth
+leg the same bowl, to a weasel by the Long Hedge
+go page place/hedge
+fire custom/feeding feed who=page beast=wild/hedge1 food=food/broth place=place/hedge
+leg a blow
+refuse custom/striking unstruck who=page bell=bell
+refuse custom/striking strike who=page beast=wild/hedge0 place=place/library
+fire custom/striking strike who=page beast=wild/hedge0 place=place/hedge
+refuse custom/striking strike who=page beast=wild/hedge1 place=place/hedge

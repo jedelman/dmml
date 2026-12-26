@@ -4,12 +4,9 @@
 // firing. Its firing log must equal run.py's for the same world and trail
 // (engine/harness.mjs checks this), so the planner the game will need and the one
 // the trails are walked with are the same planner.
-import { readFileSync, readdirSync } from "node:fs";
-import { join, dirname } from "node:path";
-import { fileURLToPath } from "node:url";
 import { World } from "./dmml.mjs";
 
-export const HERE = dirname(dirname(fileURLToPath(import.meta.url)));
+// Browser-safe: everything comes from the deployed world and machines (JSON), nothing from disk.
 const SEAL_VERB = { "tool/billhook": "cut", "tool/mattock": "dig" };
 const SHORT = { page: "player/page", rue: "npc/rue", tamsin: "npc/tamsin", wend: "npc/wend", wick: "npc/wick",
   gnaw: "captain/gnaw", squirrel: "squirrel/red1", sky: "sky/greenstone", satchel: "satchel/page",
@@ -22,36 +19,37 @@ const short = (h) => h.split("/")[1];
 const know = (holder, thing) => `know/${short(holder)}/${thing}`;
 const eq = (a, b) => Array.isArray(a) && a.length === b.length && a.every((x, i) => x === b[i]);
 
-// Machine files in run.py's order (sorted paths), with each revelation's needs read
-// from its text the way run.py's transitions() reads them.
-const MACHINE_FILES = readdirSync(join(HERE, "machines")).sort().flatMap((d) =>
-  readdirSync(join(HERE, "machines", d)).filter((f) => f.endsWith(".dmml")).sort().map((f) => join("machines", d, f)));
-const machineNode = (rel) => readFileSync(join(HERE, rel), "utf8").split("\n")[0].split(/\s+/)[1];
-function transitions(rel) {
-  const out = []; let cur = null;
-  for (const line of readFileSync(join(HERE, rel), "utf8").split("\n")) {
-    let m = line.match(/^  transition (\w+)\(([^)]*)\)/);
-    if (m) { cur = [m[1], m[2].split(",").map((p) => p.trim()).filter(Boolean), {}]; out.push(cur); continue; }
-    m = line.match(/^    guard \$(\w+) `of` (\S+)/);
-    if (m && cur) cur[2][m[1]] = m[2];
-  }
-  return out;
+// The revelation machines, in deploy order (the sorted machine files): every transition takes a `known`
+// parameter. Each transition needs what its `of` guards name: {param: literal}, as run.py reads them.
+export function revelations(machines) {
+  return machines.machines.filter((m) => m.transitions.length && m.transitions.every((t) => (t.params || []).includes("known")))
+    .map((m) => ({ node: m.node, transitions: m.transitions.map((t) => [t.ident, t.params || [],
+      Object.fromEntries(t.guards.filter((g) => !g.negated && g.exists.anchor.kind === "param" && g.exists.hops.length === 1 &&
+        g.exists.hops[0].predicate === "of" && g.exists.hops[0].term.kind === "node").map((g) => [g.exists.anchor.value, g.exists.hops[0].term.value]))]) }));
 }
-const FACT_MACHINES = MACHINE_FILES.filter((f) => f.includes("/facts/")).sort().map((f) => ({ node: machineNode(f), transitions: transitions(f) }));
-export const LOCKED = MACHINE_FILES.map((f) => ({ node: machineNode(f), file: f, transitions: transitions(f) }));
-const INITIAL_KNOWS = [...readFileSync(join(HERE, "world", "50-beasts.dmml"), "utf8").matchAll(/^  know\/\w+\/(\S+) `holder` (\S+)/gm)].map((m) => `${m[2]}|${m[1]}`);
 
 class Stop extends Error {}
 
 export class Walk {
-  constructor(name, start, reference, { quiet = true } = {}) {
+  constructor(name, start, reference, { quiet = true, world = null } = {}) {
     this.name = name;
-    this.w = new World(start.world, start.machines);
+    this.w = world || new World(start.world, start.machines);
+    this.factMachines = revelations(start.machines);
     this.reference = reference;
     this.explorerPlaces = new Set(reference ? reference.steps.flatMap((s) => s.reachable) : []);
     this.quiet = quiet;
     this.log = []; this.fired = new Set(); this.firings = []; this.reached = [];
-    this.knows = new Set(INITIAL_KNOWS);
+  }
+
+  // Who knows what, read from the world itself: a knowing's holder and what it is of.
+  get knows() {
+    const out = new Set();
+    for (const [k, alts] of this.w.facts) {
+      if (!k.startsWith("know/") || !k.endsWith("\u0000holder") || alts.length !== 1) continue;
+      const s = k.slice(0, k.indexOf("\u0000")), of = this.w.facts.get(`${s}\u0000of`);
+      if (of && of.length === 1) out.add(`${alts[0].node}|${of[0].node}`);
+    }
+    return out;
   }
 
   stop(msg) { throw new Stop(msg); }
@@ -80,13 +78,13 @@ export class Walk {
     return v.length === 1 ? v[0] : null;
   }
 
-  usable(facts, who, way) {
+  usable(facts, who, way, knows = this.knows) {
     const one = (p) => (Walk.get(facts, way, p) || [null])[0];
     const held = (t) => eq(Walk.get(facts, t, "heldBy"), [who]);
     if (one("passable") !== "status/yes")
       if (!(one("state") === "sealed" && one("opensWith") && held(one("opensWith")))) return false;
     if (one("free") === "status/yes") return true;
-    if (one("needsKnowing")) return this.knows.has(`${who}|${one("needsKnowing")}`);
+    if (one("needsKnowing")) return knows.has(`${who}|${one("needsKnowing")}`);
     if (one("needs") && !held(one("needs"))) return false;
     if (one("needsAlso") && !held(one("needsAlso"))) return false;
     return Boolean(one("needs"));
@@ -97,14 +95,14 @@ export class Walk {
   route(who, goal, facts) {
     const start = this.at(who, facts);
     const prev = new Map([[start, null]]); let frontier = [start];
-    const ways = this.ways(facts);
+    const ways = this.ways(facts), knows = this.knows;
     while (frontier.length) {
       const nxt = [];
       for (const here of frontier)
         for (const w of ways) {
           const a = Walk.get(facts, w, "from")[0], b = Walk.get(facts, w, "to")[0];
           for (const [x, y] of [[a, b], [b, a]])
-            if (x === here && !prev.has(y) && this.usable(facts, who, w)) { prev.set(y, [here, w]); nxt.push(y); }
+            if (x === here && !prev.has(y) && this.usable(facts, who, w, knows)) { prev.set(y, [here, w]); nxt.push(y); }
         }
       frontier = nxt;
     }
@@ -148,6 +146,7 @@ export class Walk {
       if (this.fire("fire/burning", t, {})) this.say(`    the Burning turns: ${t.slice(2)}`);
     this.feasts();
     this.crises();
+    this.heeds();
     this.tally();
   }
 
@@ -166,9 +165,20 @@ export class Walk {
     }
   }
 
+  // A beast has one last crew. One that drifted to a second crew and left that too (lured, faced down, following the
+  // crowd) has two, so the older one is forgotten. Returns the world as it then stands.
+  lastCrews() {
+    for (const m of this.subjects(this.snap(), "leftCrew", "?").sort()) {
+      const left = this.w.values(m, "leftCrew").map((v) => v.node), last = left.pop(); // oldest first
+      for (const before of left) if (!this.fire("custom/allegiance", "forget", { member: m, last, before })) this.stop(`${m} should have forgotten ${before}`);
+    }
+    return this.snap();
+  }
+
   crises() {
+    if (Walk.get(this.snap(), "mercy/bell", "rung")) return; // everybeast is on its way to the table (custom/supper)
     for (;;) {
-      let facts = this.snap(), fired = false;
+      let facts = this.lastCrews(), fired = false;
       for (const m of this.subjects(facts, "memberOf").sort()) {
         const crew = (Walk.get(facts, m, "memberOf") || [null])[0];
         if (!crew || !eq(Walk.get(facts, m, "leans"), ["pole/tally"])) continue;
@@ -178,7 +188,7 @@ export class Walk {
         const who = (Walk.get(facts, boss, "beatenBy") || [null])[0];
         const people = Walk.get(facts, m, "kin")[0];
         const homes = this.subjects(facts, "homeOf", people).filter((s) => eq(Walk.get(facts, s, "burntBy"), [crew])).sort();
-        const gone = this.subjects(facts, "leftCrew", crew).sort();
+        const gone = this.subjects(facts, "leftCrew", crew).filter((s) => !eq(Walk.get(facts, s, "memberOf"), [crew])).sort(); // and hasn't come back
         const sib = (Walk.get(facts, m, "siblingOf") || [null])[0];
         const eater = sib ? (Walk.get(facts, sib, "eatenBy") || [null])[0] : null;
         const kinpred = motive === "motive/kin" ? "motive" : eq(Walk.get(facts, m, "also"), ["motive/kin"]) ? "also" : null;
@@ -189,7 +199,7 @@ export class Walk {
           ps = { sibling: sib, eater, people, place: home[0] };
           what = `goes home to ${home[0]} with second thoughts: ${eater} ate its sibling ${sib}`;
         } else if (prop("followsStrength") && who) { t = "followStrength"; ps = { boss, who }; what = `follows ${who}: ${boss} has fallen`; }
-        else if (prop("drifts") && who) {
+        else if (prop("drifts") && who && boss !== "captain/chatterjack") { // else there's nowhere better to drift to
           const to = this.subjects(facts, "bossedBy", "captain/chatterjack")[0];
           t = "drift"; ps = { boss, who, to }; what = `drifts to ${to}, where the getting is good`;
         } else if (prop("goesHome") && homes.length) { t = "goHome"; ps = { people, place: homes[0] }; what = `goes home to ${homes[0]}: its own crew burnt it`; }
@@ -199,9 +209,61 @@ export class Walk {
         if (!this.fire("custom/allegiance", t, { ...base, ...ps })) this.stop(`${m} should have fired ${t}`);
         this.say(`    ${m} (${motive}) leaves ${crew} and ${what}`);
         fired = true;
-        facts = this.snap();
+        facts = this.lastCrews();
       }
       if (!fired) return;
+    }
+  }
+
+  // A spared captain's crew: a member drawn by his axis, who is there or hears it from the page, holds it. Holding
+  // anything told or seen is belonging, so it won't desert the Library's table later.
+  heeds() {
+    const facts = this.snap(), one = (s, p) => (Walk.get(facts, s, p) || [null])[0];
+    for (const captain of this.subjects(facts, "sparedBy").sort()) {
+      const who = one(captain, "sparedBy"), place = this.at(who, facts);
+      for (const crew of this.subjects(facts, "bossedBy", captain).sort())
+        for (const m of this.subjects(facts, "motive", one(captain, "anchors")).filter((s) => s.startsWith("member/")).sort()) {
+          const known = know(m, captain);
+          if (Walk.get(facts, known, "holder")) continue;
+          let t, what;
+          if (one(m, "memberOf") === crew && this.at(crew, facts) === place) { t = "heed"; what = `is there when ${who} spares ${captain}`; }
+          else if (one(m, "leftCrew") === crew && one(m, "leans") === "pole/common" && this.at(m, facts) === place) { t = "heedAlso"; what = `hears from ${who} that ${captain} was spared`; }
+          else continue;
+          if (!this.fire("custom/sparing", t, { member: m, crew, captain, motive: one(m, "motive"), who, place, known })) this.stop(`${m} should have fired ${t}`);
+          this.say(`    ${m} ${what}`);
+        }
+    }
+  }
+
+  // Who is still to come to Mercy's supper, in order: the grain, the crews, those who went home and the peoples,
+  // those who follow the page, the captains, and last Tally's ledger, opened. Each is [transition, params, line] of
+  // custom/supper, and none waits on another, so the game may fire them one by one as they arrive.
+  table() {
+    const facts = this.snap(), one = (s, p) => (Walk.get(facts, s, p) || [null])[0], out = [];
+    if (one("mercy/bell", "rung") !== "status/yes") return out;
+    const having = (p, v) => this.subjects(facts, p, v).sort();
+    const crew = ["crew/hill", ...CREWS].find((c) => this.willing(facts, c)) || "crew/hill";
+    for (const g of having("at", "place/granary"))
+      if (one(g, "a") === "kind/food") out.push(["bring", { crew, grain: g }, `${crew} brings ${one(g, "name")} to the table, and asks nothing back`]);
+    for (const m of having("leans", "pole/tally"))
+      if (one(m, "memberOf")) {
+        const left = one(m, "leftCrew") ? { left: one(m, "leftCrew") } : {}; // a beast has one last crew: it drifted here from another
+        out.push([left.left ? "comeAgain" : "come", { member: m, crew: one(m, "memberOf"), ...left }, `${m} leaves ${one(m, "memberOf")} and comes to the table`]);
+      }
+    for (const m of having("leans", "pole/home")) out.push(["comeAlso", { member: m, place: one(m, "at") }, `${m} comes to the table from ${one(m, "at")}`]);
+    for (const m of having("leans", "pole/common"))
+      if (one(m, "follows") && !one(m, "at") && this.at(one(m, "follows"), facts) === "place/library") out.push(["comeWith", { member: m, who: one(m, "follows") }, `${m} comes to the table with ${one(m, "follows")}`]);
+    for (const c of having("beaten", "status/yes"))
+      if (one(c, "leans") !== "pole/common") out.push(["sit", { captain: c }, `${c} sits down to the table`]);
+    for (const b of having("keptBy", "captain/chatterjack"))
+      if (one(b, "at") === "place/library" && !one(b, "readBy") && one("captain/tally", "beaten")) out.push(["open", { book: b }, `everybeast reads ${one(b, "name")}`]);
+    return out;
+  }
+
+  supper() {
+    for (const [t, ps, what] of this.table()) {
+      if (!this.fire("custom/supper", t, ps)) this.stop(`custom/supper ${t} ${JSON.stringify(ps)} should have fired`);
+      this.say(`    ${what}`);
     }
   }
 
@@ -294,14 +356,14 @@ export class Walk {
     for (;;) {
       let fired = false;
       for (const h of HOLDERS)
-        for (const f of FACT_MACHINES) {
-          if (this.knows.has(`${h}|${f.node}`)) continue;
+        for (const f of this.factMachines) {
+          const knows = this.knows;
+          if (knows.has(`${h}|${f.node}`)) continue;
           for (const [tname, , needs] of f.transitions)
-            if (Object.values(needs).every((need) => this.knows.has(`${h}|${need}`))) {
+            if (Object.values(needs).every((need) => knows.has(`${h}|${need}`))) {
               const ps = { who: h, known: know(h, f.node) };
               for (const [p, need] of Object.entries(needs)) ps[p] = know(h, need);
               if (!this.fire(f.node, tname, ps)) this.stop(`runner thought ${h} could fire ${f.node} ${tname}, DMML refused`);
-              this.knows.add(`${h}|${f.node}`);
               this.say(`    ${short(h)} puts together ${f.node} (${tname})`);
               fired = true;
               break;
@@ -313,9 +375,10 @@ export class Walk {
 
   sweep() {
     let checked = 0;
+    const knows = this.knows;
     for (const h of HOLDERS)
-      for (const f of FACT_MACHINES) {
-        if (this.knows.has(`${h}|${f.node}`)) continue;
+      for (const f of this.factMachines) {
+        if (knows.has(`${h}|${f.node}`)) continue;
         for (const [tname, , needs] of f.transitions) {
           const ps = { who: h, known: know(h, f.node) };
           for (const [p, need] of Object.entries(needs)) ps[p] = know(h, need);
@@ -334,11 +397,11 @@ export class Walk {
     if (verb === "see") {
       const who = node(args[0]), thing = args[1], place = this.at(who);
       if (!this.fire("custom/seeing", "see", { who, place, thing, seen: know(who, thing) })) this.stop(`${who} could not see ${thing} from ${place}`);
-      this.knows.add(`${who}|${thing}`); this.say(`    ${short(who)} sees ${thing}`);
+      this.say(`    ${short(who)} sees ${thing}`);
     } else if (verb === "tell") {
       const teller = node(args[0]), listener = node(args[1]), thing = args[2], place = this.at(teller);
       if (!this.fire("custom/telling", "tell", { teller, listener, place, thing, told: know(teller, thing), heard: know(listener, thing) })) this.stop(`${teller} could not tell ${listener} ${thing}`);
-      this.knows.add(`${listener}|${thing}`); this.say(`    ${short(teller)} tells ${short(listener)} ${thing}`);
+      this.say(`    ${short(teller)} tells ${short(listener)} ${thing}`);
     } else if (verb === "welcome") {
       // The newest defector at the Library's table who holds no knowing is told something: belonging.
       const teller = node(args[0]), thing = args[1];
@@ -379,6 +442,8 @@ export class Walk {
       this.say(`    ${short(who)} falls to ${foe} at ${place} (${event}, lacked ${lacked})`);
     } else if (verb === "watch" || verb === "lure" || verb === "intimidate") this.social(verb, args);
     else if (verb === "rest") this.rest();
+    else if (verb === "cook") this.cook();
+    else if (verb === "supper") this.supper();
     else if (verb === "reach") { this.reach(Number(args[0])); return; }
     else if (verb === "fire" || verb === "refuse") {
       const mnode = node(args[0]), tname = args[1];
@@ -409,12 +474,16 @@ export class Walk {
       const food = args[2];
       const robber = loyal.find((m) => prop(m, "robs") && !eq(Walk.get(facts, m, "sated"), ["status/yes"]));
       const hungry = loyal.find((m) => prop(m, "takesBribes") && watched(m));
+      const as = (m) => (Walk.get(facts, m, "also") || [null])[0], peckish = loyal.find((m) => watched(m) && as(m) && eq(Walk.get(facts, as(m), "takesBribes"), ["status/yes"]));
       if (robber) {
         if (!this.fire("custom/allegiance", "rob", { who, member: robber, crew, motive: motive(robber), food, place })) this.stop(`${robber} should have robbed ${who}`);
         this.say(`    ${short(who)} offers ${food} to ${crew}; ${robber} (${motive(robber)}) robs it and stays`);
       } else if (hungry) {
         if (!this.fire("custom/allegiance", "lure", { who, member: hungry, crew, motive: motive(hungry), food, place, seen: seen(hungry) })) this.stop(`${hungry} should have taken ${food}`);
         this.say(`    ${short(who)} offers ${food} to ${hungry} (${motive(hungry)}), who eats, leaves ${crew} and goes to the Library's table`);
+      } else if (peckish) {
+        if (!this.fire("custom/allegiance", "lureAlso", { who, member: peckish, crew, motive: as(peckish), food, place, seen: seen(peckish) })) this.stop(`${peckish} should have taken ${food}`);
+        this.say(`    ${short(who)} offers ${food} to ${peckish} (${as(peckish)}), who eats, leaves ${crew} and goes to the Library's table`);
       } else this.say(`    ${short(who)} offers ${food} to ${crew}, and nobeast it has watched will take it`);
     } else {
       const target = loyal.find((m) => prop(m, "intimidated") && watched(m));
@@ -429,6 +498,7 @@ export class Walk {
 
   rest() {
     let facts = this.snap();
+    if (Walk.get(facts, "mercy/bell", "rung")) { this.say("    there's plenty: nobeast goes hungry at Mercy's table"); return; }
     for (const m of this.subjects(facts, "leans", "pole/common").filter((s) => eq(Walk.get(facts, s, "at"), ["place/library"])).sort()) {
       facts = this.snap();
       const food = this.subjects(facts, "isFood").sort().find((f) => eq(Walk.get(facts, f, "at"), ["place/library"]));
@@ -437,12 +507,27 @@ export class Walk {
         this.say(`    ${m} eats ${food} at the Library's table`);
         continue;
       }
-      if (!this.fire("custom/allegiance", "starve", { member: m })) this.stop(`${m} could not starve`);
+      const hungry = Walk.get(facts, m, "starving"); // a second hungry night
+      if (!hungry && !this.fire("custom/allegiance", "starve", { member: m })) this.stop(`${m} could not starve`);
       const after = this.snap();
-      const belongs = [...this.items(after)].some(([, p, v]) => p === "holder" && eq(v, [m]));
-      if (belongs) this.say(`    ${m} goes hungry, but stays: it was told something at the Library and belongs`);
+      const holds = this.subjects(after, "holder", m).map((s) => Walk.get(after, s, "of")[0]).sort();
+      const spared = holds.find((x) => x.startsWith("captain/"));
+      if (spared) this.say(`    ${m} goes hungry, but stays: ${spared} was spared, and it holds to that`);
+      else if (holds.length) this.say(`    ${m} goes hungry, but stays: it was told something at the Library and belongs`);
+      else if (Walk.get(after, "captain/tally", "beaten")) this.say(`    ${m} goes hungry, but stays: there's no Tally's to go back to`);
       else if (this.fire("custom/allegiance", "desert", { member: m, crew: "crew/hill" })) this.say(`    ${m} goes hungry, grabs what it can and vanishes in the night, back to Tally's`);
       else this.stop(`${m} should have deserted`);
+    }
+  }
+
+  /** The morning after: whoever has eaten at the Library's table, or been fed on its way there, makes its dish again. */
+  cook() {
+    const facts = this.snap();
+    for (const food of this.subjects(facts, "isFood").sort()) {
+      const m = (Walk.get(facts, food, "eatenBy") || [null])[0];
+      if (!m || !eq(Walk.get(facts, m, "at"), ["place/library"]) || !eq(Walk.get(facts, m, "leans"), ["pole/common"])) continue;
+      if (!this.fire("custom/allegiance", "cook", { member: m, food })) this.stop(`${m} could not cook ${food}`);
+      this.say(`    ${m} cooks ${food}, which it ate: it's on the Library's table again`);
     }
   }
 

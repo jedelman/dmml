@@ -17,7 +17,7 @@ shutil.copy(os.path.join(HERE, "engine", "dmml.mjs"), os.path.join(DEST, "dmml.j
 json.dump({"world": load(os.path.join(OUT, "deploy", "world.json")), "machines": load(os.path.join(OUT, "deploy", "machines.json"))},
           open(os.path.join(DEST, "data", "deploy.json"), "w"), separators=(",", ":"))
 index = []
-for trail, title in [("spine", "Greenstone: the spine"), ("margin", "Greenstone: the margin"), ("fall", "Greenstone: a fall, told")]:
+for trail, title in [("spine", "Greenstone: the spine"), ("margin", "Greenstone: the margin"), ("fall", "Greenstone: a fall, told"), ("spared", "Greenstone: spared and turned")]:
     d = os.path.join(OUT, trail)
     run = {"start": "deploy", "firings": jsonl(os.path.join(d, "firings.jsonl")), "end": load(os.path.join(d, "end-world.json"))["facts"],
            "log": open(os.path.join(d, "walk.log")).read().splitlines()}

@@ -95,7 +95,10 @@ these firing; nothing is written by hand.
 **`trails/`** are lists of intents (who sees, tells, goes, takes, beats, gives
 or falls; which transition to try), never facts:
 - **spine** follows the explorer's 16 beats through the design. The elders tell
-  the page what they know, and the page sees every detail on the way.
+  the page what they know, and the page sees every detail on the way. After the
+  last beat it goes on to the end: Chatterjack and his ledger, Tally, the bell
+  and the supper. Then the page rings Mercy a second time, which sends the
+  Sleepers to sleep, and the peoples go home.
 - **margin** walks the downs without stopping to look, never goes to the
   Delvings, hears little of what Rue says, and takes only the tools its road
   needs.
@@ -103,6 +106,11 @@ or falls; which transition to try), never facts:
   is untied. Ash comes late, Tally answers four foremen at once, and the fire
   crew ends up west of the gorge, so at Red sky it burns the Long Hedge and the
   North Fields. On the spine the siege burns nothing. Same rules, another fire.
+  On Tithe Hill it feeds the Buzzard's drifters, whom the larder can't keep: they
+  go back to Tally's, and come to the supper when Mercy rings.
+  In this one the page never strikes anybeast. A captain who's `beaten` has only
+  sat down, and nothing says how. So when Mercy has rung, `custom/striking`
+  fires `unstruck`; it had been refused before.
 - **parley** (world seed 25067) watches before it acts. At the mill it lures
   three hungry members of Gnaw's crew to the Library's table with Tamsin's
   meals; intimidating his bully is refused while Gnaw stands there. On Tithe
@@ -110,6 +118,19 @@ or falls; which transition to try), never facts:
   plunderer. At the Library there's one bowl for three defectors: one eats,
   one stays hungry because Tamsin told it something and it belongs, and one
   goes back to Tally's.
+- **spared** beats captains and spares them. Gnaw is turned by a pasty, the
+  Buzzard by a flask of cordial and Brackwater by the Carr folk's rushes; the
+  Rat King is untied; Stillwater is spared and left to fish. The beasts each
+  captain drew hold what the page did, so when the larder runs out they stay.
+- **stew** carries the one bowl with no name on it up to Hollowhorn, who's
+  turned by it. It's his then: Gnaw, at the mill, can't be offered it.
+  On the way up a bowl of broth goes to the Rat King's third, who does what the
+  others do but is hungry too (`lureAlso`), and the other two go after it.
+- **gentle** feeds what isn't in any crew. A wild beast is named by where it's
+  met, and nothing about it is in the world until the page holds a dish out to
+  it. It's fed once, the bowl comes back to Tamsin's table, and the same bowl
+  goes out again to somebeast else. Then the page strikes a blow. The first is
+  remembered, and whom it fell on, and there's never a second.
 - **fall** is the social one.
   - Wick sees the page fall to Gnaw at the mill for lack of a parry, and the
     satchel drops an acorn.
@@ -117,7 +138,7 @@ or falls; which transition to try), never facts:
     the parry lesson. Rue's same transition is refused, because nobody has told
     her yet. Then Tamsin tells her, and she offers it too.
   - The squirrel caches an acorn. The page spends its last acorns, falls again,
-    and plants nothing.
+    and plants nothing. It wakes at the Library's hearth.
   - In winter the acorn won't sprout. In spring both acorns sprout, and in
     summer the page's becomes a sapling.
 
@@ -201,6 +222,11 @@ edge, embers burn the east hedge road, and red sky opens the Granary.
   - `prowl`: the crews walk by road only, never a gap the commons cut and never
     into the Library.
   Fuel and the two crews are in `world/65-fire.dmml`.
+- `custom/feeding` and `custom/striking` (Jason, 2026-12-26: "let's feed the
+  wild beasts too! A pacifier playthrough should be an achievement"). `feed`
+  gives a dish to a beast that's in no crew, and `bringBack` returns the bowl to
+  the Library. `strike` remembers the first blow the page lands and whom it was
+  on; `unstruck` remembers, once Mercy has rung, that there never was one.
 - `custom/allegiance`: the beasts of the crews, seeded (`world/70-seeded.dmml`,
   written by the explorer's generator from world seed 25067). All nine captains
   are axes (Jason, 2026-12-02): Gnaw hunger, Chatterjack plunder, the Rat King
@@ -261,10 +287,12 @@ the architecture, how it's held honest, findings and what's open. In short:
   machines live in its world as facts, as they do in dmml-hs.
 - **`engine/semantics.py`** runs 13 cases, one core DMML rule each, with dmml-hs
   as the oracle.
-- **`engine/conformance.mjs`** replays every firing of every trail (2,206) and
+- **`engine/conformance.mjs`** replays every firing of every trail (3,533) and
   every semantics case in the JavaScript runtime. It requires the same outcome,
   the same refusal reason, and the same world at the end, machine facts
   included.
+- **`engine/starts.mjs`** cuts the spine's log at every beat, so the game can
+  open at any point of the story.
 - **The world inspector** (`engine/inspector.html`, assembled into
   `out/inspector/` by `engine/inspector.py`) replays any run in the browser with
   that same runtime and checks itself against dmml-hs's end world. Scrub the
@@ -301,8 +329,8 @@ Then it walks each trail:
    The runner reads the guards to know which revelations to try. DMML evaluates
    every one it fires; if DMML refuses one the runner expected, the run stops.
 3. At the end of each trail, DMML is asked about every revelation the runner
-   thinks still can't fire, and must refuse each one. 679 such refusals were
-   confirmed across the five trails, so the runner's reading and DMML's can't
+   thinks still can't fire, and must refuse each one. 1,138 such refusals were
+   confirmed across the eight trails, so the runner's reading and DMML's can't
    silently drift apart.
 4. It runs `check-citations`, `render-snapshot` and the depth check on the end
    state.
@@ -349,7 +377,7 @@ walk log, DMML's end-state snapshot and the depth report. Each spawned acorn
 also writes 54 commits of machine facts. Those are left out of `out/` to keep
 it readable, but they're in the snapshot.
 
-The run makes 2,206 `fire-transition` calls and takes about two minutes.
+The run makes 3,533 `fire-transition` calls and takes a few minutes.
 
 **Results:**
 - **spine:**
@@ -431,7 +459,9 @@ The run makes 2,206 `fire-transition` calls and takes about two minutes.
   the browser, then three.js built from `out/deploy`, starting with the Library.
 - **The small model as the beasts' voice.** Gossip may misremember; the lines
   in `world/` are the fallback when there's no model.
-- **The 38 `source/proposed` nodes** need Jason's eye:
+- **The `source/proposed` nodes** need Jason's eye. Eight are from the ending
+  (`world/67-table.dmml`): the hearths, what turns the Buzzard and Brackwater,
+  the book of recipes and four of the recipes. The lore's 38:
   - 5 details: the pot heap at the forge, the ringing gold tool, the straight
     old tunnels, the sack line up Tithe Hill, the unevenly spaced hedge oaks.
   - 1 fact: the Granary holds the tithe.

@@ -1,0 +1,11 @@
+commit feed
+  declare relation eatenBy
+  declare relation fedBy
+  declare relation fedAt
+  food/pasty `eatenBy` wild/fields1
+  wild/fields1 `fedBy` player/page
+  wild/fields1 `fedAt` place/fields
+  consumes
+    fact local:012-take-page.dmml#fnv1a64:d02e6019b4b33599
+      food/pasty . heldBy = player/page
+

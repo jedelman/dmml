@@ -1,0 +1,29 @@
+  the Library, and Tamsin's pot
+    page takes food/broth
+    page takes food/pasty
+  a rat in the North Fields
+    custom/feeding feed is refused, as it should be
+    page goes to place/fields
+    custom/feeding feed is refused, as it should be
+    custom/feeding feed is refused, as it should be
+    custom/feeding bringBack is refused, as it should be
+    custom/feeding feed fires
+    custom/feeding feed is refused, as it should be
+    custom/feeding feed is refused, as it should be
+    custom/feeding feed fires
+  the bowls come back
+    custom/feeding bringBack is refused, as it should be
+    custom/feeding bringBack fires
+    custom/feeding bringBack is refused, as it should be
+    page goes to place/library
+    page takes food/broth
+  the same bowl, to a weasel by the Long Hedge
+    page goes to place/hedge
+    custom/feeding feed fires
+  a blow
+    custom/striking unstruck is refused, as it should be
+    custom/striking strike is refused, as it should be
+    custom/striking strike fires
+    custom/striking strike is refused, as it should be
+  sweep: DMML refused all 153 revelations the runner thought couldn't fire
+  0 commits of spawned machine facts are in the walk but not copied here (see snapshot.txt)

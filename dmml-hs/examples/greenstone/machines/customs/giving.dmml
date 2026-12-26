@@ -1,0 +1,30 @@
+machine custom/giving
+  states
+    kept
+
+  transition give(from, to, place, thing)
+    guard $from `at` $place
+    guard $to `at` $place
+    guard $thing `heldBy` $from
+    guard not $thing `isPiece` status/yes
+    guard not underling `bossedBy` $from
+    guard not underling `bossedBy` $to
+    retract $thing `heldBy` $from
+    assert $thing `heldBy` $to
+
+  transition teach(from, to, place, recipe, known)
+    guard $from `at` $place
+    guard $to `at` $place
+    guard $recipe `heldBy` $from
+    guard $recipe `a` kind/recipe
+    guard not $from `keepsApart` status/yes
+    assert $known `holder` $to
+    assert $known `of` $recipe
+    assert $known `from` $from
+
+  transition shelve(who, book)
+    guard $who `at` place/library
+    guard $book `a` kind/book
+    guard $book `heldBy` $who
+    retract $book `heldBy` $who
+    assert $book `at` place/library

@@ -111,7 +111,7 @@ commit mints
   detail/inscription . layer = 0
   detail/inscription `at` place/library
   detail/inscription `source` source/design
-  detail/inscription . text = "Words are cast round Mercy's lip: ALL TO SUPPER AND ALL TO SLEEP."
+  detail/inscription . text = "Words are cast round Mercy's middle: I CALL ALL TO SUPPER AND ALL TO SLEEP."
 
   detail/returning :: a kind/detail
   detail/returning . layer = 0

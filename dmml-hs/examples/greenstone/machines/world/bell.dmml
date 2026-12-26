@@ -10,6 +10,7 @@ machine mercy/bell
     n7
     n8
     cast
+    rung
 
   transition receive1(who, piece)
     n0 -> n1
@@ -100,3 +101,13 @@ machine mercy/bell
     retract n8
     assert cast
     assert self `whole` status/yes
+
+  transition ring(who)
+    cast -> rung
+    guard captain/tally `beaten` status/yes
+    guard $who `at` place/library
+    guard tool/rope `heldBy` $who
+    retract cast
+    assert rung
+    assert self `rung` status/yes
+    assert feast/supper `due` status/yes

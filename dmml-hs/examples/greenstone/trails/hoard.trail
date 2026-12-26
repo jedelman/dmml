@@ -1,7 +1,10 @@
 # The hoard: the spine's own road, but the page keeps Mercy's pieces until the
 # Rat King is untied. Ash comes late and Tally answers several foremen in one
 # turn, so the crews' rounds, who stays loyal and what burns all differ from
-# the spine's. Same rules, another world.
+# the spine's. Same rules, another world. On Tithe Hill it feeds the hill crew,
+# where the Buzzard's drifters have just gone; the larder at home doesn't last,
+# and the hungry go back to Tally's. When Mercy rings they come all the same:
+# a beast can leave a crew twice and still find its place at the table.
 leg the Library
 see page detail/tamsinlid
 tell rue page fact/mercybroken
@@ -9,6 +12,10 @@ tell rue page fact/mercysupper
 tell rue page fact/grubbing
 tell tamsin page fact/tamsinhearths
 tell wend page fact/hedgeolder
+take page food/pasty
+take page food/crumble
+take page food/broth
+take page food/cordial
 leg glow-worms in the barrow meadow
 go page place/fields
 see page detail/hareforms
@@ -52,7 +59,18 @@ see page detail/sackline
 see page detail/staddlestones
 see page detail/notunnel
 see page detail/granarywell
+watch page crew/hill
+lure page crew/hill food/pasty
+lure page crew/hill food/crumble
+lure page crew/hill food/broth
+lure page crew/hill food/cordial
 go page place/library
+leg five nights, and a larder that doesn't last
+rest page
+rest page
+rest page
+rest page
+rest page
 leg the Rat King in the culvert
 go page place/culvert
 defeat page ratking
@@ -119,3 +137,16 @@ leg Mercy cast, and the Granary
 fire bell cast
 see page detail/inscription
 go page place/granary
+leg Chatterjack and Tally, and the ledger on the shelf
+defeat page chatterjack
+take page book/ledger
+defeat page tally
+go page place/library
+fire custom/giving shelve who=page book=book/ledger
+leg Mercy rung, and everybeast home
+refuse custom/striking unstruck who=page bell=bell
+fire bell ring who=page
+supper
+leg She never struck anybeast, and it's remembered
+fire custom/striking unstruck who=page bell=bell
+refuse custom/striking unstruck who=page bell=bell

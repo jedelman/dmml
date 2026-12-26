@@ -1,0 +1,13 @@
+machine custom/lulling
+  states
+    kept
+
+  transition lull(who, bell, folk)
+    guard $bell `rung` status/yes
+    guard $who `at` place/library
+    guard $folk `kin` people/sleepers
+    guard $folk `a` kind/folk
+    guard not $bell `calledToSleep` status/yes
+    assert $bell `calledToSleep` status/yes
+    assert $bell `lulledBy` $who
+    assert $folk `calledBy` $bell

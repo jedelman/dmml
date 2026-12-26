@@ -1,0 +1,15 @@
+machine captain/chatterjack
+  states
+    standing
+    beaten
+
+  transition beaten(who, place)
+    standing -> beaten
+    guard self `at` $place
+    guard $who `at` $place
+    retract standing
+    assert beaten
+    assert self `beaten` status/yes
+    assert self `beatenBy` $who
+    retract book/ledger `heldBy` self
+    assert book/ledger `at` $place

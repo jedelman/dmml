@@ -1,0 +1,9 @@
+machine custom/kindling
+  states
+    kept
+
+  transition kindle(who, place)
+    guard $place `hearth` status/yes
+    guard $who `at` $place
+    guard not $place `kindled` status/yes
+    assert $place `kindled` status/yes

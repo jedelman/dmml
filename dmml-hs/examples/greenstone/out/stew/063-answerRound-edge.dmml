@@ -1,0 +1,11 @@
+commit answerRound
+  declare relation burnt
+  declare relation burntBy
+  declare relation burntFor
+  place/carr `burnt` status/yes
+  place/carr `burntBy` crew/edge
+  place/carr `burntFor` place/culvert
+  consumes
+    fact local:007-world-fire.dmml#fnv1a64:ee739b052d863b8c
+      place/carr . fuel = fuel/reeds
+

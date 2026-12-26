@@ -1,0 +1,8 @@
+commit heedAlso
+  declare relation holder
+  declare relation of
+  declare relation from
+  know/mill1/captain/gnaw `holder` member/mill1
+  know/mill1/captain/gnaw `of` captain/gnaw
+  know/mill1/captain/gnaw `from` player/page
+

@@ -1,0 +1,7 @@
+commit prowl
+  declare relation at
+  crew/edge `at` place/hillfoot
+  consumes
+    fact local:112-prowl-edge.dmml#fnv1a64:f958e30324404c4a
+      crew/edge . at = place/ashbridge
+

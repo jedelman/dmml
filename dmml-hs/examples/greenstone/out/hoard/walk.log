@@ -5,6 +5,10 @@
     rue tells page fact/grubbing
     tamsin tells page fact/tamsinhearths
     wend tells page fact/hedgeolder
+    page takes food/pasty
+    page takes food/crumble
+    page takes food/broth
+    page takes food/cordial
   glow-worms in the barrow meadow
     page goes to place/fields
     page sees detail/hareforms
@@ -65,7 +69,21 @@
     page puts together fact/staddlepurpose (learn)
     page puts together fact/fearedmice (learn)
     page sees detail/granarywell
+    page watches member/bridge1: it drifts at the edge of things, watching for the weak
+    page watches member/bridge2: it drifts at the edge of things, watching for the weak
+    page watches member/bridge3: it drifts at the edge of things, watching for the weak
+    page watches member/hill1: it shoves the smaller ones aside and watches the boss
+    page watches member/hill2: it weighs everything you carry
+    page offers food/pasty to crew/hill; member/hill2 (motive/plunder) robs it and stays
+    page offers food/crumble to member/bridge1 (motive/opportunism), who eats, leaves crew/hill and goes to the Library's table
+    page offers food/broth to member/bridge2 (motive/opportunism), who eats, leaves crew/hill and goes to the Library's table
+    page offers food/cordial to member/bridge3 (motive/opportunism), who eats, leaves crew/hill and goes to the Library's table
     page goes to place/library (3 ways)
+  five nights, and a larder that doesn't last
+    member/bridge1 eats food/stew1 at the Library's table
+    member/bridge2 goes hungry, grabs what it can and vanishes in the night, back to Tally's
+    member/bridge3 goes hungry, grabs what it can and vanishes in the night, back to Tally's
+    member/bridge1 goes hungry, grabs what it can and vanishes in the night, back to Tally's
   the Rat King in the culvert
     page goes to place/culvert (3 ways)
     page beats captain/ratking
@@ -175,5 +193,58 @@
     page sees detail/inscription
     page puts together fact/rangforsleep (learn)
     page goes to place/granary (4 ways)
+  Chatterjack and Tally, and the ledger on the shelf
+    page beats captain/chatterjack
+    member/hill1 (motive/dominance) leaves crew/hill and follows player/page: captain/chatterjack has fallen
+    page takes book/ledger
+    page beats captain/tally
+    page goes to place/library (4 ways)
+    custom/giving shelve fires
+  Mercy rung, and everybeast home
+    custom/striking unstruck is refused, as it should be
+    mercy/bell ring fires
+    crew/hill brings the grain to the table, and asks nothing back
+    member/bridge1 leaves crew/hill and comes to the table
+    member/bridge2 leaves crew/hill and comes to the table
+    member/bridge3 leaves crew/hill and comes to the table
+    member/edge1 leaves crew/edge and comes to the table
+    member/hill2 leaves crew/hill and comes to the table
+    member/holme1 leaves crew/holme and comes to the table
+    member/holme2 leaves crew/holme and comes to the table
+    member/holme3 leaves crew/holme and comes to the table
+    member/holme4 leaves crew/holme and comes to the table
+    member/holme5 leaves crew/holme and comes to the table
+    member/mill1 leaves crew/mill and comes to the table
+    member/mill2 leaves crew/mill and comes to the table
+    member/mill3 leaves crew/mill and comes to the table
+    member/mill5 leaves crew/mill and comes to the table
+    member/mill6 leaves crew/mill and comes to the table
+    member/mill7 leaves crew/mill and comes to the table
+    member/pollard1 leaves crew/pollard and comes to the table
+    member/pollard3 leaves crew/pollard and comes to the table
+    folk/carr comes to the table from place/carr
+    folk/delvers comes to the table from place/delvings
+    folk/hares comes to the table from place/fields
+    folk/hedge comes to the table from place/hedge
+    folk/sleepers comes to the table from place/coppice
+    member/culvert1 comes to the table from place/fields
+    member/pollard2 comes to the table from place/pollard
+    squirrel/red1 comes to the table from place/hedge
+    member/hill1 comes to the table with player/page
+    member/mill4 comes to the table with player/page
+    captain/brackwater sits down to the table
+    captain/buzzard sits down to the table
+    captain/chatterjack sits down to the table
+    captain/gnaw sits down to the table
+    captain/hollowhorn sits down to the table
+    captain/ninefold sits down to the table
+    captain/oldsmoke sits down to the table
+    captain/ratking sits down to the table
+    captain/stillwater sits down to the table
+    captain/tally sits down to the table
+    everybeast reads Tally's ledger
+  She never struck anybeast, and it's remembered
+    custom/striking unstruck fires
+    custom/striking unstruck is refused, as it should be
   sweep: DMML refused all 122 revelations the runner thought couldn't fire
   0 commits of spawned machine facts are in the walk but not copied here (see snapshot.txt)

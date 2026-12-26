@@ -1,0 +1,9 @@
+commit bring
+  declare relation at
+  declare relation broughtBy
+  food/grain `at` place/library
+  food/grain `broughtBy` crew/hill
+  consumes
+    fact local:246-beat-tally.dmml#fnv1a64:5101ab3ae50a7bc4
+      food/grain . at = place/granary
+

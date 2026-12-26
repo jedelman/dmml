@@ -1,0 +1,13 @@
+machine custom/waking
+  states
+    kept
+
+  transition wake(who, here, place, event)
+    guard $event `kind` event/fall
+    guard $event `by` $who
+    guard not $event `wokeAt` anywhere
+    guard $who `at` $here
+    guard $place `kindled` status/yes
+    retract $who `at` $here
+    assert $who `at` $place
+    assert $event `wokeAt` $place

@@ -1,7 +1,7 @@
 commit take
   declare relation heldBy
-  piece/hollowhorn `heldBy` player/page
+  piece/ratking `heldBy` player/page
   consumes
-    fact local:124-beat-hollowhorn.dmml#fnv1a64:59397759ee3c3c1e
-      piece/hollowhorn . at = place/barnloft
+    fact local:118-beat-ratking.dmml#fnv1a64:da1bda4241427e50
+      piece/ratking . at = place/culvert
 

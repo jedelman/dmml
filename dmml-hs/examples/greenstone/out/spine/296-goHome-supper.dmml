@@ -1,0 +1,7 @@
+commit goHome
+  declare relation at
+  folk/hares `at` place/fields
+  consumes
+    fact local:274-comeAlso-hares.dmml#fnv1a64:c004cb1e6f8798da
+      folk/hares . at = place/library
+

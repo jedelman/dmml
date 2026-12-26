@@ -1,0 +1,14 @@
+machine folk/sleepers
+  states
+    apart
+    met
+
+  transition meet(who)
+    apart -> met
+    guard self `at` place/coppice
+    guard $who `at` place/coppice
+    guard sky/greenstone `season` now `wakes` self
+    retract apart
+    assert met
+    assert self `metBy` $who
+    retract self `keepsApart` status/yes

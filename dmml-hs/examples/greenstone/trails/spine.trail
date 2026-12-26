@@ -1,6 +1,10 @@
 # The spine: the explorer's own order through the design, with the lore seen
 # along the way. "reach N" checks that the places the page can reach now are
-# exactly the places the world map's explorer reaches at its beat N.
+# exactly the places the world map's explorer reaches at its beat N. After the
+# last beat it goes on: Chatterjack and Tally, the bell, the supper, and the bell
+# again, once, for sleep.
+# engine/starts.mjs cuts this trail's log at every beat, so the game can open
+# at any point of the story; beat 16 is the leg "Mercy rung".
 leg the Library
 see page detail/tamsinlid
 tell rue page fact/mercybroken
@@ -8,12 +12,20 @@ tell rue page fact/mercysupper
 tell rue page fact/grubbing
 tell tamsin page fact/tamsinhearths
 tell wend page fact/hedgeolder
+fire custom/giving give from=wend to=page place=place/library thing=tool/blade
+fire custom/giving give from=wend to=page place=place/library thing=tool/lid
 reach 0
 leg glow-worms in the barrow meadow
 go page place/fields
 see page detail/hareforms
 see page detail/chalkfigure
 see page detail/mapfill
+fire custom/kindling kindle who=page place=place/fields
+refuse custom/giving teach from=folk/hares to=page place=place/fields recipe=recipe/nettlepasty known=know/page/recipe/nettlepasty
+fire folk/hares meet who=page
+fire custom/giving teach from=folk/hares to=page place=place/fields recipe=recipe/nettlepasty known=know/page/recipe/nettlepasty
+go page place/barrows
+fire custom/kindling kindle who=page place=place/barrows
 go page place/glow
 take page tool/lantern
 reach 1
@@ -24,16 +36,21 @@ take page tool/billhook
 take page piece/gnaw
 reach 2
 leg a book in the stacks
+go page place/library
+fire custom/giving teach from=book/recipes to=page place=place/library recipe=recipe/watercressbroth known=know/page/recipe/watercressbroth
 go page place/stacks
 see page book/mistwood
 reach 3
 leg the hedge, and a pole from the coppice
 go page place/lammas
+fire custom/kindling kindle who=page place=place/lammas
 open page way/lammas/mistwood
 go page place/hedge
 see page detail/hedgedoors
 see page detail/stumps
 see page detail/sling
+fire custom/giving give from=squirrel to=page place=place/hedge thing=tool/sling
+fire custom/giving teach from=folk/hedge to=page place=place/hedge recipe=recipe/sloecordial known=know/page/recipe/sloecordial
 see page detail/squirrelcache
 see page detail/hedgeoaks
 open page way/hedge/underhedge
@@ -41,6 +58,9 @@ go page place/fields
 open page way/fields/mistwood
 go page place/coppice
 see page detail/sleepingwood
+fire custom/kindling kindle who=page place=place/coppice
+fire folk/sleepers meet who=page
+fire custom/giving teach from=folk/sleepers to=page place=place/coppice recipe=recipe/chestnutpasty known=know/page/recipe/chestnutpasty
 take page tool/pole
 reach 4
 leg the Buzzard on the ash bridge, and Tithe Hill
@@ -48,6 +68,7 @@ go page place/ashbridge
 defeat page buzzard
 take page piece/buzzard
 go page place/hillfoot
+fire custom/kindling kindle who=page place=place/hillfoot
 see page detail/tollgate
 go page place/hill
 see page detail/pothelm
@@ -66,8 +87,11 @@ defeat page ratking
 take page piece/ratking
 go page place/carr
 fire carrfolk weave who=page
+fire custom/kindling kindle who=page place=place/carr
+fire custom/giving teach from=folk/carr to=page place=place/carr recipe=recipe/kingfisherbroth known=know/page/recipe/kingfisherbroth
 go page place/library
 give page piece/ratking
+refuse custom/giving give from=npc/delve to=page place=place/library thing=piece/gnaw
 reach 6
 leg the hedge folk plait a rope
 fire hedgefolk plait who=page
@@ -87,6 +111,9 @@ defeat page ninefold
 take page tool/mattock
 take page piece/ninefold
 go page place/delvings
+fire custom/kindling kindle who=page place=place/delvings
+fire folk/delvers meet who=page
+fire custom/giving teach from=folk/delvers to=page place=place/delvings recipe=recipe/embercrumble known=know/page/recipe/embercrumble
 see page detail/kilns
 see page detail/flintpicks
 see page detail/delvingslines
@@ -108,6 +135,7 @@ take page piece/brackwater
 reach 12
 leg the Springhead
 go page place/springhead
+fire custom/kindling kindle who=page place=place/springhead
 see page sign/springhead
 reach 13
 leg Old Smoke at the fire's edge, and the eighth piece home
@@ -133,3 +161,27 @@ fire bell cast
 see page detail/inscription
 go page place/granary
 reach 15
+leg Chatterjack, who keeps the ledger, and Tally
+refuse captain/tally beaten who=page place=place/granary
+refuse custom/giving give from=captain/tally to=page place=place/granary thing=food/grain
+defeat page chatterjack
+take page book/ledger
+defeat page tally
+go page place/library
+fire custom/giving shelve who=page book=book/ledger
+leg Mercy rung
+refuse custom/lulling lull who=page bell=bell folk=folk/sleepers
+fire bell ring who=page
+leg the supper
+supper
+leg all to sleep
+fire custom/lulling lull who=page bell=bell folk=folk/sleepers
+refuse custom/lulling lull who=page bell=bell folk=folk/sleepers
+leg the peoples go home
+refuse custom/supper goHome folk=folk/carr place=place/hedge
+fire custom/supper goHome folk=folk/hedge place=place/hedge
+fire custom/supper goHome folk=folk/carr place=place/carr
+fire custom/supper goHome folk=folk/hares place=place/fields
+fire custom/supper goHome folk=folk/sleepers place=place/coppice
+fire custom/supper goHome folk=folk/delvers place=place/delvings
+refuse custom/supper goHome folk=folk/hedge place=place/hedge
