@@ -1,0 +1,4 @@
+commit spare
+  declare relation sparedBy
+  captain/hollowhorn `sparedBy` player/page
+

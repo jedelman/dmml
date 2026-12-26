@@ -1,0 +1,7 @@
+commit give
+  declare relation heldBy
+  tool/blade `heldBy` player/page
+  consumes
+    fact local:009-world-table.dmml#fnv1a64:5e8a83c1974c42aa
+      tool/blade . heldBy = npc/wend
+

@@ -1,0 +1,9 @@
+commit plait
+  declare relation state
+  declare relation heldBy
+  folk/hedge `state` plaited
+  tool/rope `heldBy` player/page
+  consumes
+    fact local:006-world-design.dmml#fnv1a64:f909324434038486
+      folk/hedge . state
+

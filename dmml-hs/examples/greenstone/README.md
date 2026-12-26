@@ -119,6 +119,8 @@ or falls; which transition to try), never facts:
   Buzzard by a flask of cordial and Brackwater by the Carr folk's rushes; the
   Rat King is untied; Stillwater is spared and left to fish. The beasts each
   captain drew hold what the page did, so when the larder runs out they stay.
+- **stew** carries the one bowl with no name on it up to Hollowhorn, who's
+  turned by it. It's his then: Gnaw, at the mill, can't be offered it.
 - **fall** is the social one.
   - Wick sees the page fall to Gnaw at the mill for lack of a parry, and the
     satchel drops an acorn.
@@ -270,7 +272,7 @@ the architecture, how it's held honest, findings and what's open. In short:
   machines live in its world as facts, as they do in dmml-hs.
 - **`engine/semantics.py`** runs 13 cases, one core DMML rule each, with dmml-hs
   as the oracle.
-- **`engine/conformance.mjs`** replays every firing of every trail (2,960) and
+- **`engine/conformance.mjs`** replays every firing of every trail (3,267) and
   every semantics case in the JavaScript runtime. It requires the same outcome,
   the same refusal reason, and the same world at the end, machine facts
   included.
@@ -312,8 +314,8 @@ Then it walks each trail:
    The runner reads the guards to know which revelations to try. DMML evaluates
    every one it fires; if DMML refuses one the runner expected, the run stops.
 3. At the end of each trail, DMML is asked about every revelation the runner
-   thinks still can't fire, and must refuse each one. 832 such refusals were
-   confirmed across the six trails, so the runner's reading and DMML's can't
+   thinks still can't fire, and must refuse each one. 985 such refusals were
+   confirmed across the seven trails, so the runner's reading and DMML's can't
    silently drift apart.
 4. It runs `check-citations`, `render-snapshot` and the depth check on the end
    state.
@@ -360,7 +362,7 @@ walk log, DMML's end-state snapshot and the depth report. Each spawned acorn
 also writes 54 commits of machine facts. Those are left out of `out/` to keep
 it readable, but they're in the snapshot.
 
-The run makes 2,960 `fire-transition` calls and takes a few minutes.
+The run makes 3,267 `fire-transition` calls and takes a few minutes.
 
 **Results:**
 - **spine:**

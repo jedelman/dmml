@@ -78,6 +78,7 @@ commit table
   food/pasty `answers` motive/hunger
   food/broth `answers` motive/hunger
   food/crumble `answers` motive/hunger
+  food/stew1 `answers` motive/hunger
   food/cordial `answers` motive/opportunism
   gift/rushes :: a kind/gift
   gift/rushes . name = "a bundle of rushes"

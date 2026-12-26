@@ -45,7 +45,7 @@ function reference(seed) {
 // would hold).
 function seededWorld(seed) {
   const N = (v) => ({ node: v }), S = (v) => ({ str: v });
-  const keep = deployed.world.facts.filter(([s, p]) => !s.startsWith("member/") && !/^food\/stew\d+$/.test(s) && !(s === "world/greenstone" && (p === "seed" || p === "seededBy")));
+  const keep = deployed.world.facts.filter(([s, p]) => !s.startsWith("member/") && (p === "answers" || !/^food\/stew\d+$/.test(s)) && !(s === "world/greenstone" && (p === "seed" || p === "seededBy")));
   const seeded = deployed.world.facts.filter((f) => !keep.includes(f));
   const by = deployed.world.facts.find(([s, p]) => s === "world/greenstone" && p === "seededBy")[2];
   const add = [["world/greenstone", "seed", S(String(seed))], ["world/greenstone", "seededBy", by]];
@@ -60,6 +60,7 @@ function seededWorld(seed) {
   for (let i = 1; i <= GS.larder(seed); i++) {
     const s = `food/stew${i}`;
     add.push([s, "a", N("kind/food")], [s, "name", S("a bowl of stew from the Library's larder")], [s, "at", N("place/library")], [s, "isFood", N("status/yes")]);
+    if (i > 1) keep.push([s, "answers", N("motive/hunger")]); // whose hunger a bowl answers is the table's to say, not the seed's (world/67-table.dmml)
   }
   return { world: { facts: [...keep, ...add] }, machines: deployed.machines, seeded, add };
 }

@@ -1,0 +1,35 @@
+# A bowl of stew. It has no recipe and nobeast's name on it, so it's what a page
+# has in her paws when a hungry beast asks what she's got. Hollowhorn was hungry
+# before there was a fox, and the bowl answers it as the pasty answers Gnaw's
+# (trails/spared.trail). It's his then, and can't be held out again.
+leg the Library, and its larder
+fire custom/giving give from=wend to=page place=place/library thing=tool/blade
+fire custom/giving give from=wend to=page place=place/library thing=tool/lid
+take page food/stew1
+take page food/cordial
+leg three pieces of Mercy, and a rope for them
+go page place/mill
+defeat page gnaw
+take page piece/gnaw
+fire custom/sparing spare who=page captain=gnaw place=place/mill
+go page place/ashbridge
+defeat page buzzard
+take page piece/buzzard
+go page place/culvert
+defeat page ratking
+take page piece/ratking
+go page place/library
+give page piece/gnaw
+give page piece/buzzard
+give page piece/ratking
+fire hedgefolk plait who=page
+leg Hollowhorn, and the bowl
+go page place/barnloft
+defeat page hollowhorn
+refuse custom/sparing turn who=page captain=captain/hollowhorn motive=motive/hunger gift=food/stew1 place=place/barnloft
+fire custom/sparing spare who=page captain=captain/hollowhorn place=place/barnloft
+refuse custom/sparing turn who=page captain=captain/hollowhorn motive=motive/hunger gift=food/cordial place=place/barnloft
+fire custom/sparing turn who=page captain=captain/hollowhorn motive=motive/hunger gift=food/stew1 place=place/barnloft
+leg Gnaw, who's still at the mill, and the bowl's gone
+go page place/mill
+refuse custom/sparing turn who=page captain=gnaw motive=motive/hunger gift=food/stew1 place=place/mill

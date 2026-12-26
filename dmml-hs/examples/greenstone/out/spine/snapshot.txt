@@ -608,6 +608,7 @@ Facts:
   food/pasty . name = "a pasty from Tamsin's pot"
   food/pasty . source = source/proposed
   food/stew1 . a = kind/food
+  food/stew1 . answers = motive/hunger
   food/stew1 . at = place/library
   food/stew1 . isFood = status/yes
   food/stew1 . name = "a bowl of stew from the Library's larder"

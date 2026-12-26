@@ -1,0 +1,56 @@
+  the Library, and its larder
+    custom/giving give fires
+    custom/giving give fires
+    page takes food/stew1
+    page takes food/cordial
+  three pieces of Mercy, and a rope for them
+    page goes to place/mill
+    page beats captain/gnaw
+    member/mill4 (motive/dominance) leaves crew/mill and follows player/page: captain/gnaw has fallen
+    page takes piece/gnaw
+    custom/sparing spare fires
+    member/mill1 is there when player/page spares captain/gnaw
+    member/mill2 is there when player/page spares captain/gnaw
+    member/mill3 is there when player/page spares captain/gnaw
+    member/mill5 is there when player/page spares captain/gnaw
+    member/mill6 is there when player/page spares captain/gnaw
+    member/mill7 is there when player/page spares captain/gnaw
+    page goes to place/ashbridge (2 ways)
+    page beats captain/buzzard
+    member/bridge1 (motive/opportunism) leaves crew/bridge and drifts to crew/hill, where the getting is good
+    member/bridge2 (motive/opportunism) leaves crew/bridge and drifts to crew/hill, where the getting is good
+    member/bridge3 (motive/opportunism) leaves crew/bridge and drifts to crew/hill, where the getting is good
+    page takes piece/buzzard
+    page goes to place/culvert (4 ways)
+    page beats captain/ratking
+    page takes piece/ratking
+    page goes to place/library (3 ways)
+    page brings piece/gnaw home: Mercy has 1 of 8
+    page brings piece/buzzard home: Mercy has 2 of 8
+    the Burning turns: Ash
+    captain/hollowhorn eats member/loft1 of his own crew (feast/ash)
+    member/culvert1 (motive/conformity) leaves crew/culvert and goes home to place/fields with second thoughts: captain/hollowhorn ate its sibling member/loft1
+    member/culvert2 (motive/conformity) leaves crew/culvert and leaves too, for the Library: member/culvert1 has gone
+    member/culvert3 (motive/conformity) leaves crew/culvert and leaves too, for the Library: member/culvert1 has gone
+    crew/mill answerRound: burns place/lammas (fuel/grass): place/mill stopped paying
+    crew/mill settle: place/mill is settled
+    crew/edge goes to place/ashbridge (2 roads)
+    crew/edge answer: burns place/ashbridge (fuel/ashtrunk): it stopped paying
+    crew/edge settle: place/ashbridge is settled
+    crew/edge goes to place/culvert (4 roads)
+    crew/edge answerRound: burns place/carr (fuel/reeds): place/culvert stopped paying
+    crew/edge settle: place/culvert is settled
+    page brings piece/ratking home: Mercy has 3 of 8
+    folk/hedge plait fires
+  Hollowhorn, and the bowl
+    page goes to place/barnloft (6 ways)
+    page beats captain/hollowhorn
+    custom/sparing turn is refused, as it should be
+    custom/sparing spare fires
+    custom/sparing turn is refused, as it should be
+    custom/sparing turn fires
+  Gnaw, who's still at the mill, and the bowl's gone
+    page goes to place/mill (7 ways)
+    custom/sparing turn is refused, as it should be
+  sweep: DMML refused all 153 revelations the runner thought couldn't fire
+  0 commits of spawned machine facts are in the walk but not copied here (see snapshot.txt)

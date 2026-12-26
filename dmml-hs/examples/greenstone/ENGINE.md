@@ -546,6 +546,17 @@ fighting: "That's the core of it: an evolving game world, not a perfect script."
     again what it ate, and only what it ate. The parley trail does it the morning after the feeding (`cook page`), and run.py
     and the planner agree on it, firing for firing. A beast that was fed becomes somebeast who feeds.
 
+25. **The stew answers hunger (2026-12-26).** Gnaw asked for a crust, the page stood there with a bowl of stew, and there was
+    nothing to do about it: `food/stew1` was the one meal on the table that answered nobeast. It answers `motive/hunger` now,
+    for Gnaw and for Hollowhorn. The cordial stays the Buzzard's alone: a gift given by `turn` doesn't come back, so if it
+    answered hunger too he could be left with nothing in the world that turns him.
+    - It's one fact in world/67-table.dmml and a seventh trail, **stew**. The planner's seeded worlds give the same answer to
+      the stews past the first, and leave them out of the seeded count, so every seed draws the beasts it drew before.
+    - A save keeps firings, not facts, so an old one gains the fact when it's opened. Four saves made by walking on the old
+      data (beats 3, 9, 13 and 15) open with nothing refused, nothing lost, and that one fact more.
+    - **Checked:** run.py is green, conformance the same firing for firing (3,267 of them), and 30 other worlds walk with no
+      problem.
+
 ## Open
 
 - **For Jason, from the ending:** which hearths exist besides the Library's; what answers the Buzzard and Brackwater;
