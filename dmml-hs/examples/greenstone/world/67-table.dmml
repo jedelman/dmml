@@ -124,10 +124,18 @@ commit table
   folk/delvers `source` source/design
   folk/delvers `state` apart
   folk/delvers `keepsApart` status/yes
+  place/hedge `houses` folk/hedge
+  place/carr `houses` folk/carr
+  place/fields `houses` folk/hares
+  place/coppice `houses` folk/sleepers
+  place/delvings `houses` folk/delvers
   squirrel/red1 `leans` pole/home
   season/spring `wakes` folk/sleepers
   season/summer `wakes` folk/sleepers
   season/autumn `wakes` folk/sleepers
+
+  custom/lulling . text = "She rings twice: once for supper, and once after. The second is one stroke, and low. Once it has sounded, nobeast gets up again."
+  custom/lulling `source` source/design
 
   book/recipes :: a kind/book
   book/recipes . name = "The Library's book of recipes"

@@ -2,6 +2,6 @@ commit take
   declare relation heldBy
   book/ledger `heldBy` player/page
   consumes
-    fact local:243-beat-chatterjack.dmml#fnv1a64:c09d0abc8a6a75bc
+    fact local:243-beat-chatterjack.dmml#fnv1a64:0379916cbad34d3e
       book/ledger . at = place/granary
 

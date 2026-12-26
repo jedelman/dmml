@@ -661,6 +661,10 @@
 {"machine": "fire/burning", "transition": "toAsh", "params": {}, "fired": false}
 {"machine": "fire/burning", "transition": "toEmbers", "params": {}, "fired": false}
 {"machine": "fire/burning", "transition": "toRedSky", "params": {}, "fired": false}
+{"machine": "custom/lulling", "transition": "lull", "params": {"who": "player/page", "bell": "mercy/bell", "folk": "folk/sleepers"}, "fired": false}
+{"machine": "fire/burning", "transition": "toAsh", "params": {}, "fired": false}
+{"machine": "fire/burning", "transition": "toEmbers", "params": {}, "fired": false}
+{"machine": "fire/burning", "transition": "toRedSky", "params": {}, "fired": false}
 {"machine": "mercy/bell", "transition": "ring", "params": {"who": "player/page"}, "fired": true}
 {"machine": "fire/burning", "transition": "toAsh", "params": {}, "fired": false}
 {"machine": "fire/burning", "transition": "toEmbers", "params": {}, "fired": false}
@@ -705,6 +709,42 @@
 {"machine": "custom/supper", "transition": "sit", "params": {"captain": "captain/stillwater"}, "fired": true}
 {"machine": "custom/supper", "transition": "sit", "params": {"captain": "captain/tally"}, "fired": true}
 {"machine": "custom/supper", "transition": "open", "params": {"book": "book/ledger"}, "fired": true}
+{"machine": "fire/burning", "transition": "toAsh", "params": {}, "fired": false}
+{"machine": "fire/burning", "transition": "toEmbers", "params": {}, "fired": false}
+{"machine": "fire/burning", "transition": "toRedSky", "params": {}, "fired": false}
+{"machine": "custom/lulling", "transition": "lull", "params": {"who": "player/page", "bell": "mercy/bell", "folk": "folk/sleepers"}, "fired": true}
+{"machine": "fire/burning", "transition": "toAsh", "params": {}, "fired": false}
+{"machine": "fire/burning", "transition": "toEmbers", "params": {}, "fired": false}
+{"machine": "fire/burning", "transition": "toRedSky", "params": {}, "fired": false}
+{"machine": "custom/lulling", "transition": "lull", "params": {"who": "player/page", "bell": "mercy/bell", "folk": "folk/sleepers"}, "fired": false}
+{"machine": "fire/burning", "transition": "toAsh", "params": {}, "fired": false}
+{"machine": "fire/burning", "transition": "toEmbers", "params": {}, "fired": false}
+{"machine": "fire/burning", "transition": "toRedSky", "params": {}, "fired": false}
+{"machine": "custom/supper", "transition": "goHome", "params": {"folk": "folk/carr", "place": "place/hedge"}, "fired": false}
+{"machine": "fire/burning", "transition": "toAsh", "params": {}, "fired": false}
+{"machine": "fire/burning", "transition": "toEmbers", "params": {}, "fired": false}
+{"machine": "fire/burning", "transition": "toRedSky", "params": {}, "fired": false}
+{"machine": "custom/supper", "transition": "goHome", "params": {"folk": "folk/hedge", "place": "place/hedge"}, "fired": true}
+{"machine": "fire/burning", "transition": "toAsh", "params": {}, "fired": false}
+{"machine": "fire/burning", "transition": "toEmbers", "params": {}, "fired": false}
+{"machine": "fire/burning", "transition": "toRedSky", "params": {}, "fired": false}
+{"machine": "custom/supper", "transition": "goHome", "params": {"folk": "folk/carr", "place": "place/carr"}, "fired": true}
+{"machine": "fire/burning", "transition": "toAsh", "params": {}, "fired": false}
+{"machine": "fire/burning", "transition": "toEmbers", "params": {}, "fired": false}
+{"machine": "fire/burning", "transition": "toRedSky", "params": {}, "fired": false}
+{"machine": "custom/supper", "transition": "goHome", "params": {"folk": "folk/hares", "place": "place/fields"}, "fired": true}
+{"machine": "fire/burning", "transition": "toAsh", "params": {}, "fired": false}
+{"machine": "fire/burning", "transition": "toEmbers", "params": {}, "fired": false}
+{"machine": "fire/burning", "transition": "toRedSky", "params": {}, "fired": false}
+{"machine": "custom/supper", "transition": "goHome", "params": {"folk": "folk/sleepers", "place": "place/coppice"}, "fired": true}
+{"machine": "fire/burning", "transition": "toAsh", "params": {}, "fired": false}
+{"machine": "fire/burning", "transition": "toEmbers", "params": {}, "fired": false}
+{"machine": "fire/burning", "transition": "toRedSky", "params": {}, "fired": false}
+{"machine": "custom/supper", "transition": "goHome", "params": {"folk": "folk/delvers", "place": "place/delvings"}, "fired": true}
+{"machine": "fire/burning", "transition": "toAsh", "params": {}, "fired": false}
+{"machine": "fire/burning", "transition": "toEmbers", "params": {}, "fired": false}
+{"machine": "fire/burning", "transition": "toRedSky", "params": {}, "fired": false}
+{"machine": "custom/supper", "transition": "goHome", "params": {"folk": "folk/hedge", "place": "place/hedge"}, "fired": false}
 {"machine": "fire/burning", "transition": "toAsh", "params": {}, "fired": false}
 {"machine": "fire/burning", "transition": "toEmbers", "params": {}, "fired": false}
 {"machine": "fire/burning", "transition": "toRedSky", "params": {}, "fired": false}

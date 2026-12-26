@@ -1,7 +1,8 @@
 # The spine: the explorer's own order through the design, with the lore seen
 # along the way. "reach N" checks that the places the page can reach now are
 # exactly the places the world map's explorer reaches at its beat N. After the
-# last beat it goes on: Chatterjack and Tally, the bell, the supper.
+# last beat it goes on: Chatterjack and Tally, the bell, the supper, and the bell
+# again, once, for sleep.
 # engine/starts.mjs cuts this trail's log at every beat, so the game can open
 # at any point of the story; beat 16 is the leg "Mercy rung".
 leg the Library
@@ -169,6 +170,18 @@ defeat page tally
 go page place/library
 fire custom/giving shelve who=page book=book/ledger
 leg Mercy rung
+refuse custom/lulling lull who=page bell=bell folk=folk/sleepers
 fire bell ring who=page
 leg the supper
 supper
+leg all to sleep
+fire custom/lulling lull who=page bell=bell folk=folk/sleepers
+refuse custom/lulling lull who=page bell=bell folk=folk/sleepers
+leg the peoples go home
+refuse custom/supper goHome folk=folk/carr place=place/hedge
+fire custom/supper goHome folk=folk/hedge place=place/hedge
+fire custom/supper goHome folk=folk/carr place=place/carr
+fire custom/supper goHome folk=folk/hares place=place/fields
+fire custom/supper goHome folk=folk/sleepers place=place/coppice
+fire custom/supper goHome folk=folk/delvers place=place/delvings
+refuse custom/supper goHome folk=folk/hedge place=place/hedge

@@ -23,6 +23,7 @@ commit mints
   declare relation takesBribes
   declare relation robs
   declare relation homeOf
+  declare relation houses
   declare relation isFood
   declare relation eatenBy
   declare relation sated
@@ -77,6 +78,9 @@ commit mints
   declare relation sparedBy
   declare relation answers
   declare relation rung
+  declare relation calledToSleep
+  declare relation lulledBy
+  declare relation calledBy
   declare relation broughtBy
   declare relation readBy
   declare relation keptBy

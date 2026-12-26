@@ -109,6 +109,14 @@ machine custom/allegiance
     retract $food `at` place/library
     assert $food `eatenBy` $member
 
+  transition cook(member, food)
+    guard $member `at` place/library
+    guard $member `leans` pole/common
+    guard $food `eatenBy` $member
+    guard $food `isFood` status/yes
+    retract $food `eatenBy` $member
+    assert $food `at` place/library
+
   transition starve(member)
     guard $member `at` place/library
     guard $member `leans` pole/common

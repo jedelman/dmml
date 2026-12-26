@@ -224,6 +224,7 @@
     page goes to place/library (4 ways)
     custom/giving shelve fires
   Mercy rung
+    custom/lulling lull is refused, as it should be
     mercy/bell ring fires
   the supper
     crew/hill brings the grain to the table, and asks nothing back
@@ -266,5 +267,16 @@
     captain/stillwater sits down to the table
     captain/tally sits down to the table
     everybeast reads Tally's ledger
+  all to sleep
+    custom/lulling lull fires
+    custom/lulling lull is refused, as it should be
+  the peoples go home
+    custom/supper goHome is refused, as it should be
+    custom/supper goHome fires
+    custom/supper goHome fires
+    custom/supper goHome fires
+    custom/supper goHome fires
+    custom/supper goHome fires
+    custom/supper goHome is refused, as it should be
   sweep: DMML refused all 122 revelations the runner thought couldn't fire
   0 commits of spawned machine facts are in the walk but not copied here (see snapshot.txt)

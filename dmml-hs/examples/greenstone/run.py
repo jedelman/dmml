@@ -29,7 +29,8 @@ place, a crewmate gone. A crew acts only while a member still leans Tally.
 (an unsated robber in the crew takes it first, else the first watched hungry
 member); "intimidate" works on a watched member whose boss is away; "rest"
 feeds the defectors at the Library from its larder, and a starving one who
-hasn't been told anything there goes back to Tally's. When the page spares a
+hasn't been told anything there goes back to Tally's. "cook" is the morning
+after: whoever has eaten makes its dish again. When the page spares a
 captain, the members his axis drew hold it (custom/sparing's heed), which
 counts as belonging. "supper" brings everybeast to the table once Mercy rings.
 
@@ -677,6 +678,15 @@ class Walk:
                 if not self.fire("custom/supper", t, ps, f"{t}-{list(ps.values())[0].split('/')[1]}"):
                     sys.exit(f"custom/supper {t} {ps} should have fired")
                 self.say(f"    {what}")
+        elif verb == "cook":
+            facts = self.snap()
+            for food in sorted(s for (s, p), v in facts.items() if p == "isFood"):
+                m = (facts.get((food, "eatenBy")) or [None])[0]
+                if not m or facts.get((m, "at")) != ["place/library"] or facts.get((m, "leans")) != ["pole/common"]:
+                    continue
+                if not self.fire("custom/allegiance", "cook", {"member": m, "food": food}, f"cook-{food.split('/')[1]}"):
+                    sys.exit(f"{m} could not cook {food}")
+                self.say(f"    {m} cooks {food}, which it ate: it's on the Library's table again")
         elif verb == "rest" and self.snap().get(("mercy/bell", "rung")):
             self.say("    there's plenty: nobeast goes hungry at Mercy's table")
         elif verb == "rest":

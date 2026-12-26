@@ -65,3 +65,11 @@ machine custom/supper
     guard not $book `readBy` kind/beast
     assert $book `readBy` kind/beast
     assert $book `text` "Nothing in the fields was counted again."
+
+  transition goHome(folk, place)
+    guard mercy/bell `rung` status/yes
+    guard $folk `a` kind/folk
+    guard $folk `at` place/library
+    guard $place `houses` $folk
+    retract $folk `at` place/library
+    assert $folk `at` $place

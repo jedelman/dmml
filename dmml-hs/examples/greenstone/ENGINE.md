@@ -521,6 +521,31 @@ fighting: "That's the core of it: an evolving game world, not a perfect script."
       as three sets of 60). 130 transitions fired, every one in at least one world, with 31 kinds of life-path line. The
       rarest are still grief at a sibling eaten: seed 81 (kin first) and seed 92 (kin second).
 
+23. **The second ring, and the way home (2026-12-25).** Her words are I CALL ALL TO SUPPER AND ALL TO SLEEP, and until
+    now nothing in the world did the second half. Everything here is added: no name, parameter or fact a save uses has
+    changed.
+    - **`custom/lulling lull`** (who, bell, folk) needs Mercy rung, the page at the Library and the Sleepers' own name. It
+      asserts `mercy/bell calledToSleep status/yes`, who rang it (`lulledBy`) and whom it was for (`calledBy`). It can't
+      happen before the first ringing, and a second time is refused. It's what `fact/rangforsleep` says she was for, and
+      it answers `q/wakingcall`, "Who used to call the Sleepers to sleep?" The game draws no conclusion from it in words.
+    - **`custom/supper goHome`** (folk, place) puts a people back where they live once the supper is eaten. The facts
+      say where (`place/hedge houses folk/hedge`), so none can be sent to another's. Before this only the hedge, the
+      Carr and the hares had a free road home (`custom/walking`); the Sleepers and the Delvers would have stayed at the
+      table for good.
+    - **The inscription's words** are v1's again: they're cast "round Mercy's middle: I CALL ALL TO SUPPER AND ALL TO
+      SLEEP." Nothing keys on that text. A save keeps no text, so an old one just reads the new words.
+    - **Old saves replay.** The seventeen start logs, `spine-start`, and the whole log of a finished game played on the
+      old data (287 firings) replay on the new world and machines with nothing refused, and the new ringing can be fired
+      after them. `out/starts/` is byte for byte what it was.
+    - **Checked:** run.py is green (every transition fired on at least one trail, conformance the same firing for
+      firing, 2,960 of them). A short population run, 18 worlds, found no problem and fired 130 transitions; the two it
+      missed are the grief at a sibling eaten, which finding 22 puts at seeds 81 and 92.
+
+24. **Whoever is fed cooks (2026-12-25).** There were five dishes for six hungry beasts at the mill, and a dish once eaten
+    was gone, so one could go unfed for good. `custom/allegiance cook` (member, food) lets a beast at the Library's table make
+    again what it ate, and only what it ate. The parley trail does it the morning after the feeding (`cook page`), and run.py
+    and the planner agree on it, firing for firing. A beast that was fed becomes somebeast who feeds.
+
 ## Open
 
 - **For Jason, from the ending:** which hearths exist besides the Library's; what answers the Buzzard and Brackwater;

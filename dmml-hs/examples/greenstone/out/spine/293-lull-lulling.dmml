@@ -1,0 +1,8 @@
+commit lull
+  declare relation calledToSleep
+  declare relation lulledBy
+  declare relation calledBy
+  mercy/bell `calledToSleep` status/yes
+  mercy/bell `lulledBy` player/page
+  folk/sleepers `calledBy` mercy/bell
+

@@ -2,6 +2,6 @@ commit shelve
   declare relation at
   book/ledger `at` place/library
   consumes
-    fact local:245-take-page.dmml#fnv1a64:a2e0f085347bc2fb
+    fact local:245-take-page.dmml#fnv1a64:8e134ee1ad0c4b3a
       book/ledger . heldBy = player/page
 

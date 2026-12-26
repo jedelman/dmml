@@ -1,0 +1,7 @@
+commit goHome
+  declare relation at
+  folk/sleepers `at` place/coppice
+  consumes
+    fact local:276-comeAlso-sleepers.dmml#fnv1a64:c7fc4bca255bf23e
+      folk/sleepers . at = place/library
+

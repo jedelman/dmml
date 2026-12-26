@@ -18,6 +18,8 @@ Declared predicates:
   relation burntFor
   relation by
   relation cachedBy
+  relation calledBy
+  relation calledToSleep
   attribute cell
   relation dared
   relation denied
@@ -55,6 +57,7 @@ Declared predicates:
   relation hopIndex
   relation hopPredicate
   relation hopTerm
+  relation houses
   relation hungers
   relation intimidated
   relation isFood
@@ -72,6 +75,7 @@ Declared predicates:
   relation leftCrew
   relation level
   relation loyalty
+  relation lulledBy
   relation memberOf
   relation metBy
   relation motive
@@ -372,6 +376,8 @@ Facts:
   crew/pollard . source = source/proposed
   custom/kindling . source = source/proposed
   custom/kindling . text = "The Library's hearth is the design's. Which other places have one is proposed."
+  custom/lulling . source = source/design
+  custom/lulling . text = "She rings twice: once for supper, and once after. The second is one stroke, and low. Once it has sounded, nobeast gets up again."
   custom/sparing . source = source/proposed
   custom/sparing . text = "A captain is turned by what answers his own motive, not the one that draws his crew. That food answers hunger, that the Rat King is untied and comes home, and that Brackwater is kin are the design's. That cordial answers the Buzzard and rushes answer Brackwater is proposed. The design gives nothing that answers dominance, anti-sociality, revenge or plunder."
   detail/chalkfigure . a = kind/detail
@@ -423,7 +429,7 @@ Facts:
   detail/inscription . at = place/library
   detail/inscription . layer = 0
   detail/inscription . source = source/design
-  detail/inscription . text = "Words are cast round Mercy's lip: ALL TO SUPPER AND ALL TO SLEEP."
+  detail/inscription . text = "Words are cast round Mercy's middle: I CALL ALL TO SUPPER AND ALL TO SLEEP."
   detail/kilns . a = kind/detail
   detail/kilns . at = place/delvings
   detail/kilns . layer = 0
@@ -1133,6 +1139,7 @@ Facts:
   place/carr . glyphs = "kn"
   place/carr . hearth = status/yes
   place/carr . homeOf = people/carr
+  place/carr . houses = folk/carr
   place/carr . level = level/surface
   place/carr . name = "the Carr"
   place/carr . source = source/design
@@ -1141,6 +1148,7 @@ Facts:
   place/coppice . glyphs = "c"
   place/coppice . hearth = status/yes
   place/coppice . homeOf = people/sleepers
+  place/coppice . houses = folk/sleepers
   place/coppice . level = level/surface
   place/coppice . name = "the coppice"
   place/coppice . source = source/design
@@ -1152,6 +1160,7 @@ Facts:
   place/delvings . a = kind/place
   place/delvings . cell = "B1"
   place/delvings . hearth = status/yes
+  place/delvings . houses = folk/delvers
   place/delvings . level = level/below
   place/delvings . name = "the Delvings"
   place/delvings . source = source/proposed
@@ -1160,6 +1169,7 @@ Facts:
   place/fields . glyphs = "F"
   place/fields . hearth = status/yes
   place/fields . homeOf = people/hares
+  place/fields . houses = folk/hares
   place/fields . level = level/surface
   place/fields . name = "the North Fields"
   place/fields . source = source/design
@@ -1178,6 +1188,7 @@ Facts:
   place/hedge . fuel = fuel/hedge
   place/hedge . glyphs = "e"
   place/hedge . homeOf = people/hedge
+  place/hedge . houses = folk/hedge
   place/hedge . level = level/surface
   place/hedge . name = "the Long Hedge"
   place/hedge . source = source/design

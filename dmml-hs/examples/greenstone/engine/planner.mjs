@@ -442,6 +442,7 @@ export class Walk {
       this.say(`    ${short(who)} falls to ${foe} at ${place} (${event}, lacked ${lacked})`);
     } else if (verb === "watch" || verb === "lure" || verb === "intimidate") this.social(verb, args);
     else if (verb === "rest") this.rest();
+    else if (verb === "cook") this.cook();
     else if (verb === "supper") this.supper();
     else if (verb === "reach") { this.reach(Number(args[0])); return; }
     else if (verb === "fire" || verb === "refuse") {
@@ -512,6 +513,17 @@ export class Walk {
       else if (Walk.get(after, "captain/tally", "beaten")) this.say(`    ${m} goes hungry, but stays: there's no Tally's to go back to`);
       else if (this.fire("custom/allegiance", "desert", { member: m, crew: "crew/hill" })) this.say(`    ${m} goes hungry, grabs what it can and vanishes in the night, back to Tally's`);
       else this.stop(`${m} should have deserted`);
+    }
+  }
+
+  /** The morning after: whoever has eaten at the Library's table, or been fed on its way there, makes its dish again. */
+  cook() {
+    const facts = this.snap();
+    for (const food of this.subjects(facts, "isFood").sort()) {
+      const m = (Walk.get(facts, food, "eatenBy") || [null])[0];
+      if (!m || !eq(Walk.get(facts, m, "at"), ["place/library"]) || !eq(Walk.get(facts, m, "leans"), ["pole/common"])) continue;
+      if (!this.fire("custom/allegiance", "cook", { member: m, food })) this.stop(`${m} could not cook ${food}`);
+      this.say(`    ${m} cooks ${food}, which it ate: it's on the Library's table again`);
     }
   }
 

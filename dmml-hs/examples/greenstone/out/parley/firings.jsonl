@@ -147,6 +147,12 @@
 {"machine": "fire/burning", "transition": "toAsh", "params": {}, "fired": false}
 {"machine": "fire/burning", "transition": "toEmbers", "params": {}, "fired": false}
 {"machine": "fire/burning", "transition": "toRedSky", "params": {}, "fired": false}
+{"machine": "custom/allegiance", "transition": "cook", "params": {"member": "member/mill3", "food": "food/cordial"}, "fired": true}
+{"machine": "custom/allegiance", "transition": "cook", "params": {"member": "member/mill1", "food": "food/pasty"}, "fired": true}
+{"machine": "custom/allegiance", "transition": "cook", "params": {"member": "member/mill1", "food": "food/stew1"}, "fired": true}
+{"machine": "fire/burning", "transition": "toAsh", "params": {}, "fired": false}
+{"machine": "fire/burning", "transition": "toEmbers", "params": {}, "fired": false}
+{"machine": "fire/burning", "transition": "toRedSky", "params": {}, "fired": false}
 {"machine": "fact/acornseed", "transition": "learn", "params": {"who": "player/page", "known": "know/page/fact/acornseed", "r1": "know/page/fact/acornsuse", "r2": "know/page/fact/acornsmoney", "r3": "know/page/fact/squirrelcaches"}, "fired": false, "sweep": true}
 {"machine": "fact/acornsmoney", "transition": "learn", "params": {"who": "player/page", "known": "know/page/fact/acornsmoney", "r1": "know/page/detail/tollgate", "r2": "know/page/detail/kindling"}, "fired": false, "sweep": true}
 {"machine": "fact/acornsuse", "transition": "learn", "params": {"who": "player/page", "known": "know/page/fact/acornsuse", "r1": "know/page/fact/tamsinhearths", "r2": "know/page/detail/sling"}, "fired": false, "sweep": true}

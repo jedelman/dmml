@@ -97,7 +97,8 @@ or falls; which transition to try), never facts:
 - **spine** follows the explorer's 16 beats through the design. The elders tell
   the page what they know, and the page sees every detail on the way. After the
   last beat it goes on to the end: Chatterjack and his ledger, Tally, the bell
-  and the supper.
+  and the supper. Then the page rings Mercy a second time, which sends the
+  Sleepers to sleep, and the peoples go home.
 - **margin** walks the downs without stopping to look, never goes to the
   Delvings, hears little of what Rue says, and takes only the tools its road
   needs.
@@ -269,7 +270,7 @@ the architecture, how it's held honest, findings and what's open. In short:
   machines live in its world as facts, as they do in dmml-hs.
 - **`engine/semantics.py`** runs 13 cases, one core DMML rule each, with dmml-hs
   as the oracle.
-- **`engine/conformance.mjs`** replays every firing of every trail (2,914) and
+- **`engine/conformance.mjs`** replays every firing of every trail (2,960) and
   every semantics case in the JavaScript runtime. It requires the same outcome,
   the same refusal reason, and the same world at the end, machine facts
   included.
@@ -359,7 +360,7 @@ walk log, DMML's end-state snapshot and the depth report. Each spawned acorn
 also writes 54 commits of machine facts. Those are left out of `out/` to keep
 it readable, but they're in the snapshot.
 
-The run makes 2,914 `fire-transition` calls and takes a few minutes.
+The run makes 2,960 `fire-transition` calls and takes a few minutes.
 
 **Results:**
 - **spine:**
