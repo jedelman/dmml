@@ -651,6 +651,8 @@ class Walk:
                 food = args[2]
                 robber = next((m for m in loyal if prop(m, "robs") and facts.get((m, "sated")) != ["status/yes"]), None)
                 hungry = next((m for m in loyal if prop(m, "takesBribes") and watched(m)), None)
+                # nobeast there is hungry first and last, but one's hungry as well: it goes, and whoever only does what the next one does can follow it
+                peckish = next((m for m in loyal if watched(m) and facts.get((facts.get((m, "also"), [None])[0], "takesBribes")) == ["status/yes"]), None)
                 if robber:
                     if not self.fire("custom/allegiance", "rob", {"who": who, "member": robber, "crew": crew, "motive": motive(robber), "food": food, "place": place}, f"rob-{robber.split('/')[1]}"):
                         sys.exit(f"{robber} should have robbed {who}")
@@ -659,6 +661,11 @@ class Walk:
                     if not self.fire("custom/allegiance", "lure", {"who": who, "member": hungry, "crew": crew, "motive": motive(hungry), "food": food, "place": place, "seen": seen(hungry)}, f"lure-{hungry.split('/')[1]}"):
                         sys.exit(f"{hungry} should have taken {food}")
                     self.say(f"    {short(who)} offers {food} to {hungry} ({motive(hungry)}), who eats, leaves {crew} and goes to the Library's table")
+                elif peckish:
+                    also = facts[(peckish, "also")][0]
+                    if not self.fire("custom/allegiance", "lureAlso", {"who": who, "member": peckish, "crew": crew, "motive": also, "food": food, "place": place, "seen": seen(peckish)}, f"lureAlso-{peckish.split('/')[1]}"):
+                        sys.exit(f"{peckish} should have taken {food}")
+                    self.say(f"    {short(who)} offers {food} to {peckish} ({also}), who eats, leaves {crew} and goes to the Library's table")
                 else:
                     self.say(f"    {short(who)} offers {food} to {crew}, and nobeast it has watched will take it")
             else:

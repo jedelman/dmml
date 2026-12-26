@@ -553,7 +553,7 @@ Facts:
   folk/sleepers . state = apart
   food/broth . a = kind/food
   food/broth . answers = motive/hunger
-  food/broth . at = place/library
+  food/broth . eatenBy = member/culvert3
   food/broth . isFood = status/yes
   food/broth . name = "a flask of broth from Tamsin's pot"
   food/broth . source = source/proposed
@@ -610,6 +610,12 @@ Facts:
   know/mill6/captain/gnaw . of = captain/gnaw
   know/mill7/captain/gnaw . holder = member/mill7
   know/mill7/captain/gnaw . of = captain/gnaw
+  know/page/member/culvert1 . holder = player/page
+  know/page/member/culvert1 . of = member/culvert1
+  know/page/member/culvert2 . holder = player/page
+  know/page/member/culvert2 . of = member/culvert2
+  know/page/member/culvert3 . holder = player/page
+  know/page/member/culvert3 . of = member/culvert3
   know/rue/fact/grubbing . holder = npc/rue
   know/rue/fact/grubbing . of = fact/grubbing
   know/rue/fact/mercybroken . holder = npc/rue
@@ -699,9 +705,9 @@ Facts:
   member/bridge3 . tough = status/yes
   member/culvert1 . a = kind/beast
   member/culvert1 . also = motive/kin
-  member/culvert1 . at = place/fields
+  member/culvert1 . at = place/library
   member/culvert1 . kin = people/hares
-  member/culvert1 . leans = pole/home
+  member/culvert1 . leans = pole/common
   member/culvert1 . leftCrew = crew/culvert
   member/culvert1 . motive = motive/conformity
   member/culvert1 . siblingOf = member/loft1

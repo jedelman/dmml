@@ -68,6 +68,25 @@ machine custom/allegiance
     assert $member `at` place/library
     assert $member `leftCrew` $crew
 
+  transition lureAlso(who, member, crew, motive, food, place, seen)
+    guard $member `memberOf` $crew
+    guard $member `leans` pole/tally
+    guard $member `also` $motive
+    guard $motive `takesBribes` status/yes
+    guard $seen `holder` $who
+    guard $seen `of` $member
+    guard $crew `at` $place
+    guard $who `at` $place
+    guard $food `heldBy` $who
+    guard $food `isFood` status/yes
+    retract $food `heldBy` $who
+    assert $food `eatenBy` $member
+    retract $member `memberOf` $crew
+    retract $member `leans` pole/tally
+    assert $member `leans` pole/common
+    assert $member `at` place/library
+    assert $member `leftCrew` $crew
+
   transition intimidate(who, member, crew, motive, boss, place, seen, people, home)
     guard $member `memberOf` $crew
     guard $member `leans` pole/tally

@@ -6,8 +6,8 @@ commit give
   mercy/bell `state` n2
   mercy/bell `reachedTwo` status/yes
   consumes
-    fact local:032-take-page.dmml#fnv1a64:c525f98c1cbda0ba
+    fact local:033-take-page.dmml#fnv1a64:f4cf2a84aef8a139
       piece/buzzard . heldBy = player/page
-    fact local:042-give-gnaw.dmml#fnv1a64:e3f8ab4c1952b4ae
+    fact local:049-give-gnaw.dmml#fnv1a64:09346e2d864ffc35
       mercy/bell . state
 

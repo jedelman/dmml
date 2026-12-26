@@ -14,6 +14,10 @@
 {"machine": "fire/burning", "transition": "toAsh", "params": {}, "fired": false}
 {"machine": "fire/burning", "transition": "toEmbers", "params": {}, "fired": false}
 {"machine": "fire/burning", "transition": "toRedSky", "params": {}, "fired": false}
+{"machine": "custom/taking", "transition": "take", "params": {"who": "player/page", "place": "place/library", "thing": "food/broth"}, "fired": true}
+{"machine": "fire/burning", "transition": "toAsh", "params": {}, "fired": false}
+{"machine": "fire/burning", "transition": "toEmbers", "params": {}, "fired": false}
+{"machine": "fire/burning", "transition": "toRedSky", "params": {}, "fired": false}
 {"machine": "custom/walking", "transition": "walk", "params": {"who": "player/page", "here": "place/library", "there": "place/mill", "way": "way/library/mill"}, "fired": true}
 {"machine": "fire/burning", "transition": "toAsh", "params": {}, "fired": false}
 {"machine": "fire/burning", "transition": "toEmbers", "params": {}, "fired": false}
@@ -60,6 +64,18 @@
 {"machine": "fire/burning", "transition": "toAsh", "params": {}, "fired": false}
 {"machine": "fire/burning", "transition": "toEmbers", "params": {}, "fired": false}
 {"machine": "fire/burning", "transition": "toRedSky", "params": {}, "fired": false}
+{"machine": "custom/allegiance", "transition": "watch", "params": {"who": "player/page", "member": "member/culvert1", "crew": "crew/culvert", "place": "place/culvert", "seen": "know/page/member/culvert1"}, "fired": true}
+{"machine": "custom/allegiance", "transition": "watch", "params": {"who": "player/page", "member": "member/culvert2", "crew": "crew/culvert", "place": "place/culvert", "seen": "know/page/member/culvert2"}, "fired": true}
+{"machine": "custom/allegiance", "transition": "watch", "params": {"who": "player/page", "member": "member/culvert3", "crew": "crew/culvert", "place": "place/culvert", "seen": "know/page/member/culvert3"}, "fired": true}
+{"machine": "fire/burning", "transition": "toAsh", "params": {}, "fired": false}
+{"machine": "fire/burning", "transition": "toEmbers", "params": {}, "fired": false}
+{"machine": "fire/burning", "transition": "toRedSky", "params": {}, "fired": false}
+{"machine": "custom/allegiance", "transition": "lureAlso", "params": {"who": "player/page", "member": "member/culvert3", "crew": "crew/culvert", "motive": "motive/hunger", "food": "food/broth", "place": "place/culvert", "seen": "know/page/member/culvert3"}, "fired": true}
+{"machine": "fire/burning", "transition": "toAsh", "params": {}, "fired": false}
+{"machine": "fire/burning", "transition": "toEmbers", "params": {}, "fired": false}
+{"machine": "fire/burning", "transition": "toRedSky", "params": {}, "fired": false}
+{"machine": "custom/allegiance", "transition": "followCrowd", "params": {"member": "member/culvert1", "crew": "crew/culvert", "motive": "motive/conformity", "other": "member/culvert3"}, "fired": true}
+{"machine": "custom/allegiance", "transition": "followCrowd", "params": {"member": "member/culvert2", "crew": "crew/culvert", "motive": "motive/conformity", "other": "member/culvert1"}, "fired": true}
 {"machine": "captain/ratking", "transition": "beaten", "params": {"who": "player/page", "place": "place/culvert"}, "fired": true}
 {"machine": "fire/burning", "transition": "toAsh", "params": {}, "fired": false}
 {"machine": "fire/burning", "transition": "toEmbers", "params": {}, "fired": false}
@@ -84,9 +100,6 @@
 {"machine": "fire/burning", "transition": "toEmbers", "params": {}, "fired": false}
 {"machine": "fire/burning", "transition": "toRedSky", "params": {}, "fired": false}
 {"machine": "custom/allegiance", "transition": "devour", "params": {"captain": "captain/hollowhorn", "member": "member/loft1", "crew": "crew/loft", "feast": "feast/ash"}, "fired": true}
-{"machine": "custom/allegiance", "transition": "grieveAlso", "params": {"member": "member/culvert1", "crew": "crew/culvert", "sibling": "member/loft1", "eater": "captain/hollowhorn", "people": "people/hares", "place": "place/fields"}, "fired": true}
-{"machine": "custom/allegiance", "transition": "followCrowd", "params": {"member": "member/culvert2", "crew": "crew/culvert", "motive": "motive/conformity", "other": "member/culvert1"}, "fired": true}
-{"machine": "custom/allegiance", "transition": "followCrowd", "params": {"member": "member/culvert3", "crew": "crew/culvert", "motive": "motive/conformity", "other": "member/culvert1"}, "fired": true}
 {"machine": "custom/burning", "transition": "answerRound", "params": {"crew": "crew/mill", "place": "place/mill", "near": "place/lammas", "way": "way/mill/lammas", "fuel": "fuel/grass"}, "fired": true}
 {"machine": "custom/burning", "transition": "settle", "params": {"crew": "crew/mill", "place": "place/mill"}, "fired": true}
 {"machine": "custom/burning", "transition": "prowlBack", "params": {"crew": "crew/edge", "here": "place/burning", "there": "place/hillfoot", "way": "way/hillfoot/burning"}, "fired": true}

@@ -474,12 +474,16 @@ export class Walk {
       const food = args[2];
       const robber = loyal.find((m) => prop(m, "robs") && !eq(Walk.get(facts, m, "sated"), ["status/yes"]));
       const hungry = loyal.find((m) => prop(m, "takesBribes") && watched(m));
+      const as = (m) => (Walk.get(facts, m, "also") || [null])[0], peckish = loyal.find((m) => watched(m) && as(m) && eq(Walk.get(facts, as(m), "takesBribes"), ["status/yes"]));
       if (robber) {
         if (!this.fire("custom/allegiance", "rob", { who, member: robber, crew, motive: motive(robber), food, place })) this.stop(`${robber} should have robbed ${who}`);
         this.say(`    ${short(who)} offers ${food} to ${crew}; ${robber} (${motive(robber)}) robs it and stays`);
       } else if (hungry) {
         if (!this.fire("custom/allegiance", "lure", { who, member: hungry, crew, motive: motive(hungry), food, place, seen: seen(hungry) })) this.stop(`${hungry} should have taken ${food}`);
         this.say(`    ${short(who)} offers ${food} to ${hungry} (${motive(hungry)}), who eats, leaves ${crew} and goes to the Library's table`);
+      } else if (peckish) {
+        if (!this.fire("custom/allegiance", "lureAlso", { who, member: peckish, crew, motive: as(peckish), food, place, seen: seen(peckish) })) this.stop(`${peckish} should have taken ${food}`);
+        this.say(`    ${short(who)} offers ${food} to ${peckish} (${as(peckish)}), who eats, leaves ${crew} and goes to the Library's table`);
       } else this.say(`    ${short(who)} offers ${food} to ${crew}, and nobeast it has watched will take it`);
     } else {
       const target = loyal.find((m) => prop(m, "intimidated") && watched(m));

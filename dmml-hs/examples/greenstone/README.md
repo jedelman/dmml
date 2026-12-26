@@ -121,6 +121,8 @@ or falls; which transition to try), never facts:
   captain drew hold what the page did, so when the larder runs out they stay.
 - **stew** carries the one bowl with no name on it up to Hollowhorn, who's
   turned by it. It's his then: Gnaw, at the mill, can't be offered it.
+  On the way up a bowl of broth goes to the Rat King's third, who does what the
+  others do but is hungry too (`lureAlso`), and the other two go after it.
 - **fall** is the social one.
   - Wick sees the page fall to Gnaw at the mill for lack of a parry, and the
     satchel drops an acorn.

@@ -2,11 +2,15 @@
 # has in her paws when a hungry beast asks what she's got. Hollowhorn was hungry
 # before there was a fox, and the bowl answers it as the pasty answers Gnaw's
 # (trails/spared.trail). It's his then, and can't be held out again.
+# On the way there's a crew where each does what the next one does, so nobeast
+# can be first; but one of them's hungry as well. Fed, it goes, and the others go
+# after it.
 leg the Library, and its larder
 fire custom/giving give from=wend to=page place=place/library thing=tool/blade
 fire custom/giving give from=wend to=page place=place/library thing=tool/lid
 take page food/stew1
 take page food/cordial
+take page food/broth
 leg three pieces of Mercy, and a rope for them
 go page place/mill
 defeat page gnaw
@@ -16,6 +20,8 @@ go page place/ashbridge
 defeat page buzzard
 take page piece/buzzard
 go page place/culvert
+watch page crew/culvert
+lure page crew/culvert food/broth
 defeat page ratking
 take page piece/ratking
 go page place/library
